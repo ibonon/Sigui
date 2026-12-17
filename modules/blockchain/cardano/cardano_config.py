@@ -2,7 +2,7 @@
 Configuration Cardano pour Sigui
 """
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 from typing import Optional, List
 import os
 
@@ -46,8 +46,7 @@ class CardanoConfig(BaseModel):
     stake_pool_enabled: bool = Field(default=False, description="Activer la délégation stake pool")
     stake_pool_id: Optional[str] = Field(default=None, description="ID du stake pool")
     
-    class Config:
-        env_prefix = "CARDANO_"
+    model_config = ConfigDict()
     
     @classmethod
     def from_env(cls) -> "CardanoConfig":

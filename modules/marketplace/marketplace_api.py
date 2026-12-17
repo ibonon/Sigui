@@ -11,7 +11,7 @@ from typing import Dict, List, Optional
 from enum import Enum
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Body
-from pydantic import BaseModel, Field, validator
+from pydantic import BaseModel, Field, field_validator
 from loguru import logger
 
 from modules.marketplace.agent_discovery import AgentDiscovery, AgentProfile, AgentSkill, AgentAvailability
@@ -34,7 +34,8 @@ class AgentRegistrationRequest(BaseModel):
     hourly_rate: float = Field(..., description="Taux horaire en USDC", gt=0)
     metadata: Optional[Dict[str, any]] = Field(default_factory=dict, description="Métadonnées supplémentaires")
     
-    @validator('skills')
+    @field_validator("skills")
+    @classmethod
     def validate_skills(cls, v):
         """Valide les compétences."""
         valid_skills = [skill.value for skill in AgentSkill]
@@ -58,7 +59,8 @@ class ServiceCreationRequest(BaseModel):
     tags: Optional[List[str]] = Field(default_factory=list, description="Tags")
     metadata: Optional[Dict[str, any]] = Field(default_factory=dict, description="Métadonnées")
     
-    @validator('category')
+    @field_validator("category")
+    @classmethod
     def validate_category(cls, v):
         """Valide la catégorie."""
         valid_categories = [cat.value for cat in ServiceCategory]
@@ -66,7 +68,8 @@ class ServiceCreationRequest(BaseModel):
             raise ValueError(f"Catégorie invalide: {v}. Valides: {valid_categories}")
         return v
     
-    @validator('service_type')
+    @field_validator("service_type")
+    @classmethod
     def validate_service_type(cls, v):
         """Valide le type de service."""
         valid_types = [stype.value for stype in ServiceType]
@@ -95,7 +98,8 @@ class RatingSubmissionRequest(BaseModel):
     comment: Optional[str] = Field(None, description="Commentaire", min_length=10, max_length=1000)
     metadata: Optional[Dict[str, any]] = Field(default_factory=dict, description="Métadonnées")
     
-    @validator('dimension_scores')
+    @field_validator("dimension_scores")
+    @classmethod
     def validate_dimension_scores(cls, v):
         """Valide les scores par dimension."""
         valid_dimensions = [dim.value for dim in RatingDimension]

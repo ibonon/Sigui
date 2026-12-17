@@ -2,7 +2,7 @@
 Configuration du système de crédit pour Sigui
 """
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 from typing import Optional, List, Dict
 from enum import Enum
 import os
@@ -114,8 +114,7 @@ class CreditConfig(BaseModel):
     price_oracle_url: str = Field(default="https://api.coingecko.com/api/v3", description="URL de l'oracle de prix")
     reputation_oracle_url: Optional[str] = Field(default=None, description="URL de l'oracle de réputation")
     
-    class Config:
-        env_prefix = "CREDIT_"
+    model_config = ConfigDict()
     
     @classmethod
     def from_env(cls) -> "CreditConfig":
@@ -127,7 +126,7 @@ class CreditConfig(BaseModel):
                 raw_dict = json.loads(value)
                 return {CreditRiskLevel(k): v for k, v in raw_dict.items()}
             except:
-                return cls.__fields__["risk_premium_multiplier"].default
+                return cls.model_fields["risk_premium_multiplier"].default
         
         def parse_collateral_types(value: str) -> Dict[CollateralType, float]:
             try:

@@ -2,7 +2,7 @@
 Configuration du système d'assurance décentralisée pour Sigui
 """
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 from typing import Optional, List, Dict
 from enum import Enum
 import os
@@ -109,8 +109,7 @@ class InsuranceConfig(BaseModel):
     risk_oracle_url: Optional[str] = Field(default=None, description="URL de l'oracle de risque")
     claim_oracle_url: Optional[str] = Field(default=None, description="URL de l'oracle de réclamation")
     
-    class Config:
-        env_prefix = "INSURANCE_"
+    model_config = ConfigDict()
     
     @classmethod
     def from_env(cls) -> "InsuranceConfig":
@@ -122,7 +121,7 @@ class InsuranceConfig(BaseModel):
                 raw_dict = json.loads(value)
                 return {InsuranceType(k): v for k, v in raw_dict.items()}
             except:
-                return cls.__fields__["base_premium_rates"].default
+                return cls.model_fields["base_premium_rates"].default
         
         def parse_risk_categories(value: str) -> Dict[RiskCategory, float]:
             try:

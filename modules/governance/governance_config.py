@@ -5,7 +5,7 @@ Système de DAO multi-niveaux avec voting quadratique et pondération basée sur
 
 from typing import Dict, List, Optional, Any
 from enum import Enum
-from pydantic import BaseModel, Field, validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 import os
 
 
@@ -199,20 +199,18 @@ class GovernanceConfig(BaseModel):
         description="Activer les marchés de prédiction pour les propositions"
     )
     
-    class Config:
-        use_enum_values = True
-        validate_assignment = True
-    
-    @validator('reputation_weight_factor', 'token_weight_factor')
-    def validate_weight_factors(cls, v, values):
+    model_config = ConfigDict(use_enum_values=True, validate_assignment=True)
+
+    @model_validator(mode="after")
+    def validate_weight_factors(self) -> "GovernanceConfig":
         """Valide que les facteurs de pondération sont cohérents."""
-        if 'reputation_weight_factor' in values and 'token_weight_factor' in values:
-            total = values.get('reputation_weight_factor', 0) + values.get('token_weight_factor', 0)
-            if total > 1.0:
-                raise ValueError("La somme des facteurs de pondération ne peut pas dépasser 1.0")
-        return v
-    
-    @validator('treasury_address')
+        total = self.reputation_weight_factor + self.token_weight_factor
+        if total > 1.0:
+            raise ValueError("La somme des facteurs de pondération ne peut pas dépasser 1.0")
+        return self
+
+    @field_validator("treasury_address")
+    @classmethod
     def validate_treasury_address(cls, v):
         """Valide l'adresse du trésor si fournie."""
         if v is not None and len(v) < 20:

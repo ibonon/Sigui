@@ -3,6 +3,7 @@ Système de voting avancé pour la gouvernance Sigui.
 Supporte le voting quadratique, la pondération par réputation et la délégation.
 """
 
+import asyncio
 import math
 import time
 import uuid
@@ -326,7 +327,7 @@ class VotingSession:
                 "avg_vote_weight": avg_vote_weight,
                 "delegation_count": delegation_count,
                 "avg_delegation_power": avg_delegation_power,
-                "participation_rate": (self.total_voting_power / total_available_power) * 100 if hasattr(self, 'total_available_power') else 0,
+                "participation_rate": (self.total_voting_power / self.total_available_power) * 100 if getattr(self, 'total_available_power', 0) else 0,
                 "timestamp": int(time.time())
             }
             
@@ -596,7 +597,7 @@ class AdvancedVotingSystem:
                 logger.error(f"Erreur cast vote: {e}")
                 return False
     
-    async delegate_vote(self, proposal_id: str, delegator_did: str, 
+    async def delegate_vote(self, proposal_id: str, delegator_did: str, 
                        delegatee_did: str, voting_power: float,
                        vote_type: VoteType) -> bool:
         """

@@ -8,12 +8,15 @@ and run security scans directly from their terminal command line.
 """
 
 import argparse
+import asyncio
 import json
 import os
 import sys
+import time
 import urllib.request
 
 sys.stdout.reconfigure(encoding="utf-8")
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 SIGUI_API_KEY = os.getenv("SIGUI_API_KEY", "sigui_live_key_alpha")
 SIGUI_ENDPOINT = os.getenv("SIGUI_ENDPOINT", "http://127.0.0.1:8000").rstrip("/")
@@ -27,8 +30,8 @@ def check_status():
             data = json.loads(resp.read().decode("utf-8"))
             print("✅ Sigui Gateway Status: ONLINE")
             print(f"  • Vision Engine: {data.get('vision_status', 'Active (AMD MI300X ROCm)')}")
-            print(f"  • ERC-8259 Standard: {data.get('erc8259_contract', 'Sepolia Live 0x3806aeb...')}")
-            print(f"  • ZK Engine: Groth16 BN128 PoC Ready")
+            print(f"  • ERC-8259 Standard: {data.get('erc8259_contract', 'Deprecated Sepolia 0x3806aeb... (see Issue #2)')}")
+            print("  • ZK Engine: Groth16 BN128 (Circom TrustScoreProof)")
     except Exception as e:
         print("⚡ Sigui Gateway: OFFLINE / Local Mode")
         print("  • Note: Start gateway with 'python main.py'")
@@ -74,26 +77,46 @@ def evaluate_tx(dest: str, amount: float, chain: str = "arc", zk: bool = False):
             print(f"  • Latency:         {time_ms}ms")
             print(f"  • Inference:       {data.get('inference_source', 'gpu_imina_na')}")
             print(f"  • Reason:          {data.get('reason', 'N/A')}")
-            if zk and "zk_proof" in data:
-                print(f"  • ZK Proof:        {data['zk_proof'].get('commitment', '')[:16]}... (64 bytes valid)")
+            if zk:
+                if data.get("zk_proof"):
+                    zk_p = data["zk_proof"]
+                    print(
+                        f"  • ZK Proof:        {zk_p.get('proof_type', 'groth16')} "
+                        f"verified={zk_p.get('verified')} ({zk_p.get('proof_size_bytes', 0)} bytes)"
+                    )
+                elif data.get("zk_error"):
+                    print(f"  • ZK Error:        {data['zk_error']}")
     except Exception as e:
         print(f"❌ Evaluation Error: {e}")
 
 
-def generate_zk_proof(pattern: str, peer_count: int, chain_count: int):
-    print(f"🔐 Generating ZK-Sigui Groth16 Proof (BN128 Scalar Field)...")
+def generate_zk_proof(is_active: int = 1, tier: int = 2, reputation: int = 450):
+    print("🔐 Generating ZK-Sigui Groth16 Proof (BN128 Circom TrustScoreProof)...")
     try:
         from modules.zk_sigui import zk_sigui
-        witness = {"pattern": pattern, "peer_count": peer_count, "chain_count": chain_count}
-        result = zk_sigui.prove_and_verify(witness)
-
+        now_ts = int(time.time())
+        effective_tier = tier if is_active else 0
+        trust_score = min(1000, reputation + effective_tier * 100) if is_active else 0
+        witness = {
+            "isActive": is_active,
+            "storedTier": tier,
+            "verificationExpiry": now_ts + 86400,
+            "reputationScore": reputation,
+            "agentAddress": 123456789,
+            "currentTimestamp": now_ts,
+            "trustScore": trust_score,
+        }
+        result = asyncio.run(zk_sigui.prove_trust_score(witness))
+        if result.get("zk_error"):
+            print(f"❌ ZK Generation Failed: {result['zk_error']}")
+            return
+        zk_p = result["zk_proof"]
         print("✅ ZK Proof Generated & Verified Successfully!")
-        print(f"  • Commitment:      {result['proof']['commitment']}")
-        print(f"  • Proof A (32B):    {result['proof']['proof_a'][:24]}...")
-        print(f"  • Proof B (32B):    {result['proof']['proof_b'][:24]}...")
-        print(f"  • Is Benign:        {result['proof']['is_benign']}")
-        print(f"  • Proof Size:       {result['proof_size_bytes']} bytes")
-        print(f"  • Verification Time: {result['verify_time_ms']}ms")
+        print(f"  • Proof Type:        {zk_p['proof_type']}")
+        print(f"  • Verified:          {zk_p['verified']}")
+        print(f"  • Public Signals:    {zk_p['public_signals']}")
+        print(f"  • Proof Size:        {zk_p['proof_size_bytes']} bytes")
+        print(f"  • Prove Time:        {zk_p['prove_time_ms']}ms")
     except Exception as e:
         print(f"❌ ZK Generation Error: {e}")
 
@@ -127,9 +150,10 @@ def main():
     eval_parser.add_argument("--chain", default="arc", help="Blockchain network")
     eval_parser.add_argument("--zk", action="store_true", help="Generate ZK-Sigui proof")
 
-    zk_parser = subparsers.add_parser("zk-prove", help="Generate local ZK proof")
-    zk_parser.add_argument("--pattern", default="NORMAL", help="Pattern type (NORMAL, DRAIN_STAR, MIXING_CHAIN)")
-    zk_parser.add_argument("--peers", type=int, default=1, help="Peer node count")
+    zk_parser = subparsers.add_parser("zk-prove", help="Generate local ZK Groth16 proof")
+    zk_parser.add_argument("--active", type=int, choices=[0, 1], default=1, help="Agent active flag (0 or 1)")
+    zk_parser.add_argument("--tier", type=int, default=2, help="Stored ERC-8259 tier (0-3)")
+    zk_parser.add_argument("--reputation", type=int, default=450, help="Raw reputation score (0-1000)")
 
     subparsers.add_parser("intel", help="Fetch live threat intelligence database")
 
@@ -140,7 +164,7 @@ def main():
     elif args.command == "evaluate":
         evaluate_tx(args.dest, args.amount, args.chain, args.zk)
     elif args.command == "zk-prove":
-        generate_zk_proof(args.pattern, args.peers, 1)
+        generate_zk_proof(args.active, args.tier, args.reputation)
     elif args.command == "intel":
         get_threat_intel()
     else:

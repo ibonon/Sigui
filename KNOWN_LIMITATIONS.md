@@ -14,7 +14,15 @@
   - `POST /api/simulate-attack`
   - `POST /v2/evaluate?zk=true`
 
-All 4 nominal cases and 3 controlled failure modes (missing zkey, missing wasm, constraint violation) pass with verified proof of execution.
+All 4 nominal cases and 3 controlled failure modes (missing zkey, missing wasm, constraint violation) pass with verified proof of execution via [`tests/test_zk_gateway.py`](tests/test_zk_gateway.py) and [`circuits/test_circuit.js`](circuits/test_circuit.js).
+
+---
+
+## ℹ️ Local Test & Toolchain Scope
+
+- **Root Python suite (`pytest -v`):** uses [`pyproject.toml`](pyproject.toml) (`testpaths = ["tests"]`). Tests requiring optional packages not installed in a minimal environment (`rlp` for raw EVM RLP decoding in [`tests/test_sigui_guard.py`](tests/test_sigui_guard.py), `base58` for DID tests in [`tests/test_vision_integration.py`](tests/test_vision_integration.py)) skip explicitly via `pytest.importorskip`.
+- **Hosted SDK (`sdk/python/`):** run `pytest` from `sdk/python/` (uses [`sdk/python/pyproject.toml`](sdk/python/pyproject.toml)).
+- **Smart contracts & UI:** [`tests/audit_erc8259/`](tests/audit_erc8259) requires `forge` (Foundry), [`contracts/starknet/`](contracts/starknet) requires `scarb`, [`contracts/aptos/`](contracts/aptos) requires `aptos`, and [`demo-ui/`](demo-ui) requires `npm install --legacy-peer-deps` (`next dev -p 3001`). On environments without these toolchains, those targets remain unverified locally.
 
 ---
 

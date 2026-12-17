@@ -10,7 +10,7 @@ from dataclasses import dataclass
 from enum import Enum
 import logging
 
-from .credit_config import CreditConfig, CreditRiskLevel, LoanTerm
+from .credit_config import CollateralType, CreditConfig, CreditRiskLevel, LoanTerm
 from .credit_scoring import CreditScoringSystem, CreditScore
 from .collateral_tracker import CollateralTracker, CollateralAsset
 from ..reputation.reputation_oracle import ReputationOracle
@@ -44,7 +44,7 @@ class LoanTerms:
     interest_rate: float  # Taux annuel
     term_days: int
     repayment_schedule: str  # "monthly", "quarterly", "bullet"
-    collateral_requirement: float  % requis
+    collateral_requirement: float  # % requis
 
 
 @dataclass

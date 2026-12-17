@@ -2,7 +2,7 @@
 Configuration Bitcoin pour Sigui
 """
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 from typing import Optional, List
 import os
 
@@ -39,8 +39,7 @@ class BitcoinConfig(BaseModel):
     monitor_interval_seconds: int = Field(default=30, description="Intervalle de surveillance en secondes")
     confirmations_required: int = Field(default=3, description="Nombre de confirmations requis")
     
-    class Config:
-        env_prefix = "BITCOIN_"
+    model_config = ConfigDict()
     
     @classmethod
     def from_env(cls) -> "BitcoinConfig":

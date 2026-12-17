@@ -6,7 +6,7 @@ Inclut les oracles cross-chain, token et staking.
 import strawberry
 import asyncio
 from typing import List, Optional, Dict, Any
-from datetime import datetime
+from datetime import datetime, timedelta
 
 from ...blockchain.cross_chain_manager import CrossChainManager
 from ...blockchain.token import SiguiTokenClient

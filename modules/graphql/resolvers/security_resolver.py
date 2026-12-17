@@ -5,6 +5,7 @@ Inclut les simulations d'attaque, ZK-proofs et FHE.
 
 import strawberry
 import asyncio
+import json
 from typing import List, Optional, Dict, Any
 from datetime import datetime
 

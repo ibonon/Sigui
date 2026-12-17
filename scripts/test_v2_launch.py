@@ -25,13 +25,28 @@ async def run_launch_validation():
     print("🚀 SIGUI V3.0 — END-TO-END LAUNCH VALIDATION SUITE")
     print("=" * 70 + "\n")
 
-    # 1. Test ZK-Sigui Groth16 Proof Engine
-    print("1️⃣ Testing ZK-Sigui Groth16 Proof Engine (BN128 Scalar Field)...")
+    # 1. Test ZK-Sigui Groth16 Proof Engine (real Circom circuit)
+    print("1️⃣ Testing ZK-Sigui Groth16 Proof Engine (BN128 Circom TrustScoreProof)...")
+    import time
     from modules.zk_sigui import zk_sigui
-    proof = zk_sigui.prove_benign({"pattern": "NORMAL", "peer_count": 1, "chain_count": 1})
-    valid = zk_sigui.verify(proof)
-    assert valid is True, "ZK Proof verification failed!"
-    print(f"  ✅ ZK Proof Generated: Commitment={proof.commitment[:16]}... Valid={valid} ({proof.verify_ms}ms)")
+    now_ts = int(time.time())
+    zk_res = await zk_sigui.prove_trust_score({
+        "isActive": 1,
+        "storedTier": 2,
+        "verificationExpiry": now_ts + 86400,
+        "reputationScore": 450,
+        "agentAddress": 123456789,
+        "currentTimestamp": now_ts,
+        "trustScore": 650,
+    })
+    assert zk_res["zk_error"] is None, f"ZK Proof failed: {zk_res['zk_error']}"
+    zk_proof = zk_res["zk_proof"]
+    assert zk_proof is not None and zk_proof["verified"] is True, "ZK Proof verification failed!"
+    print(
+        f"  ✅ ZK Proof Generated: type={zk_proof['proof_type']} "
+        f"verified={zk_proof['verified']} size={zk_proof['proof_size_bytes']}B "
+        f"({zk_proof['prove_time_ms']}ms)"
+    )
 
     # 2. Test Feedback Loop & Dynamic Threat Intelligence
     print("\n2️⃣ Testing Feedback Loop & Dynamic Blacklist...")

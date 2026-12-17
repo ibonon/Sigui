@@ -34,7 +34,10 @@ import time
 from typing import Any, Dict, List, Optional, Tuple
 
 import httpx
-import rlp
+try:
+    import rlp
+except ImportError:  # pragma: no cover - optional EVM raw tx RLP dependency
+    rlp = None
 from fastapi import FastAPI, Request, Response
 from fastapi.responses import JSONResponse
 from loguru import logger
@@ -97,6 +100,10 @@ def decode_raw_evm_tx(raw_tx_hex: str) -> Tuple[Optional[str], float, Optional[s
     Decodes an EVM raw transaction hex string (Legacy, EIP-2930, EIP-1559).
     Returns: (destination_contract, value_eth, token_recipient_or_None)
     """
+    if rlp is None:
+        logger.warning("[SIGUI GUARD] ⚠️ rlp package not installed — raw EVM tx decoding disabled")
+        return None, 0.0, None
+
     try:
         raw_hex = raw_tx_hex.strip()
         if raw_hex.startswith("0x") or raw_hex.startswith("0X"):

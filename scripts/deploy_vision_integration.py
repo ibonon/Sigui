@@ -219,7 +219,7 @@ class SiguiVisionDeployment:
                     protocol_name=protocol,
                     agent_address="0x1234567890123456789012345678901234567890",
                     transaction_value=50000.0,  # $50K - business relevant
-                    transaction_data=b"{"action": "test", "protocol": protocol}",
+                    transaction_data=json.dumps({"action": "test", "protocol": protocol}).encode(),
                     agent_type=AgentType.ORGANIZATION
                 )
                 
@@ -283,7 +283,7 @@ class SiguiVisionDeployment:
                 agent_address="0x1234567890123456789012345678901234567890",
                 destination_address="0x0987654321098765432109876543210987654321",
                 transaction_value=100000.0,  # $100K transaction
-                transaction_data=b"{"action": "integration_test", "protocol": "compound"}",
+                transaction_data=b'{"action": "integration_test", "protocol": "compound"}',
                 agent_type=AgentType.ENTERPRISE
             )
             

@@ -228,16 +228,16 @@ export PORT=8002 && python nexus_worker.py
 cd demo-ui
 npm install --legacy-peer-deps
 npm run dev
-# Dashboard: http://localhost:3000 (or 3003)
+# Dashboard: http://localhost:3001
 ```
 
 ---
 
 ## 🆔 SDK Integration
-Integrate Sigui into any agent in 3 lines of code:
+Integrate Sigui into any agent in 3 lines of code (hosted/networked SDK; for offline zero-dependency checks use `sigui-guard` above):
 
 ```python
-pip install sigui
+pip install sigui-sdk
 
 from sigui import SiguiClient, AgentIdentity
 
@@ -260,20 +260,28 @@ async with SiguiClient(api_url="http://localhost:8000") as client:
 ## 📁 Project Structure
 ```text
 Sigui/
-├── main.py                    # FastAPI Gateway & Tracker
-├── nexus_worker.py            # 🆕 Real P2P WebSockets Compute Node
+├── main.py                         # FastAPI Gateway & Tracker
+├── nexus_worker.py                 # Real P2P WebSockets Compute Node
+├── packages/
+│   └── sigui-guard/                # Zero-dep offline SDK (check_action)
 ├── modules/
-│   ├── gateway.py             # HTTP Routes & x402 middleware
-│   ├── nexusmind_router.py    # 🆕 P2P WebSockets Tracker & Orchestrator
-│   ├── security_engine.py     # 5-layer risk engine (numpy)
-│   ├── imina_na_vision.py     # Imina Na vLLM client (AMD MI300X)
-│   └── identity/              # ERC-8259 Agent DID system
+│   ├── gateway.py                  # HTTP Routes & x402 middleware
+│   ├── nexusmind_router.py         # P2P WebSockets Tracker & Orchestrator
+│   ├── security_engine.py          # 5-layer risk engine (numpy)
+│   ├── imina_na_vision.py          # Imina Na vLLM client (AMD MI300X)
+│   ├── zk_sigui.py                 # Real Circom Groth16 prover interface
+│   └── identity/                   # ERC-8259 Agent DID system
+├── circuits/                       # Circom TrustScoreProof Groth16 circuit & prover.js
 ├── contracts/
-│   ├── ThreatRegistry.vy      # Arc L1 Attack Log (Legacy Vyper - Deprecated)
-│   ├── Hogonat.vy             # Governance DAO
-│   └── NexusMindSiguiBridge.vy # 🆕 P2P Reputation Bridge
-├── sdk/python/sigui/          # Python SDK (pip install sigui)
-└── demo-ui/                   # Next.js Live Dashboard (React, Echarts, Tailwind)
+│   ├── ethereum/
+│   │   ├── ThreatRegistry.vy       # Arc L1 Attack Log (Legacy Vyper - Deprecated)
+│   │   ├── Hogonat.vy              # Governance DAO
+│   │   └── NexusMindSiguiBridge.vy # P2P Reputation Bridge
+│   ├── starknet/                   # Cairo 2.8.4 contracts
+│   └── aptos/                      # Move contracts
+├── sdk/python/sigui/               # Hosted Python SDK (pip install sigui-sdk)
+├── tests/                          # Pytest & Foundry (tests/audit_erc8259/) suites
+└── demo-ui/                        # Next.js Live Dashboard (React, Echarts, Tailwind)
 ```
 
 ---

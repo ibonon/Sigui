@@ -5,7 +5,7 @@ Circle DCW integration · P&L tracking · Autonomous mode management
 
 import asyncio
 from dataclasses import dataclass, field
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Optional
 
 from loguru import logger
@@ -33,7 +33,7 @@ class TreasuryState:
     total_earned: float = 0.0
     total_spent: float = 0.0
     mode: AgentMode = AgentMode.NORMAL
-    last_updated: str = field(default_factory=lambda: datetime.utcnow().isoformat())
+    last_updated: str = field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
 
     @property
     def balance(self) -> float:
@@ -114,7 +114,7 @@ class TreasuryManager:
                 self._state.total_earned = earned
                 self._state.total_spent = spent
                 self._state.balances_by_chain = balances_by_chain
-                self._state.last_updated = datetime.utcnow().isoformat()
+                self._state.last_updated = datetime.now(timezone.utc).isoformat()
 
             # Sync also the circle client simulated balance
             from clients.integrations import circle_client
@@ -177,7 +177,7 @@ class TreasuryManager:
             "mode": self.operating_mode.value
             if self._state.balance > 0.01
             else "EMERGENCY",
-            "last_updated": datetime.utcnow().isoformat(),
+            "last_updated": datetime.now(timezone.utc).isoformat(),
         }
 
     async def sync_from_circle(self):
@@ -190,7 +190,7 @@ class TreasuryManager:
             # locally-accumulated revenue between syncs must not be erased.
             current_arc = self._state.balances_by_chain.get(settings.default_chain, 0.0)
             self._state.balances_by_chain[settings.default_chain] = max(current_arc, live_balance)
-            self._state.last_updated = datetime.utcnow().isoformat()
+            self._state.last_updated = datetime.now(timezone.utc).isoformat()
         await self._check_mode_change()
         # FIX #18: use operating_mode (dynamic property) instead of _state.mode
         # (_state.mode is the dataclass default field — always NORMAL).

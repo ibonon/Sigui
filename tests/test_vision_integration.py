@@ -11,6 +11,9 @@ from decimal import Decimal
 from typing import Dict, Any, List
 import logging
 
+# Optional identity dependency check before importing vision_integration
+pytest.importorskip("base58")
+
 # Import all Sigui modules
 from modules.vision_integration import VisionIntegrationEngine, AutonomousEconomyContext, AgentTrustLevel
 from modules.identity.agent_did import AgentDIDGenerator, AgentType, VerificationTier
@@ -127,7 +130,7 @@ class TestSiguiVisionIntegration:
         agent_address = "0x1234567890123456789012345678901234567890"
         destination_address = "0x0987654321098765432109876543210987654321"
         transaction_value = 50000.0  # $50K - business relevant
-        transaction_data = b"{"protocol": "compound", "action": "borrow", "amount": 50000}"
+        transaction_data = b'{"protocol": "compound", "action": "borrow", "amount": 50000}'
         
         # Evaluate transaction
         result = await self.vision_engine.evaluate_autonomous_transaction(
@@ -162,7 +165,7 @@ class TestSiguiVisionIntegration:
             protocol_name="compound",
             agent_address="0x1234567890123456789012345678901234567890",
             transaction_value=0.01,  # $0.01 - too low
-            transaction_data=b"{"action": "micro_payment"}",
+            transaction_data=b'{"action": "micro_payment"}',
             agent_type=AgentType.INDIVIDUAL
         )
         
@@ -175,7 +178,7 @@ class TestSiguiVisionIntegration:
             protocol_name="compound",
             agent_address="0x1234567890123456789012345678901234567890",
             transaction_value=10000.0,  # $10K - business relevant
-            transaction_data=b"{"action": "borrow", "amount": 10000}",
+            transaction_data=b'{"action": "borrow", "amount": 10000}',
             agent_type=AgentType.ORGANIZATION
         )
         
@@ -274,7 +277,7 @@ class TestSiguiVisionIntegration:
                 agent_address=f"0x{i:040d}",
                 destination_address="0x0987654321098765432109876543210987654321",
                 transaction_value=10000.0,
-                transaction_data=b"{"action": "test", "iteration": i}",
+                transaction_data=json.dumps({"action": "test", "iteration": i}).encode(),
                 agent_type=AgentType.ORGANIZATION
             )
             
@@ -420,7 +423,7 @@ class TestSiguiVisionIntegration:
             protocol_name="aave",
             agent_address="0x1234567890123456789012345678901234567890",
             transaction_value=75000.0,  # $75K transaction
-            transaction_data=b"{"action": "borrow", "asset": "USDC", "amount": 75000, "collateral": "ETH"}",
+            transaction_data=b'{"action": "borrow", "asset": "USDC", "amount": 75000, "collateral": "ETH"}',
             agent_type=AgentType.ENTERPRISE
         )
         

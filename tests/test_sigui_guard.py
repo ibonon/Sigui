@@ -6,7 +6,6 @@ import asyncio
 import base64
 import pytest
 from httpx import AsyncClient, ASGITransport
-import rlp
 
 from modules.sigui_guard import (
     SiguiGuardProxy,
@@ -37,6 +36,7 @@ def test_extract_erc20_recipient():
 
 def test_decode_raw_evm_tx_legacy():
     """Legacy EVM raw transaction decodes destination and value correctly."""
+    rlp = pytest.importorskip("rlp")
     to_bytes = bytes.fromhex("742d35cc6634c0532925a3b844bc454e4438f44e")
     mock_rlp = rlp.encode([
         b'\x00',          # nonce (as bytes, not int)
@@ -56,6 +56,7 @@ def test_decode_raw_evm_tx_legacy():
 
 def test_decode_raw_evm_tx_eip1559_with_erc20():
     """EIP-1559 raw transaction with ERC-20 transfer decodes both contract and token recipient."""
+    rlp = pytest.importorskip("rlp")
     usdc_contract = bytes.fromhex("a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48")
     recipient_bytes = bytes.fromhex("3806aeb76edd2e22d3cf66a163113c4b24243b29")
 
@@ -130,6 +131,7 @@ async def test_guard_blocks_blacklisted_destination_evm():
 @pytest.mark.asyncio
 async def test_guard_blocks_blacklisted_erc20_recipient_raw_tx():
     """eth_sendRawTransaction with blacklisted ERC-20 recipient is blocked."""
+    rlp = pytest.importorskip("rlp")
     guard = SiguiGuardProxy(fail_closed=True)
     drain_recipient = "0xdeadbeefc001cafe000000000000000000000099"
     add_to_blacklist(drain_recipient)

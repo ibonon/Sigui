@@ -22,7 +22,7 @@ class EscrowStatus(Enum):
     """Statuts d'un escrow."""
     PENDING = "pending"  # En attente de paiement
     FUNDED = "funded"  # Fonds déposés
-    IN_PROGRESS = "in_progress"  Service en cours
+    IN_PROGRESS = "in_progress"  # Service en cours
     COMPLETED = "completed"  # Service terminé, fonds libérés
     DISPUTED = "disputed"  # Litige en cours
     CANCELLED = "cancelled"  # Annulé, fonds remboursés

@@ -249,9 +249,9 @@ class CosmosOracle:
             # Récupérer les délégations
             delegations = await self.client.query_staking_delegations(cosmos_address)
             total_delegated = sum(
-                float(del.balance.amount) / 1_000_000 
-                for del in delegations
-                if del.balance.denom == "uatom"
+                float(delegation.balance.amount) / 1_000_000
+                for delegation in delegations
+                if delegation.balance.denom == "uatom"
             )
             
             # Récupérer les transactions récentes

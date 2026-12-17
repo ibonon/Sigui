@@ -10,6 +10,8 @@ from datetime import datetime, timezone
 import logging
 from dataclasses import dataclass
 
+import numpy as np
+
 # Import existing Sigui modules
 from modules.identity.agent_did import AgentDIDGenerator, AgentIdentityManager, AgentDID
 from modules.identity.reputation_engine import ReputationEngine, ReputationScore

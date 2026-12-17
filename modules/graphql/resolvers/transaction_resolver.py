@@ -3,6 +3,7 @@ Sigui v4.0 — Transaction Resolver
 Résolution des données transaction et évaluation
 """
 
+import hashlib
 import json
 import time
 from datetime import datetime

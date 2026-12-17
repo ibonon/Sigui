@@ -6,7 +6,7 @@ aiosqlite-based persistent memory with pattern learning
 import asyncio
 import hashlib
 import json
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from functools import lru_cache
 from typing import Optional
 
@@ -605,7 +605,7 @@ class MemoClaw:
         freeze_minutes: int = 10,
     ) -> bool:
         """Auto-freeze agent if blocked >= threshold times in the window. Returns True if frozen."""
-        cutoff = (datetime.utcnow() - timedelta(minutes=window_minutes)).isoformat()
+        cutoff = (datetime.now(timezone.utc).replace(tzinfo=None) - timedelta(minutes=window_minutes)).isoformat()
         async with self._lock:
             async with self._db.execute(
                 "SELECT COUNT(*) as cnt FROM decisions WHERE agent_id = ? AND decision = 'BLOCK' AND timestamp > ?",
@@ -614,7 +614,7 @@ class MemoClaw:
                 row = await cursor.fetchone()
         if row and row["cnt"] >= threshold:
             frozen_until = (
-                datetime.utcnow() + timedelta(minutes=freeze_minutes)
+                datetime.now(timezone.utc).replace(tzinfo=None) + timedelta(minutes=freeze_minutes)
             ).isoformat()
             await self.freeze_agent(
                 agent_id,
@@ -812,7 +812,7 @@ class MemoClaw:
 
     async def consolidate_patterns(self):
         """Decay old patterns, refresh cache, clean expired freezes."""
-        cutoff = (datetime.utcnow() - timedelta(days=7)).isoformat()
+        cutoff = (datetime.now(timezone.utc).replace(tzinfo=None) - timedelta(days=7)).isoformat()
         async with self._lock:
             await self._db.execute(
                 """UPDATE patterns

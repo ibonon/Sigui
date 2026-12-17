@@ -8,12 +8,16 @@ import hashlib
 import json
 import logging
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from typing import Dict, List, Optional, Set, Tuple
 from enum import Enum
 
 from loguru import logger
-from web3 import Web3
+
+try:
+    from web3 import Web3
+except ImportError:  # pragma: no cover - optional blockchain dependency
+    Web3 = None
 
 from config import settings
 from modules.reputation.trust_graph import TrustGraph, TrustEdgeType
@@ -127,6 +131,10 @@ class ReputationOracle:
             if not eth_address:
                 return data_points
             
+            if Web3 is None:
+                logger.debug("web3 non disponible — collecte on-chain ignorée")
+                return data_points
+
             # Connexion Web3
             w3 = Web3(Web3.HTTPProvider(settings.ETHEREUM_RPC_URL))
             
