@@ -1,7 +1,7 @@
 # Sigui SDK — Autonomous Security for AI Agents (v0.3.1)
 
 [![PyPI version](https://img.shields.io/pypi/v/sigui-sdk.svg)](https://pypi.org/project/sigui-sdk/)
-[![Downloads](https://img.shields.io/badge/downloads-721%2Fmo-blue.svg)](https://pypi.org/project/sigui-sdk/)
+[![Downloads](https://img.shields.io/badge/downloads-122%20(excl.%20mirrors%2C%20since%20Jun%202026)%20%C2%B7%2025%2F30d-blue.svg)](https://pypi.org/project/sigui-sdk/)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://python.org)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![HuggingFace](https://img.shields.io/badge/🤗-Imina--Na--V2-orange.svg)](https://huggingface.co/Ibonon/Imina-Na-V2)

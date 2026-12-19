@@ -83,7 +83,7 @@ export const agent = {
 * **Dataset:** [Sigui-DePIN-1M](https://huggingface.co/datasets/Ibonon/sigui-depin-1m) (1,000,000 annotated blockchain transaction topologies).
 * **Inference Latency:** Average `35.3ms` (AMD MI300X hardware).
 * **Detection F1-Score:** `92.9%` against adversarial honeypots and drain patterns.
-* **Research Paper:** [DOI: 10.5281/zenodo.20550562](https://doi.org/10.5281/zenodo.20550562)
+* **Zenodo Preprint (not peer-reviewed):** [DOI: 10.5281/zenodo.20550562](https://doi.org/10.5281/zenodo.20550562)
 
 ---
 

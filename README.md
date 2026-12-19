@@ -2,7 +2,7 @@
 
 [![Contributions Welcome](https://img.shields.io/badge/contributions-welcome-brightgreen.svg?style=flat)](CONTRIBUTING.md)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat)](CONTRIBUTING.md)
-[![PyPI Downloads](https://img.shields.io/badge/PyPI-721%20downloads-blue.svg)](https://pypi.org/project/sigui-sdk/)
+[![PyPI Downloads](https://img.shields.io/badge/PyPI-122%20downloads%20(excl.%20mirrors%2C%20since%20Jun%202026)%20%C2%B7%2025%2F30d-blue.svg)](https://pypi.org/project/sigui-sdk/)
 [![HuggingFace Model](https://img.shields.io/badge/🤗%20HuggingFace-Imina--Na--V2-orange.svg)](https://huggingface.co/Ibonon/Imina-Na-V2)
 [![ERC-8259 Sepolia](https://img.shields.io/badge/ERC--8259-Sepolia%20(Deprecated)-red.svg)](https://sepolia.etherscan.io/address/0x3806aeb76eDD2E22D3cF66A163113c4b24243b29)
 [![Vision](https://img.shields.io/badge/🔮%20Vision-5%20Pillars-ff6b35.svg)](VISION.md)
@@ -164,7 +164,7 @@ contract ProtectedVault is ERC8259Guard {
 Traditional security engines use simple thresholds. Imina Na sees the attack topology.
 - **Architecture**: Fine-tuned **Qwen2-VL-7B-Instruct** (LoRA r=16, α=32)
 - **Model Hub**: [Ibonon/Imina-Na-V2](https://huggingface.co/Ibonon/Imina-Na-V2) on HuggingFace
-- **Dataset**: [Sigui DePIN-1M](https://huggingface.co/datasets/Ibonon/sigui-depin-1m) — 1,000,000 labeled transaction graph topologies · [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20550562.svg)](https://doi.org/10.5281/zenodo.20550562)
+- **Dataset**: [Sigui DePIN-1M](https://huggingface.co/datasets/Ibonon/sigui-depin-1m) — 1,000,000 labeled transaction graph topologies · [![Zenodo preprint DOI (not peer-reviewed)](https://zenodo.org/badge/DOI/10.5281/zenodo.20550562.svg)](https://doi.org/10.5281/zenodo.20550562)
 - **Hardware**: AMD MI300X (ROCm stack) for training and inference
 - **Patterns detected**: `DRAIN_STAR`, `MIXING_CHAIN`, `COORDINATED_CLUSTER`
 

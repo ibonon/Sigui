@@ -215,7 +215,7 @@ security evaluations. Proof-of-Work hashing is not enough.
 ### Phase 0 — Now (June 2026)
 - [x] ERC-8259 prototype on Sepolia (legacy Vyper pre-PR #2137, deprecated; no compliant Solidity redeployment has been executed yet)
 - [x] Imina Na V2 live on A10G GPU (Modal)
-- [x] 721 PyPI downloads, 1M dataset published
+- [x] 122 PyPI downloads excluding mirrors since June 2026 (25/30 days; pypistats, 2026-12-19), 1M dataset published
 - [x] NexusMind P2P mesh operational
 - [ ] Submit Trustformer to arXiv (immediate credibility signal)
 
@@ -237,7 +237,7 @@ security evaluations. Proof-of-Work hashing is not enough.
 
 **Proof Points to Lead With:**
 1. Sepolia prototype contract (legacy Vyper pre-PR #2137, deprecated; ERC-8259 Draft reference implementation in packages/erc8259)
-2. 721 organic PyPI downloads (organic developer adoption)
+2. 122 non-mirror PyPI downloads since June 2026 (25/30 days; pypistats, 2026-12-19)
 3. 1M transaction graph dataset (unique, defensible moat)
 4. Imina Na V2 live inference (working product, not demo)
 5. ERC-8259 Draft in ethereum/ERCs (PRs #2137, #2138, #2139, #2142 merged; not ratified)

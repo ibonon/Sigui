@@ -44,8 +44,8 @@ Traditional static audits cannot protect autonomous agents operating in dynamic,
 - **Peer Dependency**: `@elizaos/core: ^0.1.7`
 - **Build Formats**: Clean dual ESM/CJS build with full TypeScript definitions (`dist/index.js`, `dist/index.cjs`, `dist/index.d.ts`).
 - **Inference Latency**: Benchmarked at **35.3ms** on AMD MI300X ROCm hardware.
-- **Published Research**: [DOI: 10.5281/zenodo.20550562](https://doi.org/10.5281/zenodo.20550562)
-- **NPM Package**: [`sigui-elizaos-plugin@3.0.0`](https://www.npmjs.com/package/sigui-elizaos-plugin) (1,200+ downloads)
+- **Zenodo Preprint (not peer-reviewed)**: [DOI: 10.5281/zenodo.20550562](https://doi.org/10.5281/zenodo.20550562)
+- **NPM Package**: [`sigui-elizaos-plugin@3.0.0`](https://www.npmjs.com/package/sigui-elizaos-plugin) (43 downloads in the last 30 days as of 2026-12-18; 293 cumulative since 2025-06-18)
 - **Dataset**: [HuggingFace: Ibonon/sigui-depin-1m](https://huggingface.co/datasets/Ibonon/sigui-depin-1m)
 
 ---

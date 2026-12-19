@@ -67,7 +67,7 @@ without human review. Without a security oracle:
 
 | Metric | Status |
 |---|---|
-| 🟢 PyPI Downloads | **721 organic** (no marketing budget) |
+| 🟢 PyPI Downloads | **122 excluding mirrors since June 2026** — 25/30 days (pypistats, 2026-12-19) |
 | ⚠️ Prototype Contract | **ERC-8259 on Sepolia (Legacy Vyper — Deprecated)** — `0x3806...3b29` (No compliant redeployment executed yet) |
 | 🟢 Live AI Model | **Imina Na V2** running on A10G GPU (Modal) |
 | 🟢 Dataset | **1,000,000** transaction graph topologies — unique in the world |
@@ -171,7 +171,7 @@ Total Addressable Market (2026):
 - Built Sigui from 0 to testnet prototype (legacy Sepolia contract, deprecated) with zero funding
 - AI/ML expertise: fine-tuned Qwen2-VL-7B on custom 1M dataset
 - Web3 depth: ERC standard authorship, multi-chain contracts
-- Proof: 721 PyPI downloads, Sepolia prototype contract, published dataset
+- Proof: 122 PyPI downloads excluding mirrors since June 2026 (25/30 days; pypistats, 2026-12-19), legacy Sepolia testnet prototype (deprecated), published dataset
 
 ### Key Hire (Pre-Seed)
 **ZK / Rust Engineer** — to implement ZK-Sigui proof circuits and $SIGUI staking contracts
