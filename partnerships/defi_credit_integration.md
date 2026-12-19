@@ -71,7 +71,7 @@ interface ISiguiOracle {
 }
 
 // Usage:
-// NOTE: Use compliant ERC-8259 registry address (redeployment tracked at Issue #2)
+// NOTE: Use compliant ERC-8259 registry address (no compliant redeployment executed yet)
 ISiguiOracle sigui = ISiguiOracle(SIGUI_REGISTRY_ADDRESS);
 
 function borrow(uint256 amount, address agent) external {
@@ -129,7 +129,7 @@ that's $1.5B in agent loans → **$75k-$750k/year in Sigui fees** (mostly your m
 1. **ElizaOS has 12,000+ GitHub stars** — the agent economy is not theoretical
 2. **Virtuals Protocol** agents already hold real tokens and execute real DeFi transactions
 3. **First mover advantage** — No other protocol has solved agent creditworthiness
-4. **Regulatory moat** — ERC-8259 is being submitted as an Ethereum Improvement Proposal
+4. **Standards track** — ERC-8259 is a Draft ERC in `ethereum/ERCs` (not yet ratified)
 
 ---
 

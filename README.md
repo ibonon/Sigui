@@ -11,7 +11,7 @@
 [![Cairo 2.8.4](https://img.shields.io/badge/Starknet%20Cairo%202.8.4-8%2F8%20Passing-brightgreen.svg)](contracts/starknet)
 
 > [!WARNING]
-> **⚠️ DEPRECATED CONTRACT** — The Vyper contract deployed at `0x3806aeb76eDD2E22D3cF66A163113c4b24243b29` predates ERC-8259 PR #2137 and does NOT include `verification_expiry`, `get_effective_tier`, or incident lifecycle (`retract_attack`/`resolve_attack`). It accepts `verification_tier` directly at registration (privilege escalation risk). **DO NOT use this address in production or as a reference implementation.** A corrected deployment is tracked at [Redeployment Issue #2](https://github.com/ibonon/Sigui/issues/2).
+> **⚠️ DEPRECATED CONTRACT** — The Vyper contract deployed at `0x3806aeb76eDD2E22D3cF66A163113c4b24243b29` predates ERC-8259 PR #2137 and does NOT include `verification_expiry`, `get_effective_tier`, or incident lifecycle (`retract_attack`/`resolve_attack`). It accepts `verification_tier` directly at registration (privilege escalation risk). **DO NOT use this address in production or as a reference implementation.** No compliant redeployment has been executed yet.
 
 > **"NexusMind is the network. Sigui is the law."**
 
@@ -106,19 +106,19 @@ Sigui's network layer has been completely overhauled with **NexusMind**. Instead
 
 ---
 
-## 🌟 Agent Identity System (ERC-8259 — Live on Ethereum Sepolia)
+## 🌟 Agent Identity System (ERC-8259 — Draft; Sepolia contract deprecated)
 Sigui includes a revolutionary Agent DID (Decentralized Identity) system that solves the fundamental problem of agent identity verification: reputation is cryptographically bound to identity, not disposable wallets.
 
 - **Portable Reputation**: Reputation follows identity across wallets/chains.
 - **Multi-Tier Verification**: Bronze → Silver → Gold → Platinum verification levels.
 - **6-Factor Scoring**: Identity (25%) + Transactions (30%) + Verification (20%) + Cross-chain (10%) + Threat Intel (10%) + Insurance (5%).
-- **Normative Standard**: [`isActive` gate fix (PR #2142)](https://github.com/ethereum/ERCs/pull/2142) merged on `ethereum/ERCs:master` — `getEffectiveTier`, `isVerified`, `calculateTrustScore` all return 0 / false for inactive agents. npm package `erc-8259@1.3.0` implements this fix.
+- **Specification status — Draft**: ERC-8259 is a Draft in `ethereum/ERCs`. PRs #2137, #2138, #2139 and #2142 are merged into `master`; it is not Review, not Final, and has not been ratified or endorsed by the Ethereum Foundation. The [`isActive` gate fix (PR #2142)](https://github.com/ethereum/ERCs/pull/2142) makes `getEffectiveTier`, `isVerified` and `calculateTrustScore` return 0 / false for inactive agents. npm package `erc-8259@1.3.0` and later (current 1.3.1) include this fix.
 
-### 📍 Live Contract Deployment
+### 📍 Contract Deployment Status (Sepolia — Deprecated)
 
 > [!CAUTION]
 > ⚠️ **DEPRECATED CONTRACT — DO NOT USE IN PRODUCTION**  
-> The Vyper contract deployed at `0x3806aeb76eDD2E22D3cF66A163113c4b24243b29` predates ERC-8259 PR #2137 and does NOT include `verification_expiry`, `get_effective_tier`, or incident lifecycle (`retract_attack`/`resolve_attack`). It accepts `verification_tier` directly at registration (privilege escalation risk). DO NOT use this address in production or as a reference implementation. A corrected deployment is tracked at [Redeployment Issue #2](https://github.com/ibonon/Sigui/issues/2).
+> The Vyper contract deployed at `0x3806aeb76eDD2E22D3cF66A163113c4b24243b29` predates ERC-8259 PR #2137 and does NOT include `verification_expiry`, `get_effective_tier`, or incident lifecycle (`retract_attack`/`resolve_attack`). It accepts `verification_tier` directly at registration (privilege escalation risk). DO NOT use this address in production or as a reference implementation. No compliant redeployment has been executed yet.
 
 | Network | Contract | Status | Address |
 |---|---|---|---|
@@ -290,7 +290,7 @@ Sigui/
 - **Phase 1 ✅ Agent Identity System** - Cryptographic identity for AI agents
 - **Phase 2 ✅ NexusMind Integration** - Real P2P compute and topological metrics
 - **Phase 3 🔄 Threat Intelligence Network** - Decentralized marketplace for attack patterns
-- **Phase 4 🔄 Open Protocol Standard** - ERC-8259 AgentRegistry: Initial Sepolia deployment (`0x3806aeb76eDD2E22D3cF66A163113c4b24243b29` — ⚠️ Deprecated pre-PR #2137) **DEPRECATED** (predates PR #2137). Corrected spec-compliant redeployment in progress (tracked at [Issue #2](https://github.com/ibonon/Sigui/issues/2)).
+- **Phase 4 🔄 Open Protocol Standard** - ERC-8259 AgentRegistry: Initial Sepolia deployment (`0x3806aeb76eDD2E22D3cF66A163113c4b24243b29` — ⚠️ Deprecated pre-PR #2137) **DEPRECATED** (predates PR #2137). No compliant redeployment has been executed yet.
 - **Phase 5 🔮 Edge Security & TinyML** - Pushing security to the absolute edge of the network.
   - **On-Chip Protection**: Ultra-quantized "Sigui Lite" models running directly inside Hardware Wallets (Ledger, Trezor) to proactively block malicious signatures (e.g., hidden `setApprovalForAll` drains) in an air-gapped environment.
   - **Autonomous DePIN & IoT**: Empowering constrained physical infrastructure and sensors to locally validate the security of their own on-chain micro-transactions without cloud latency.

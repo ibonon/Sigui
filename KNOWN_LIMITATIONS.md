@@ -26,12 +26,11 @@ All 4 nominal cases and 3 controlled failure modes (missing zkey, missing wasm, 
 
 ---
 
-## ⚠️ Sepolia Redeployment (tracked separately)
+## ⚠️ Sepolia Redeployment (pending)
 
 The ERC-8259 contract at `0x3806aeb76eDD2E22D3cF66A163113c4b24243b29` is deprecated
-(pre-PR #2137, privilege escalation risk). A corrected deployment is tracked at
-[Issue #2](https://github.com/ibonon/Sigui/issues/2). Until redeployed, all
-documentation correctly marks this address as DEPRECATED.
+(pre-PR #2137, privilege escalation risk). No compliant redeployment has been
+executed yet. Until redeployed, all documentation marks this address as DEPRECATED.
 
 ---
 

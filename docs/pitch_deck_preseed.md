@@ -68,12 +68,12 @@ without human review. Without a security oracle:
 | Metric | Status |
 |---|---|
 | 🟢 PyPI Downloads | **721 organic** (no marketing budget) |
-| ⚠️ Prototype Contract | **ERC-8259 on Sepolia (Legacy Vyper — Deprecated)** — `0x3806...3b29` (Compliant redeployment tracked) |
+| ⚠️ Prototype Contract | **ERC-8259 on Sepolia (Legacy Vyper — Deprecated)** — `0x3806...3b29` (No compliant redeployment executed yet) |
 | 🟢 Live AI Model | **Imina Na V2** running on A10G GPU (Modal) |
 | 🟢 Dataset | **1,000,000** transaction graph topologies — unique in the world |
 | 🟢 P2P Network | **NexusMind** — real WebSockets mesh, not a simulation |
 | 🟡 Academic Paper | **Trustformer** — arXiv submission in progress |
-| 🟡 EIP Submission | **ERC-8259** — Ethereum Improvement Proposal in draft |
+| 🟡 ERC-8259 Status | **ERC-8259** — Draft in `ethereum/ERCs` (PRs #2137, #2138, #2139, #2142 merged; not ratified) |
 
 **We built this with zero funding, from Bobo-Dioulasso, Burkina Faso.**
 
@@ -168,7 +168,7 @@ Total Addressable Market (2026):
 ### Founder
 **[Your Name]** — Bobo-Dioulasso, Burkina Faso
 
-- Built Sigui from 0 to live contract with zero funding
+- Built Sigui from 0 to testnet prototype (legacy Sepolia contract, deprecated) with zero funding
 - AI/ML expertise: fine-tuned Qwen2-VL-7B on custom 1M dataset
 - Web3 depth: ERC standard authorship, multi-chain contracts
 - Proof: 721 PyPI downloads, Sepolia prototype contract, published dataset
@@ -187,7 +187,7 @@ Total Addressable Market (2026):
 | ZK Engineering | $120k | Hire ZK/Rust engineer, 12 months |
 | Compute (GPU) | $50k | Dedicated inference nodes, SLA guarantee |
 | Immunefi Bounty | $100k | $100k adversarial attack program |
-| Legal & EIP | $30k | ERC-8259 formal submission, entity setup |
+| Legal & ERC-8259 | $30k | ERC-8259 Draft status follow-up, entity setup |
 | Operations | $50k | Runway, travel (ETH Global, conferences) |
 | **Buffer** | **$150k** | **12-month runway safety** |
 
@@ -204,8 +204,8 @@ Total Addressable Market (2026):
 **Why now:** The agent economy is live. ElizaOS has 400k deployments. Virtuals has $200M cap.
 The infrastructure for agent trust does not exist yet. In 12 months it will be too late.
 
-**Why us:** We are the only team with a live ERC-8259 contract, a fine-tuned VLM for
-graph topology, and a 1M-sample proprietary dataset. We built this with no money.
+**Why us:** We maintain the ERC-8259 Draft reference implementation, a fine-tuned LoRA adapter for
+graph topology, and a published 1M-example dataset. We built this with no money.
 With $300k, we build the standard.
 
 **Why you:** Your portfolio of [DeFi protocols / agent frameworks / crypto infra] benefits
@@ -221,6 +221,6 @@ to build yourself — or your portfolio companies will.
 
 **Contact & Proof:**
 - 🔗 GitHub: [github.com/ibonon/Sigui](https://github.com/ibonon/Sigui)
-- 📄 Contract: [Sepolia Etherscan (Legacy Vyper - ⚠️ Deprecated pre-PR #2137)](https://sepolia.etherscan.io/address/0x3806aeb76eDD2E22D3cF66A163113c4b24243b29) — *Redeployment tracked at [Issue #2](https://github.com/ibonon/Sigui/issues/2)*
+- 📄 Contract: [Sepolia Etherscan (Legacy Vyper - ⚠️ Deprecated pre-PR #2137)](https://sepolia.etherscan.io/address/0x3806aeb76eDD2E22D3cF66A163113c4b24243b29) — *No compliant redeployment executed yet*
 - 🤗 Dataset: [Ibonon/sigui-depin-1m](https://huggingface.co/datasets/Ibonon/sigui-depin-1m)
 - 🤗 Model: [Ibonon/Imina-Na-V2](https://huggingface.co/Ibonon/Imina-Na-V2)

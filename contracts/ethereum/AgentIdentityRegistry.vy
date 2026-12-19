@@ -7,13 +7,13 @@
         ERC-8259 community PR #2137. It lacks verification_expiry, get_effective_tier,
         and allows direct verification_tier setting at registration (privilege escalation).
         
-        The canonical, normative reference implementation for ERC-8259 is written in
+        The reference implementation for the ERC-8259 Draft is written in
         Solidity and maintained under:
-          - assets/erc-8259/ (EIP/ERC repository)
+          - assets/erc-8259/ (ERC repository)
           - packages/erc8259/contracts/ (NPM package erc-8259 >= 1.2.0)
         
         DO NOT deploy or interact with this contract in production.
-        Redeployment tracking: https://github.com/ibonon/Sigui/issues/2
+        No compliant redeployment has been executed yet.
 """
 
 # Agent identity structure

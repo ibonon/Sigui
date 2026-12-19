@@ -135,7 +135,7 @@ asyncio.run(run_node())
 
 Sigui enforces reputation across execution environments:
 
-- **Ethereum (Solidity)**: Canonical ERC-8259 normative standard (`packages/erc8259`, `assets/erc-8259`). *Note: Legacy Vyper prototype in `contracts/ethereum` is deprecated.*
+- **Ethereum (Solidity)**: Reference implementations for the ERC-8259 Draft (`packages/erc8259`, `assets/erc-8259`); Draft in `ethereum/ERCs`, not ratified. *Note: Legacy Vyper prototype in `contracts/ethereum` is deprecated (Sepolia address predates PR #2137; no compliant redeployment has been executed yet).*
 - **Starknet (Cairo 2.x)**: Native ZK-Rollup multi-oracle oracle validation (`contracts/starknet`). High-throughput proprietary architecture.
 - **Aptos (Move)**: Highly parallelized Block-STM execution with Move Prover formal verification (`contracts/aptos`).
 

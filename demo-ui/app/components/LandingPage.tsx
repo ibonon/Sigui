@@ -177,13 +177,13 @@ curl -X POST https://api.sigui.xyz/v2/evaluate \\
     {
       id: "pillar-5",
       num: "05",
-      tag: "REGULATORY STANDARD",
-      title: "ERC-8259 Standard & Hogonat DAO",
+      tag: "ERC-8259 DRAFT",
+      title: "ERC-8259 Draft & Hogonat DAO",
       subtitle: "The DePIN Governance & Identity Protocol",
-      desc: "Deployed live on Ethereum Sepolia (0x3806aeb...), ERC-8259 sets the regulatory standard for machine-to-machine interactions. Staking nodes and Hogonat governance agents dynamically update security policies on-chain.",
-      metric: "Sepolia",
-      metricLabel: "Live Smart Contract",
-      badge: "ERC-8259 Standard",
+      desc: "The legacy Vyper deployment on Ethereum Sepolia (0x3806aeb...) is DEPRECATED (déprécié, predates PR #2137). ERC-8259 is a Draft in ethereum/ERCs, not Review or Final; no compliant redeployment has been executed yet. Staking nodes and Hogonat governance are roadmap items.",
+      metric: "Draft",
+      metricLabel: "ERC-8259 Status",
+      badge: "ERC-8259 Draft",
     },
   ];
 
@@ -203,8 +203,12 @@ curl -X POST https://api.sigui.xyz/v2/evaluate \\
           style={{ display: "inline-flex", alignItems: "center", gap: "8px", background: "rgba(16, 185, 129, 0.1)", border: "1px solid rgba(16, 185, 129, 0.3)", borderRadius: "20px", padding: "6px 16px", fontSize: "12px", fontFamily: "JetBrains Mono, monospace", color: "#10b981", marginBottom: "28px" }}
         >
           <span style={{ width: "8px", height: "8px", borderRadius: "50%", background: "#10b981", display: "inline-block", boxShadow: "0 0 10px #10b981", animation: "pulse 2s infinite" }} />
-          SIGUI V3.0 LIVE — ARC TESTNET & ETHEREUM SEPOLIA (ERC-8259)
+          SIGUI V3.0 — ARC TESTNET & SEPOLIA CONTRACT DEPRECATED (ERC-8259 DRAFT)
         </motion.div>
+
+        <div style={{ maxWidth: "780px", margin: "0 auto 20px auto", fontSize: "12px", fontFamily: "JetBrains Mono, monospace", color: "#fbbf24" }}>
+          ⚠️ DEPRECATED (déprécié): the legacy Sepolia contract 0x3806aeb... predates ERC-8259 PR #2137. No compliant redeployment has been executed yet.
+        </div>
 
         {/* Main Headline */}
         <motion.h1
@@ -489,7 +493,7 @@ curl -X POST https://api.sigui.xyz/v2/evaluate \\
           <span>CIRCLE x402</span>
           <span>ARC TESTNET</span>
           <span>AMD MI300X</span>
-          <span>ETH SEPOLIA (ERC-8259)</span>
+          <span>ETH SEPOLIA (ERC-8259 — DEPRECATED)</span>
           <span>QWEN2-VL-7B</span>
         </div>
       </section>

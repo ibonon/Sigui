@@ -13,7 +13,7 @@ Sigui is not a security tool. Sigui is **the native regulatory layer of the post
 
 What started as a DePIN security oracle ($0.001/evaluation) is evolving into a five-pillar
 protocol that will become as fundamental to the agentic economy as TCP/IP is to the internet.
-The ERC-8259 standard is the foundation of a global agent reputation and credit infrastructure (note: initial Vyper deployment at `0x3806aeb76eDD2E22D3cF66A163113c4b24243b29` is ⚠️ **DEPRECATED** as it predates PR #2137 and lacks expiry/lifecycle invariants; compliant redeployment tracked at [Issue #2](https://github.com/ibonon/Sigui/issues/2)).
+The ERC-8259 standard is the foundation of a global agent reputation and credit infrastructure (note: initial Vyper deployment at `0x3806aeb76eDD2E22D3cF66A163113c4b24243b29` is ⚠️ **DEPRECATED** as it predates PR #2137 and lacks expiry/lifecycle invariants; no compliant redeployment has been executed yet).
 
 ---
 
@@ -213,7 +213,7 @@ security evaluations. Proof-of-Work hashing is not enough.
 ## 🗺️ Personal Action Plan: Solo Dev → Protocol Founder
 
 ### Phase 0 — Now (June 2026)
-- [x] ERC-8259 prototype on Sepolia (legacy Vyper pre-PR #2137; compliant Solidity redeployment tracked at Issue #2)
+- [x] ERC-8259 prototype on Sepolia (legacy Vyper pre-PR #2137, deprecated; no compliant Solidity redeployment has been executed yet)
 - [x] Imina Na V2 live on A10G GPU (Modal)
 - [x] 721 PyPI downloads, 1M dataset published
 - [x] NexusMind P2P mesh operational
@@ -236,11 +236,11 @@ security evaluations. Proof-of-Work hashing is not enough.
 | DefiLlama angels | DeFi infrastructure | Direct Twitter outreach |
 
 **Proof Points to Lead With:**
-1. Sepolia prototype contract (legacy Vyper pre-PR #2137; reference standard in packages/erc8259)
+1. Sepolia prototype contract (legacy Vyper pre-PR #2137, deprecated; ERC-8259 Draft reference implementation in packages/erc8259)
 2. 721 organic PyPI downloads (organic developer adoption)
 3. 1M transaction graph dataset (unique, defensible moat)
 4. Imina Na V2 live inference (working product, not demo)
-5. EIP submitted to Ethereum governance (standards body recognition)
+5. ERC-8259 Draft in ethereum/ERCs (PRs #2137, #2138, #2139, #2142 merged; not ratified)
 
 ### Phase 2 — Team Build (Q4 2026)
 

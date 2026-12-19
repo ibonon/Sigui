@@ -11,7 +11,7 @@
 //    - Does not contain verificationExpiry or getEffectiveTier
 //
 //  The normative reference implementation for ERC-8259 is Solidity:
-//    - assets/erc-8259/ (EIP/ERC repository)
+//    - assets/erc-8259/ (ERC repository)
 //    - packages/erc8259/contracts/ (NPM: erc-8259 >= 1.2.0)
 //
 //  Access roles

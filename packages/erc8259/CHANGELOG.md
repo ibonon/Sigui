@@ -58,13 +58,13 @@ All notable changes to the `erc-8259` NPM package are documented here.
 > 2. **Missing `getEffectiveTier`**: The interface lacked the `getEffectiveTier(address)` function, making it impossible to evaluate expiration dynamically.
 > 3. **Critical Privilege Escalation Vector**: `registerAgent()` still accepted `uint8 verificationTier`, allowing newly registered agents to self-assign their verification tier upon registration.
 >
-> In v1.2.0+, `registerAgent(string did, bytes32 publicKey, string metadataURI)` strictly enforces the Tier 0 (UNVERIFIED) initialization invariant as ratified by the Ethereum community in PR #2137. Verification tier upgrades require an explicit authorized call to `updateVerificationTier(agent, newTier, validityPeriod)`.
+> In v1.2.0+, `registerAgent(string did, bytes32 publicKey, string metadataURI)` strictly enforces the Tier 0 (UNVERIFIED) initialization invariant specified by the ERC-8259 Draft merged in PR #2137. Verification tier upgrades require an explicit authorized call to `updateVerificationTier(agent, newTier, validityPeriod)`.
 >
 > Any project using `erc-8259` v1.1.0 or lower MUST upgrade to v1.2.1 immediately.
 
 ### Fixed
 - **NatSpec Parsing Error**: Resolved docstring tag parsing errors in `ERC8259Guard.sol` under strict `solc` compilers.
-- **Spec Parity**: Verified complete parity between `packages/erc8259/contracts/` and `ERCS/erc-8259.md` (upstream ERC-8259).
+- **Spec alignment**: Aligned `packages/erc8259/contracts/` with the upstream ERC-8259 Draft (`ERCS/erc-8259.md`, PRs #2137, #2139).
 
 ---
 
@@ -82,7 +82,7 @@ All notable changes to the `erc-8259` NPM package are documented here.
 ## [1.1.0] - 2026-11-02
 
 ### Added
-- Added incident lifecycle support in `IThreatRegistry.sol` (`IncidentStatus` enum, `retractAttack`, `resolveAttack`, `getIncidentSummary`) as ratified in PR #2138.
+- Added incident lifecycle support in `IThreatRegistry.sol` (`IncidentStatus` enum, `retractAttack`, `resolveAttack`, `getIncidentSummary`) as specified in the ERC-8259 Draft (PR #2138).
 
 ---
 

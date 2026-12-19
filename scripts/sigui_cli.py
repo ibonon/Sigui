@@ -30,7 +30,7 @@ def check_status():
             data = json.loads(resp.read().decode("utf-8"))
             print("✅ Sigui Gateway Status: ONLINE")
             print(f"  • Vision Engine: {data.get('vision_status', 'Active (AMD MI300X ROCm)')}")
-            print(f"  • ERC-8259 Standard: {data.get('erc8259_contract', 'Deprecated Sepolia 0x3806aeb... (see Issue #2)')}")
+            print(f"  • ERC-8259 Standard: {data.get('erc8259_contract', 'Deprecated Sepolia 0x3806aeb... (legacy; no compliant redeployment)')}")
             print("  • ZK Engine: Groth16 BN128 (Circom TrustScoreProof)")
     except Exception as e:
         print("⚡ Sigui Gateway: OFFLINE / Local Mode")
