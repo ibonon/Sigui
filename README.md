@@ -3,7 +3,7 @@
 [![Contributions Welcome](https://img.shields.io/badge/contributions-welcome-brightgreen.svg?style=flat)](CONTRIBUTING.md)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat)](CONTRIBUTING.md)
 [![PyPI Downloads](https://img.shields.io/badge/PyPI-122%20downloads%20(excl.%20mirrors%2C%20since%20Jun%202026)%20%C2%B7%2025%2F30d-blue.svg)](https://pypi.org/project/sigui-sdk/)
-[![HuggingFace Model](https://img.shields.io/badge/🤗%20HuggingFace-Imina--Na--V2-orange.svg)](https://huggingface.co/Ibonon/Imina-Na-V2)
+[![HuggingFace LoRA Adapter](https://img.shields.io/badge/🤗%20HuggingFace-Imina--Na--V2%20LoRA-orange.svg)](https://huggingface.co/Ibonon/imina_na_v2_lora)
 [![ERC-8259 Sepolia](https://img.shields.io/badge/ERC--8259-Sepolia%20(Deprecated)-red.svg)](https://sepolia.etherscan.io/address/0x3806aeb76eDD2E22D3cF66A163113c4b24243b29)
 [![Vision](https://img.shields.io/badge/🔮%20Vision-5%20Pillars-ff6b35.svg)](VISION.md)
 [![npm version](https://img.shields.io/npm/v/erc-8259?label=erc-8259&color=red)](https://www.npmjs.com/package/erc-8259)
@@ -17,7 +17,7 @@
 
 Sigui is a decentralized security infrastructure (DePIN) for AI agents, now fully integrated with **NexusMind**, a Real P2P distributed intelligence mesh network. Utilizing the massive parallel power of AMD MI300X GPUs, Sigui detects on-chain threats via visual graph analysis, while NexusMind orchestrates real-time decentralized compute nodes.
 
-In < 50ms, the 5-layer Risk Engine, **Imina Na V2** vision model (trained on 1,000,000 samples), and MemoClaw memory return a verdict: `ALLOW / BLOCK / ESCALATE`. Blocked attacks are permanently recorded in `ThreatRegistry` on Arc L1 (*legacy `ThreatRegistry.vy` pending ERC-8259 lifecycle redeployment*). The loop is fully closed. Zero human intervention.
+In < 50ms, the 5-layer Risk Engine, **Imina Na V2** vision LoRA adapter (published training dataset: 1,000,000 examples), and MemoClaw memory return a verdict: `ALLOW / BLOCK / ESCALATE`. Blocked attacks are permanently recorded in `ThreatRegistry` on Arc L1 (*legacy `ThreatRegistry.vy` pending ERC-8259 lifecycle redeployment*). The loop is fully closed. Zero human intervention.
 
 ---
 
@@ -162,9 +162,9 @@ contract ProtectedVault is ERC8259Guard {
 
 ## 🧠 Imina Na — The Vision Oracle
 Traditional security engines use simple thresholds. Imina Na sees the attack topology.
-- **Architecture**: Fine-tuned **Qwen2-VL-7B-Instruct** (LoRA r=16, α=32)
-- **Model Hub**: [Ibonon/Imina-Na-V2](https://huggingface.co/Ibonon/Imina-Na-V2) on HuggingFace
-- **Dataset**: [Sigui DePIN-1M](https://huggingface.co/datasets/Ibonon/sigui-depin-1m) — 1,000,000 labeled transaction graph topologies · [![Zenodo preprint DOI (not peer-reviewed)](https://zenodo.org/badge/DOI/10.5281/zenodo.20550562.svg)](https://doi.org/10.5281/zenodo.20550562)
+- **Adapter**: [Ibonon/imina_na_v2_lora](https://huggingface.co/Ibonon/imina_na_v2_lora) — LoRA adapter (PEFT LoRA, r=16, α=32, target modules `q_proj`, `k_proj`, `v_proj`, `o_proj`)
+- **Base model (per `adapter_config.json`)**: `unsloth/qwen2-vl-7b-instruct-unsloth-bnb-4bit` (the Hub model card lists `Qwen/Qwen2-VL-7B-Instruct`)
+- **Training dataset (published)**: [Sigui DePIN-1M](https://huggingface.co/datasets/Ibonon/sigui-depin-1m) — 1,000,000 labeled transaction graph topologies · [![Zenodo preprint DOI (not peer-reviewed)](https://zenodo.org/badge/DOI/10.5281/zenodo.20550562.svg)](https://doi.org/10.5281/zenodo.20550562)
 - **Hardware**: AMD MI300X (ROCm stack) for training and inference
 - **Patterns detected**: `DRAIN_STAR`, `MIXING_CHAIN`, `COORDINATED_CLUSTER`
 

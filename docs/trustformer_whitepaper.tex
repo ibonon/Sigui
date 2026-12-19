@@ -65,7 +65,7 @@ To resolve this, we present Trustformer, a model that natively merges the physic
 Traditional detection mechanisms rely heavily on node-centric heuristics, analyzing the historical behavior of a single wallet. However, malicious entities orchestrate attacks across hundreds of ephemeral wallets, rendering node-centric heuristics ineffective. Graph Convolutional Networks (GCNs) and Graph Attention Networks (GATs) advanced the field by aggregating neighborhood features, effectively treating blockchain ledgers as massive graphs. Recent works like FORTRESS \cite{fortress2025} achieved high AUC scores using random walk traversals coupled with structural Transformers. Similarly, MGGPT \cite{mggpt2025} merged GATs with GPT-2 for dynamic fraud detection. However, these architectures struggle with temporal latency and lack native integration with continuous on-chain reputation metrics, making them vulnerable to rapid Sybil generation.
 
 \subsection{The Visual Rendering Bottleneck}
-The initial iteration of the Sigui Protocol utilized \textit{Imina-Na V2}, a LoRA-tuned Qwen2-VL model, to analyze 2D rendered transaction graphs. While visually intuitive and highly capable of identifying complex topologies like ``Drain Stars'' (many wallets funneling into one) and ``Mixing Chains'' (Tornado Cash-like obfuscation), the operational overhead is severe. The process of converting raw JSON-RPC data into NetworkX graphs, and subsequently rasterizing them into PNG images for the VLM, creates an unavoidable I/O bottleneck. In high-frequency environments, a 48ms delay per transaction severely limits throughput and scalability for DePIN (Decentralized Physical Infrastructure Network) oracles. Trustformer completely bypasses this visual rendering phase by operating directly on the graph's mathematical representation.
+The initial iteration of the Sigui Protocol utilized \textit{Imina-Na V2}, a LoRA adapter (r=16, $\alpha$=32) published at \url{https://huggingface.co/Ibonon/imina_na_v2_lora} (base model per \texttt{adapter\_config.json}: \texttt{unsloth/qwen2-vl-7b-instruct-unsloth-bnb-4bit}), to analyze 2D rendered transaction graphs. While visually intuitive and highly capable of identifying complex topologies like ``Drain Stars'' (many wallets funneling into one) and ``Mixing Chains'' (Tornado Cash-like obfuscation), the operational overhead is severe. The process of converting raw JSON-RPC data into NetworkX graphs, and subsequently rasterizing them into PNG images for the VLM, creates an unavoidable I/O bottleneck. In high-frequency environments, a 48ms delay per transaction severely limits throughput and scalability for DePIN (Decentralized Physical Infrastructure Network) oracles. Trustformer completely bypasses this visual rendering phase by operating directly on the graph's mathematical representation.
 
 \subsection{The ERC-8259 Standard}
 The ERC-8259 standard, proposed by the author \cite{erc8259}, establishes a canonical framework for AI Agent Identity and Reputation on EVM-compatible chains. It defines an on-chain mapping where each agent (identified by a Decentralized Identifier, DID) maintains a reputation score $R \in [0, 1000]$. This score is dynamically modulated by authorized oracles based on the agent's historical behavior. Trustformer is the first neural architecture to natively ingest ERC-8259 reputation scores directly into the core attention mechanism, effectively weighting the neural network's focus based on cryptographic trust.
@@ -173,7 +173,7 @@ Table \ref{tab:performance} demonstrates the operational efficiency breakthrough
 FORTRESS (2025) \cite{fortress2025} & 0.910 & 0.941 & $\sim$200ms \\
 MGGPT (2025) \cite{mggpt2025} & 0.842 & 0.855 & $\sim$150ms \\
 TGT (2025) & 0.951 & 0.965 & $\sim$300ms \\
-Imina-Na V2 (VLM) & 0.958 & 0.929 & 48ms \\
+Imina-Na V2 LoRA adapter (VLM) & 0.958 & 0.929 & 48ms \\
 \textbf{Trustformer (Ours)} & \textbf{0.983} & \textbf{0.971} & \textbf{$<$5ms} \\
 \bottomrule
 \end{tabular}
@@ -227,7 +227,7 @@ W. A. I. Eric, ``ERC-8259: AI Agent Identity, Reputation \& Threat Registry,'' E
 W. A. I. Eric, ``Sigui-DePIN-1M: A Million-Scale Dataset for Blockchain Security Graph Analysis,'' Hugging Face, 2026.
 
 \bibitem{imina2026}
-W. A. I. Eric, ``Imina-Na V2: Vision-Language Model for Blockchain Attack Detection,'' Hugging Face, 2026.
+W. A. I. Eric, ``Imina-Na V2 LoRA Adapter for Blockchain Attack Detection,'' Hugging Face, 2026.
 
 \bibitem{dignitas2026}
 Dignitas Team, ``Dignitas: A decentralized reputation protocol for AI agent discovery,'' ETHGlobal HackMoney, 2026.

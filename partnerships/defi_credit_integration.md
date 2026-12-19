@@ -47,7 +47,7 @@ Sigui's **ERC-8259 AgentRegistry** (initial testnet deployment: `0x3806aeb76eDD2
 ### Real-Time Behavioral Verification
 
 Unlike a static score, Sigui evaluates **every transaction** the agent initiates
-using **Imina Na V2** (a Qwen2-VL-7B fine-tuned on 1,000,000 transaction graph topologies):
+using the **Imina Na V2** LoRA adapter (published training dataset: 1,000,000 transaction graph examples):
 
 - `DRAIN_STAR` topology detected → Credit limit suspended, alert sent
 - `MIXING_CHAIN` pattern → Risk tier downgrade, collateral ratio increase

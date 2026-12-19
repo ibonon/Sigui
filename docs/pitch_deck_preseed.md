@@ -88,7 +88,7 @@ Sigui DePIN-1M: 1,000,000 transaction graph topologies labeled with attack patte
 Nobody else has this. Training a competitor model would take 18+ months of data collection.
 
 **2. The Model**
-Imina Na V2 — Qwen2-VL-7B fine-tuned with LoRA (r=16, α=32).
+Imina Na V2 — LoRA adapter (r=16, α=32) on Qwen2-VL-7B base (`Ibonon/imina_na_v2_lora`; base model per adapter_config.json: `unsloth/qwen2-vl-7b-instruct-unsloth-bnb-4bit`).
 Trained to see graph topology in visual form — a fundamentally different approach
 from rule-based security engines.
 
@@ -169,7 +169,7 @@ Total Addressable Market (2026):
 **[Your Name]** — Bobo-Dioulasso, Burkina Faso
 
 - Built Sigui from 0 to testnet prototype (legacy Sepolia contract, deprecated) with zero funding
-- AI/ML expertise: fine-tuned Qwen2-VL-7B on custom 1M dataset
+- AI/ML expertise: LoRA adapter published on Hugging Face; published training dataset: 1,000,000 examples
 - Web3 depth: ERC standard authorship, multi-chain contracts
 - Proof: 122 PyPI downloads excluding mirrors since June 2026 (25/30 days; pypistats, 2026-12-19), legacy Sepolia testnet prototype (deprecated), published dataset
 
@@ -223,4 +223,4 @@ to build yourself — or your portfolio companies will.
 - 🔗 GitHub: [github.com/ibonon/Sigui](https://github.com/ibonon/Sigui)
 - 📄 Contract: [Sepolia Etherscan (Legacy Vyper - ⚠️ Deprecated pre-PR #2137)](https://sepolia.etherscan.io/address/0x3806aeb76eDD2E22D3cF66A163113c4b24243b29) — *No compliant redeployment executed yet*
 - 🤗 Dataset: [Ibonon/sigui-depin-1m](https://huggingface.co/datasets/Ibonon/sigui-depin-1m)
-- 🤗 Model: [Ibonon/Imina-Na-V2](https://huggingface.co/Ibonon/Imina-Na-V2)
+- 🤗 LoRA adapter: [Ibonon/imina_na_v2_lora](https://huggingface.co/Ibonon/imina_na_v2_lora) (base model per adapter_config.json: `unsloth/qwen2-vl-7b-instruct-unsloth-bnb-4bit`)

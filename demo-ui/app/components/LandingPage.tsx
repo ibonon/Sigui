@@ -169,7 +169,7 @@ curl -X POST https://api.sigui.xyz/v2/evaluate \\
       tag: "DEPIN HARDWARE SCALING",
       title: "AMD MI300X Distributed Node Network",
       subtitle: "Sub-50ms Vision Inference at Scale",
-      desc: "Fine-tuned vision model (Imina Na V2 — Qwen2-VL-7B) served across distributed AMD MI300X GPU nodes running ROCm. Nodes earn automated Circle x402 USDC micropayments ($0.001 per evaluation) for executing inference.",
+      desc: "LoRA adapter (Imina Na V2) on a Qwen2-VL-7B base, served across distributed AMD MI300X GPU nodes running ROCm. Nodes earn automated Circle x402 USDC micropayments ($0.001 per evaluation) for executing inference.",
       metric: "<38ms",
       metricLabel: "Avg Vision Latency",
       badge: "AMD ROCm Stack",

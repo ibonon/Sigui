@@ -1,7 +1,7 @@
 # @elizaos/plugin-sigui (sigui-elizaos-plugin)
 
 > **Sigui DePIN AI Security Oracle Plugin for ElizaOS**  
-> Intercepts and pre-audits autonomous agent transactions before execution using fine-tuned vision models (Qwen2-VL-7B on AMD MI300X GPUs) and Zero-Knowledge proofs.
+> Intercepts and pre-audits autonomous agent transactions before execution using a LoRA adapter (Imina-Na V2) on a Qwen2-VL-7B base and Zero-Knowledge proofs.
 
 [![NPM Version](https://img.shields.io/npm/v/sigui-elizaos-plugin.svg?color=orange)](https://www.npmjs.com/package/sigui-elizaos-plugin)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
@@ -79,7 +79,7 @@ export const agent = {
 
 ## 🔬 Scientific Benchmark & Research
 
-* **Model:** Qwen2-VL-7B fine-tuned via LoRA on ROCm / AMD MI300X.
+* **Adapter:** Imina-Na V2 LoRA adapter on Qwen2-VL-7B (`Ibonon/imina_na_v2_lora`; base model per `adapter_config.json`: `unsloth/qwen2-vl-7b-instruct-unsloth-bnb-4bit`).
 * **Dataset:** [Sigui-DePIN-1M](https://huggingface.co/datasets/Ibonon/sigui-depin-1m) (1,000,000 annotated blockchain transaction topologies).
 * **Inference Latency:** Average `35.3ms` (AMD MI300X hardware).
 * **Detection F1-Score:** `92.9%` against adversarial honeypots and drain patterns.

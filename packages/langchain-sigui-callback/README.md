@@ -2,7 +2,7 @@
 
 Sigui Security Oracle Callback Handler for **LangChain** and **LangGraph** autonomous agents.
 
-Pre-evaluates blockchain transactions, contract interactions, and financial tool invocations against fine-tuned vision models (Qwen2-VL-7B on AMD MI300X), Groth16 ZK proofs, and dynamic threat blacklists.
+Pre-evaluates blockchain transactions, contract interactions, and financial tool invocations against the Imina-Na V2 LoRA adapter (Qwen2-VL-7B base), Groth16 ZK proofs, and dynamic threat blacklists.
 
 ## Installation
 

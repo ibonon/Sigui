@@ -33,7 +33,7 @@ Traditional static audits cannot protect autonomous agents operating in dynamic,
 ### The Solution
 `plugin-sigui` acts as a sub-50ms pre-execution firewall:
 1. **Action `EVALUATE_TRANSACTION_SECURITY`**: Intercepts transfer, swap, or contract interaction intents.
-2. **Visual & Heuristic Audit**: Queries the Sigui Security Engine powered by fine-tuned vision models (Qwen2-VL-7B on AMD MI300X) trained on 1,000,000 transaction topologies.
+2. **Visual & Heuristic Audit**: Queries the Sigui Security Engine powered by the Imina-Na V2 LoRA adapter (Qwen2-VL-7B base); published training dataset: 1,000,000 examples.
 3. **ZK Validity Shield**: Verifies that benign transaction topologies do not leak private agent execution logic.
 4. **Provider `threatIntelProvider`**: Injects real-time decentralized threat intelligence directly into agent context.
 5. **Fail-Closed Safety**: Halts risky transactions with actionable security warnings.
