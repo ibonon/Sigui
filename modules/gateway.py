@@ -1501,11 +1501,11 @@ def register_routes(app: FastAPI):
     # ── API v2 — Threat Intel ─────────────────────────────────────────────────
 
     @app.get("/api/threat-intel", tags=["Security v2"])
-    async def get_threat_intel(limit: int = 50):
+    async def get_threat_intel(limit: int = 50, _api_key: str = Depends(_get_api_key)):
         """
         Returns patterns learned by the Sigui Feedback Loop.
         Each BLOCK where Imina Na detected a known attack pattern trains the system.
-        Free endpoint — no auth required.
+        Requires `Authorization: Bearer <api-key>` header (rate limited: 100 req/min per key).
         """
         try:
             from modules.feedback_loop import feedback_loop

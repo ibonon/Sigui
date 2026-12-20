@@ -109,9 +109,10 @@ _OPENAPI_TAGS = [
     {
         "name": "Security v2",
         "description": (
-            "**Sigui API v2** — Production-grade endpoints with Bearer auth + rate limiting. "
+            "**Sigui API v2** — `/v2/evaluate` and `/api/threat-intel` require Bearer auth + rate limiting (100 req/min per key). "
             "POST `/v2/evaluate` returns `inference_source`, optional `zk_proof` (?zk=true), `threat_intel_matched`. "
             "GET `/api/threat-intel` returns patterns learned by the Feedback Loop. "
+            "Public demo endpoints under this tag (no auth): `/api/zk-sigui/status`, `/api/zk-sigui/prove`, `/api/simulate-attack`, `/api/dataset-stats`. "
             "Bearer auth uses the `SIGUI_API_KEY` / `SIGUI_API_KEYS` env var (no default key)."
         ),
     },
@@ -140,6 +141,22 @@ async def lifespan(app: FastAPI):
     logger.info("  Hackathon: Agentic Economy on ARC · lablab.ai")
     logger.info(f"  DEMO_MODE={settings.demo_mode}  |  DB={settings.db_path}")
     logger.info("=" * 60)
+
+    # API v2 auth status — make missing configuration obvious at startup
+    from modules.gateway import _configured_api_keys
+
+    _api_key_count = len(_configured_api_keys())
+    if _api_key_count:
+        logger.info(
+            f"[MAIN] ✅ API v2 Bearer auth enabled — {_api_key_count} key(s) configured "
+            "(SIGUI_API_KEY / SIGUI_API_KEYS); protects /v2/evaluate and /api/threat-intel"
+        )
+    else:
+        logger.warning(
+            "[MAIN] ⚠ API v2 Bearer auth has NO configured key — /v2/evaluate and /api/threat-intel "
+            "will return HTTP 401 for every request. Set SIGUI_API_KEY or SIGUI_API_KEYS in the "
+            "environment or .env before starting."
+        )
 
     # 1 ── MemoClaw (SQLite)
     await memory.initialize()
