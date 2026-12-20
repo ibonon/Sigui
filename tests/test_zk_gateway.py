@@ -149,7 +149,7 @@ async def test_simulate_attack_returns_real_zk_proof(zk_client):
 
 
 @pytest.mark.asyncio
-async def test_evaluate_v2_with_zk_true(zk_client, monkeypatch, tmp_path):
+async def test_evaluate_v2_with_zk_true(zk_client, monkeypatch, tmp_path, sigui_api_key):
     temp_db = tmp_path / "test_sigui.db"
     orig_db_path = memory.db_path
     orig_db_conn = memory._db
@@ -166,7 +166,7 @@ async def test_evaluate_v2_with_zk_true(zk_client, monkeypatch, tmp_path):
         async with zk_client as client:
             resp = await client.post(
                 "/v2/evaluate?zk=true",
-                headers={"Authorization": "Bearer sigui-dev-key-2026"},
+                headers={"Authorization": f"Bearer {sigui_api_key}"},
                 json={
                     "agent_id": "0x1111111111111111111111111111111111111111",
                     "action_type": "transfer",

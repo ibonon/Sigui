@@ -22,12 +22,20 @@ from loguru import logger
 from config import settings
 
 # ── API v2 Bearer Auth ────────────────────────────────────────────────────────
-# Keys are loaded from SIGUI_API_KEYS (comma-separated) or SIGUI_API_KEY.
-# No default key is provided.
-_API_KEYS: set[str] = {
-    k.strip() for k in settings.sigui_api_keys.split(",") if k.strip()
-}
+# Keys are loaded from SIGUI_API_KEYS (comma-separated) or SIGUI_API_KEY,
+# falling back to settings (which loads .env). No default key is provided.
 _bearer_scheme = HTTPBearer(auto_error=False)
+
+
+def _configured_api_keys() -> set[str]:
+    """Return the currently configured API keys (env takes precedence)."""
+    raw = (
+        os.environ.get("SIGUI_API_KEYS")
+        or os.environ.get("SIGUI_API_KEY")
+        or settings.sigui_api_keys
+    )
+    return {k.strip() for k in raw.split(",") if k.strip()}
+
 
 # Per-API-key rate limiting (100 req/min)
 _v2_rate_store: dict[str, list[float]] = _defaultdict(list)
@@ -49,7 +57,7 @@ def _check_v2_rate_limit(api_key: str) -> bool:
 def _get_api_key(credentials: Optional[HTTPAuthorizationCredentials] = Security(_bearer_scheme)) -> str:
     """Dependency: validate Bearer token and return the key."""
     token = credentials.credentials if credentials else None
-    if not token or token not in _API_KEYS:
+    if not token or token not in _configured_api_keys():
         raise HTTPException(
             status_code=401,
             detail={"error": "Invalid or missing API key", "hint": "Pass 'Authorization: Bearer <your-key>' header"},
