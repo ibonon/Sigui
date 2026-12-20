@@ -4,6 +4,7 @@
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat)](CONTRIBUTING.md)
 [![PyPI Downloads](https://img.shields.io/badge/PyPI-122%20downloads%20(excl.%20mirrors%2C%20since%20Jun%202026)%20%C2%B7%2025%2F30d-blue.svg)](https://pypi.org/project/sigui-sdk/)
 [![HuggingFace LoRA Adapter](https://img.shields.io/badge/🤗%20HuggingFace-Imina--Na--V2%20LoRA-orange.svg)](https://huggingface.co/Ibonon/imina_na_v2_lora)
+[![ERC-8259 Draft](https://img.shields.io/badge/ERC--8259-Draft%20%28not%20ratified%29-blueviolet.svg)](https://github.com/ethereum/ERCs)
 [![ERC-8259 Sepolia](https://img.shields.io/badge/ERC--8259-Sepolia%20(Deprecated)-red.svg)](https://sepolia.etherscan.io/address/0x3806aeb76eDD2E22D3cF66A163113c4b24243b29)
 [![Vision](https://img.shields.io/badge/🔮%20Vision-5%20Pillars-ff6b35.svg)](VISION.md)
 [![npm version](https://img.shields.io/npm/v/erc-8259?label=erc-8259&color=red)](https://www.npmjs.com/package/erc-8259)

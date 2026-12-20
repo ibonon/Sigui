@@ -89,7 +89,7 @@ export const metrics = [
   { value: "1 000 000", label: "Exemples dans le dataset", sub: "Dataset publié (MIT)" },
   { value: "92.9%*", label: "F1-Score", sub: "Estimation préliminaire, non mesurée" },
   { value: "<50ms*", label: "Latence d'inspection", sub: "Cible — non mesurée" },
-  { value: "Draft", label: "Statut ERC-8259", sub: "Brouillon dans ethereum/ERCs" },
+  { value: "Draft", label: "Statut ERC-8259", sub: "Brouillon dans ethereum/ERCs · ERC-8259 Draft (not ratified)" },
 ];
 
 export const integrations = [

@@ -41,7 +41,7 @@ export default function Footer() {
             © 2026 Sigui Protocol — Open Source (MIT)
           </p>
           <p className="font-mono text-[11px] text-[var(--text-muted)]">
-            ERC-8259 Draft · ZK-STARK (proposé) · Imina-Na V2
+            ERC-8259 Draft (not ratified) · ZK-STARK (proposé) · Imina-Na V2
           </p>
         </div>
       </div>
