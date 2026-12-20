@@ -17,7 +17,7 @@ class SiguiSecuritySkill:
     """OpenClaw Security Skill for Sigui DePIN Oracle."""
 
     def __init__(self, api_key: str | None = None, endpoint: str | None = None) -> None:
-        self.api_key = api_key or os.getenv("SIGUI_API_KEY", "sigui_live_key_alpha")
+        self.api_key = api_key or os.getenv("SIGUI_API_KEY")
         self.endpoint = (endpoint or os.getenv("SIGUI_ENDPOINT", "http://127.0.0.1:8000")).rstrip("/")
 
     def inspect_action(

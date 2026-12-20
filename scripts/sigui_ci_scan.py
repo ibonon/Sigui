@@ -17,7 +17,7 @@ from typing import List
 
 sys.stdout.reconfigure(encoding="utf-8")
 
-SIGUI_API_KEY = os.getenv("SIGUI_API_KEY", "sigui_live_key_alpha")
+SIGUI_API_KEY = os.getenv("SIGUI_API_KEY")
 SIGUI_ENDPOINT = os.getenv("SIGUI_ENDPOINT", "http://127.0.0.1:8000").rstrip("/")
 SIGUI_TARGET_DIR = os.getenv("SIGUI_TARGET_DIR", ".")
 FAIL_ON_THREAT = os.getenv("SIGUI_FAIL_ON_THREAT", "true").lower() == "true"

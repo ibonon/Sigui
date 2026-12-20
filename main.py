@@ -112,7 +112,7 @@ _OPENAPI_TAGS = [
             "**Sigui API v2** — Production-grade endpoints with Bearer auth + rate limiting. "
             "POST `/v2/evaluate` returns `inference_source`, optional `zk_proof` (?zk=true), `threat_intel_matched`. "
             "GET `/api/threat-intel` returns patterns learned by the Feedback Loop. "
-            "Default dev key: `sigui-dev-key-2026` (set `SIGUI_API_KEYS` env var in production)."
+            "Bearer auth uses the `SIGUI_API_KEY` / `SIGUI_API_KEYS` env var (no default key)."
         ),
     },
 ]

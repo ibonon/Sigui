@@ -13,11 +13,13 @@ pip install langchain-sigui-callback
 ## Quick Start
 
 ```python
+import os
+
 from langchain_sigui_callback import SiguiSecurityCallbackHandler
 from langchain.agents import initialize_agent
 
 sigui_handler = SiguiSecurityCallbackHandler(
-    api_key="your_sigui_key",
+    api_key=os.environ["SIGUI_API_KEY"],
     endpoint="http://127.0.0.1:8000",
     fail_on_block=True
 )

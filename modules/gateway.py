@@ -19,13 +19,14 @@ from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from fastapi import Depends, Security
 from loguru import logger
 
+from config import settings
+
 # ── API v2 Bearer Auth ────────────────────────────────────────────────────────
-# Keys are loaded from SIGUI_API_KEYS env var (comma-separated) or a default dev key
-_API_KEYS: set[str] = set(
-    k.strip()
-    for k in os.environ.get("SIGUI_API_KEYS", "sigui-dev-key-2026").split(",")
-    if k.strip()
-)
+# Keys are loaded from SIGUI_API_KEYS (comma-separated) or SIGUI_API_KEY.
+# No default key is provided.
+_API_KEYS: set[str] = {
+    k.strip() for k in settings.sigui_api_keys.split(",") if k.strip()
+}
 _bearer_scheme = HTTPBearer(auto_error=False)
 
 # Per-API-key rate limiting (100 req/min)
@@ -71,7 +72,6 @@ from clients.threat_registry import (
     LAYER_SPLITTING,
     threat_registry,
 )
-from config import settings
 from ecosystem.orchestrator import ecosystem_orchestrator
 from governance import hogonat_client
 from modules.ai_engines import escalation_engine, policy_brain

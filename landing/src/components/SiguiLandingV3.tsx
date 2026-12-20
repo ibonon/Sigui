@@ -60,9 +60,10 @@ export default function SiguiLandingV3() {
 
   const codeSnippets = {
     python: `# Install: pip install sigui-sdk
+import os
 from sigui_sdk import SiguiClient
 
-client = SiguiClient(api_key="sigui_live_key_alpha")
+client = SiguiClient(api_key=os.getenv("SIGUI_API_KEY"))
 
 # Intercept agent transaction before execution
 verdict = client.evaluate_action(
@@ -99,7 +100,7 @@ use sigui_rs::{SiguiOracle, ActionPayload};
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let oracle = SiguiOracle::new("sigui_live_key_alpha")?;
+    let oracle = SiguiOracle::new(&std::env::var("SIGUI_API_KEY")?)?;
     
     let verdict = oracle.evaluate(ActionPayload {
         action_type: "transfer".into(),
@@ -113,7 +114,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     curl: `# Direct HTTP v2 API call with Circle x402 Micropayment Header
 curl -X POST https://api.sigui.xyz/v2/evaluate \\
-  -H "Authorization: Bearer sigui_live_key_alpha" \\
+  -H "Authorization: Bearer $SIGUI_API_KEY" \\
   -H "Content-Type: application/json" \\
   -d '{
     "action_type": "transfer",

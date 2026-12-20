@@ -206,7 +206,8 @@ AI Agent ──── POST /evaluate ($0.001) ───────────�
 ### 1. Launch the Sigui Gateway / Tracker
 ```bash
 pip install -r requirements.txt
-pip install websockets
+# API v2 Bearer key — no default key (set in env or .env)
+export SIGUI_API_KEY="your_generated_api_key"
 uvicorn main:app --port 8000 --reload
 # Gateway API: http://localhost:8000
 ```

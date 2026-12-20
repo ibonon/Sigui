@@ -5,7 +5,7 @@ Pydantic Settings with dotenv loading
 
 from typing import Optional
 
-from pydantic import Field, model_validator
+from pydantic import AliasChoices, Field, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -120,7 +120,11 @@ class Settings(BaseSettings):
     db_path: str = Field(default="./db/sigui.db")
 
     # ─── API v2 Security ──────────────────────────────────────────────────────
-    sigui_api_keys: str = Field(default="sigui_live_key_alpha,sigui_live_key_beta,demo_key")
+    # Keys from SIGUI_API_KEYS (comma-separated) or SIGUI_API_KEY. No default key.
+    sigui_api_keys: str = Field(
+        default="",
+        validation_alias=AliasChoices("SIGUI_API_KEYS", "SIGUI_API_KEY"),
+    )
     rate_limit_per_min: int = Field(default=120)
 
     # ─── Demo Mode ────────────────────────────────────────────────────────────

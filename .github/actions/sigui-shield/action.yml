@@ -7,9 +7,8 @@ branding:
 
 inputs:
   api_key:
-    description: 'Sigui API Key for authentication'
-    required: false
-    default: 'sigui_live_key_alpha'
+    description: 'Sigui API Key for authentication (e.g. ${{ secrets.SIGUI_API_KEY }})'
+    required: true
   endpoint:
     description: 'Sigui Gateway URL'
     required: false
