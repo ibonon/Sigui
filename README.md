@@ -11,7 +11,7 @@
 [![Cairo 2.8.4](https://img.shields.io/badge/Starknet%20Cairo%202.8.4-tests%20not%20run%20(scarb%20unavailable)-lightgrey.svg)](contracts/starknet)
 
 > [!WARNING]
-> **⚠️ DEPRECATED CONTRACT** — The Vyper contract deployed at `0x3806aeb76eDD2E22D3cF66A163113c4b24243b29` predates ERC-8259 PR #2137 and does NOT include `verification_expiry`, `get_effective_tier`, or incident lifecycle (`retract_attack`/`resolve_attack`). It accepts `verification_tier` directly at registration (privilege escalation risk). **DO NOT use this address in production or as a reference implementation.** No compliant redeployment has been executed yet.
+> **⚠️ DEPRECATED CONTRACT** — The Vyper contract deployed at `0x3806aeb76eDD2E22D3cF66A163113c4b24243b29` predates ERC-8259 PR #2137 and does NOT implement the ERC-8259 Draft's `verificationExpiry` / `getEffectiveTier` semantics or incident lifecycle (`retractAttack`/`resolveAttack`; legacy `ThreatRegistry` only exposes `recordAttack`). It accepts `verification_tier` directly at registration (privilege escalation risk). **DO NOT use this address in production or as a reference implementation.** No compliant redeployment has been executed yet.
 
 > **"NexusMind is the network. Sigui is the law."**
 
@@ -118,11 +118,11 @@ Sigui includes a revolutionary Agent DID (Decentralized Identity) system that so
 
 > [!CAUTION]
 > ⚠️ **DEPRECATED CONTRACT — DO NOT USE IN PRODUCTION**  
-> The Vyper contract deployed at `0x3806aeb76eDD2E22D3cF66A163113c4b24243b29` predates ERC-8259 PR #2137 and does NOT include `verification_expiry`, `get_effective_tier`, or incident lifecycle (`retract_attack`/`resolve_attack`). It accepts `verification_tier` directly at registration (privilege escalation risk). DO NOT use this address in production or as a reference implementation. No compliant redeployment has been executed yet.
+> The Vyper contract deployed at `0x3806aeb76eDD2E22D3cF66A163113c4b24243b29` predates ERC-8259 PR #2137 and does NOT implement the ERC-8259 Draft's `verificationExpiry` / `getEffectiveTier` semantics or incident lifecycle (`retractAttack`/`resolveAttack`; legacy `ThreatRegistry` only exposes `recordAttack`). It accepts `verification_tier` directly at registration (privilege escalation risk). DO NOT use this address in production or as a reference implementation. No compliant redeployment has been executed yet.
 
 | Network | Contract | Status | Address |
 |---|---|---|---|
-| Ethereum Sepolia | ERC-8259 AgentRegistry | ⚠️ **DEPRECATED (Pre-PR #2137)** | [`0x3806aeb76eDD2E22D3cF66A163113c4b24243b29`](https://sepolia.etherscan.io/address/0x3806aeb76eDD2E22D3cF66A163113c4b24243b29) |
+| Ethereum Sepolia | ERC-8259 AgentIdentityRegistry | ⚠️ **DEPRECATED (Pre-PR #2137)** | [`0x3806aeb76eDD2E22D3cF66A163113c4b24243b29`](https://sepolia.etherscan.io/address/0x3806aeb76eDD2E22D3cF66A163113c4b24243b29) |
 
 ### 🛡️ Smart Contract Guard: `erc-8259` (2-Line Integration)
 Protect any DeFi vault, liquidity pool, or smart contract from rogue autonomous agents with **2 lines of Solidity**:
@@ -289,7 +289,7 @@ Sigui/
 - **Phase 1 ✅ Agent Identity System** - Cryptographic identity for AI agents
 - **Phase 2 ✅ NexusMind Integration** - Real P2P compute and topological metrics
 - **Phase 3 🔄 Threat Intelligence Network** - Decentralized marketplace for attack patterns
-- **Phase 4 🔄 Open Protocol Draft** - ERC-8259 AgentRegistry: Initial Sepolia deployment (`0x3806aeb76eDD2E22D3cF66A163113c4b24243b29` — ⚠️ Deprecated pre-PR #2137) **DEPRECATED** (predates PR #2137). No compliant redeployment has been executed yet.
+- **Phase 4 🔄 Open Protocol Draft** - ERC-8259 AgentIdentityRegistry: Initial Sepolia deployment (`0x3806aeb76eDD2E22D3cF66A163113c4b24243b29` — ⚠️ Deprecated pre-PR #2137) **DEPRECATED** (predates PR #2137). No compliant redeployment has been executed yet.
 - **Phase 5 🔮 Edge Security & TinyML** - Pushing security to the absolute edge of the network.
   - **On-Chip Protection**: Ultra-quantized "Sigui Lite" models running directly inside Hardware Wallets (Ledger, Trezor) to proactively block malicious signatures (e.g., hidden `setApprovalForAll` drains) in an air-gapped environment.
   - **Autonomous DePIN & IoT**: Empowering constrained physical infrastructure and sensors to locally validate the security of their own on-chain micro-transactions without cloud latency.

@@ -24,7 +24,7 @@ These agents want credit. They generate yield. They have track records.
 
 ## What Sigui Offers: The Agent Credit Score
 
-Sigui's **ERC-8259 AgentRegistry** (initial testnet deployment: `0x3806aeb76eDD2E22D3cF66A163113c4b24243b29` — ⚠️ **DEPRECATED**, pre-PR #2137) generates a
+Sigui's **ERC-8259 AgentIdentityRegistry** (initial testnet deployment: `0x3806aeb76eDD2E22D3cF66A163113c4b24243b29` — ⚠️ **DEPRECATED**, pre-PR #2137) generates a
 **cryptographic credit score** for every registered AI agent.
 
 ### Score Components (0–1000)

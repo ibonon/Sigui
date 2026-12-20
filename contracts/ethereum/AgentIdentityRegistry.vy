@@ -4,8 +4,10 @@
 @notice [DEPRECATED] DEPRECATION NOTICE:
         This Vyper contract is DEPRECATED and is preserved for historical reference only.
         The deployment at Sepolia 0x3806aeb76eDD2E22D3cF66A163113c4b24243b29 predates
-        ERC-8259 community PR #2137. It lacks verification_expiry, get_effective_tier,
-        and allows direct verification_tier setting at registration (privilege escalation).
+        ERC-8259 community PR #2137. It lacks the ERC-8259 Draft's verificationExpiry
+        and getEffectiveTier, allows direct verification_tier setting at registration
+        (privilege escalation), and its companion ThreatRegistry only exposes
+        recordAttack (no retractAttack/resolveAttack).
         
         The reference implementation for the ERC-8259 Draft is written in
         Solidity and maintained under:
