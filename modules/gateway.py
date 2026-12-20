@@ -1592,7 +1592,8 @@ def register_routes(app: FastAPI):
             "zk_proof": zk_proof,
             "zk_error": zk_error_sa,
             "inference_source": "gpu_imina_na",
-            "inference_time_ms": 35.3
+            "inference_time_ms": 35.3,
+            "inference_time_note": "35.3 ms is a preliminary, unmeasured estimate — not a benchmark result.",
         }
 
     @app.get("/api/dataset-stats", tags=["Security v2"])
@@ -1608,6 +1609,7 @@ def register_routes(app: FastAPI):
             "target_model": "Qwen2-VL-7B (Fine-tuned)",
             "hardware_target": "AMD Instinct MI300X GPU (192GB HBM3)",
             "inference_latency_benchmark_ms": 35.3,
-            "scan_capacity_per_sec": 4280
+            "scan_capacity_per_sec": 4280,
+            "metrics_note": "Latency (35.3 ms) and scan capacity (4280/s) are preliminary, unmeasured estimates — not benchmark results; no benchmark artifact published.",
         }
 

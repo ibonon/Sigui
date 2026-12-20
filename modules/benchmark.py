@@ -106,6 +106,7 @@ class BenchmarkService:
             "vision_layer": {
                 "baseline_ms": 35.30,
                 "target_ms": 35.30,
+                "note": "35.30 ms is a preliminary, unmeasured estimate — not a benchmark result.",
             },
             "quality": {
                 "block_rate_recent": block_rate,

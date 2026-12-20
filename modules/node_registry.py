@@ -438,6 +438,7 @@ class NodeRegistry:
                 "model": "Imina-Na v2_lora",
                 "f1_score": 92.9,
                 "avg_latency_ms": 48.0,
+                "metrics_note": "Preliminary estimates only — not measured; no benchmark artifact published.",
                 "nodes_with_gpu": sum(
                     1 for n in active if n.capabilities.imina_na
                 ),

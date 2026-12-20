@@ -230,7 +230,7 @@ export function VisionMetricsPanel({
         </div>
         <div style={{ textAlign: 'right' }}>
           <div style={{ fontSize: '18px', fontWeight: 'bold', fontFamily: fontMono, color: '#fff' }}>35.3*<span style={{ fontSize: '14px', color: '#94a3b8' }}>ms</span></div>
-          <div style={{ fontSize: '12px', color: 'var(--emerald)' }}>Avg Latency (est.)</div>
+          <div style={{ fontSize: '12px', color: 'var(--emerald)' }}>Avg Latency (est., not measured)</div>
         </div>
       </div>
 
