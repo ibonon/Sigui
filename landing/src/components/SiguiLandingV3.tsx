@@ -141,7 +141,7 @@ curl -X POST https://api.sigui.xyz/v2/evaluate \\
       tag: "NETWORK EFFECT MOAT",
       title: "Agent Stack Infiltration ('Sigui Inside')",
       subtitle: "The Standard for ElizaOS, Virtuals & OpenClaw",
-      desc: "By embedding Sigui evaluation badges across major agent frameworks (ElizaOS, Virtuals, Autonolas, OpenClaw), non-compliant agents are rejected by peers. Powered by the proprietary Sigui DePIN-1M dataset (1,000,000 transaction graph topologies).",
+      desc: "By embedding Sigui evaluation badges across major agent frameworks (ElizaOS, Virtuals, Autonolas, OpenClaw), non-compliant agents would be rejected by peers. Powered by the public Sigui DePIN-1M dataset (1,000,000 labeled examples, MIT license).",
       metric: "1M+",
       metricLabel: "Topovision Graph Dataset",
       badge: "Framework Moat",
@@ -162,10 +162,10 @@ curl -X POST https://api.sigui.xyz/v2/evaluate \\
       num: "04",
       tag: "DEPIN HARDWARE SCALING",
       title: "AMD MI300X Distributed Node Network",
-      subtitle: "Sub-50ms Vision Inference at Scale",
-      desc: "LoRA adapter (Imina Na V2) on a Qwen2-VL-7B base, served across distributed AMD MI300X GPU nodes running ROCm. Nodes earn automated Circle x402 USDC micropayments ($0.001 per evaluation) for executing inference.",
-      metric: "<38ms",
-      metricLabel: "Avg Vision Latency",
+      subtitle: "Vision Inference Target <50ms (Preliminary Estimate)",
+      desc: "LoRA adapter (Imina Na V2) on a Qwen2-VL-7B base, designed to be served across distributed AMD MI300X GPU nodes running ROCm. Node rewards via Circle x402 USDC micropayments ($0.001 per evaluation) are a roadmap item; no deployment is verified.",
+      metric: "<38ms*",
+      metricLabel: "Avg Vision Latency (est., unmeasured)",
       badge: "AMD ROCm Stack",
     },
     {
@@ -204,7 +204,7 @@ curl -X POST https://api.sigui.xyz/v2/evaluate \\
         </h1>
 
         <p style={{ fontSize: "1.15rem", color: "#9ca3af", maxWidth: "780px", margin: "0 auto 36px auto", lineHeight: 1.6 }}>
-          Sigui inspects multi-agent transactions in under <strong style={{ color: "#0ea5e9" }}>50ms</strong> before on-chain execution. Powered by AMD MI300X vision models (<strong style={{ color: "#10b981" }}>Imina Na V2</strong>), zero-knowledge proofs (<strong style={{ color: "#8b5cf6" }}>ZK-Sigui</strong>), and Circle x402 USDC micropayments.
+          Sigui is designed to inspect multi-agent transactions with a target under <strong style={{ color: "#0ea5e9" }}>50ms</strong> before on-chain execution (preliminary, unmeasured estimate). Powered by AMD MI300X vision models (<strong style={{ color: "#10b981" }}>Imina Na V2</strong>), zero-knowledge proofs (<strong style={{ color: "#8b5cf6" }}>ZK-Sigui</strong>), and Circle x402 USDC micropayments. *Estimates only; no benchmark published.
         </p>
 
         <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "16px", marginBottom: "48px" }}>
@@ -212,7 +212,7 @@ curl -X POST https://api.sigui.xyz/v2/evaluate \\
             href="http://localhost:3000"
             style={{ background: "linear-gradient(135deg, #10b981 0%, #059669 100%)", color: "#000", fontWeight: 700, padding: "14px 28px", borderRadius: "12px", fontSize: "15px", textDecoration: "none", boxShadow: "0 0 24px rgba(16, 185, 129, 0.4)" }}
           >
-            ⚡ Launch Live Oracle App →
+            ⚡ Open Oracle Simulator →
           </a>
           <a
             href="https://github.com/ibonon/Sigui"
@@ -240,7 +240,7 @@ curl -X POST https://api.sigui.xyz/v2/evaluate \\
       <section style={{ padding: "80px 24px", background: "rgba(15, 23, 42, 0.5)", borderTop: "1px solid rgba(148, 163, 184, 0.1)" }}>
         <div style={{ maxWidth: "1000px", margin: "0 auto" }}>
           <div style={{ textAlign: "center", marginBottom: "40px" }}>
-            <span style={{ color: "#0ea5e9", fontFamily: "JetBrains Mono, monospace", fontSize: "12px", textTransform: "uppercase" }}>Live Interactive Demo</span>
+            <span style={{ color: "#0ea5e9", fontFamily: "JetBrains Mono, monospace", fontSize: "12px", textTransform: "uppercase" }}>Interactive Simulation</span>
             <h2 style={{ fontSize: "2.4rem", fontWeight: 800, marginTop: "8px" }}>Test the Sigui Security Pipeline</h2>
           </div>
 
@@ -267,12 +267,12 @@ curl -X POST https://api.sigui.xyz/v2/evaluate \\
             </div>
 
             <div style={{ background: "#0a0d14", border: "1px solid rgba(148, 163, 184, 0.2)", borderRadius: "12px", padding: "20px", minHeight: "140px", fontFamily: "JetBrains Mono, monospace" }}>
-              {simRunning && <div style={{ color: "#0ea5e9" }}>RUNNING SIGUI ORACLE PIPELINE (MI300X GPU INFERENCE)…</div>}
+              {simRunning && <div style={{ color: "#0ea5e9" }}>RUNNING SIMULATED SIGUI ORACLE PIPELINE…</div>}
               {!simRunning && !simResult && <div style={{ color: "#6b7280" }}>Click a scenario button above to run evaluation.</div>}
               {!simRunning && simResult && (
                 <div>
                   <div style={{ fontSize: "18px", fontWeight: 800, color: simResult.decision === "ALLOW" ? "#10b981" : simResult.decision === "BLOCK" ? "#f43f5e" : "#f59e0b" }}>
-                    VERDICT: {simResult.decision} ({simResult.processing_time_ms}ms)
+                    VERDICT: {simResult.decision} ({simResult.processing_time_ms}ms, simulated)
                   </div>
                   <div style={{ fontSize: "12px", color: "#9ca3af", marginTop: "8px" }}>{simResult.reason}</div>
                 </div>

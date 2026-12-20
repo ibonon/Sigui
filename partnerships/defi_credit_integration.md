@@ -2,6 +2,8 @@
 
 > **For: Aave, Morpho, Compound, Euler Finance**
 > Version 1.0 — June 2026
+>
+> **Note:** ce document est une proposition d'intégration. Les chiffres d'écosystème ci-dessous sont des estimations tierces non vérifiées dans cet audit ; le modèle de score et les frais sont des propositions non mesurées.
 
 ---
 
@@ -128,7 +130,7 @@ that's $1.5B in agent loans → **$75k-$750k/year in Sigui fees** (mostly your m
 
 1. **ElizaOS has 12,000+ GitHub stars** — the agent economy is not theoretical
 2. **Virtuals Protocol** agents already hold real tokens and execute real DeFi transactions
-3. **First mover advantage** — No other protocol has solved agent creditworthiness
+3. **Early mover opportunity** — Agent creditworthiness remains largely unaddressed in DeFi (no exclusivity claimed)
 4. **Standards track** — ERC-8259 is a Draft ERC in `ethereum/ERCs` (not yet ratified)
 
 ---

@@ -109,7 +109,7 @@ export default function InstallSection() {
             >
               <div className="flex items-center gap-2 mb-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-[var(--status-green)]" />
-                <span className="text-[var(--status-green)]">Transaction inspectée — 38ms</span>
+                <span className="text-[var(--status-green)]">Exemple de sortie (illustratif) — ~38 ms (estimation)</span>
               </div>
               <div className="text-[var(--text-muted)]">
                 <span className="text-[var(--accent)]">verdict:</span> SAFE — confiance 0.97<br />

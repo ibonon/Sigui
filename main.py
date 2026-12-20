@@ -302,17 +302,17 @@ async def lifespan(app: FastAPI):
 app = FastAPI(
     title="Sigui — Security Firewall for the Agentic Economy",
     description=(
-        "**Sigui** is the first decentralized security protocol for AI agents.\n\n"
-        "Every agent that moves USDC calls `/evaluate` for **$0.001 via x402**.\n"
-        "In **<50ms**, the 6-layer pipeline returns: **ALLOW / BLOCK / ESCALATE**.\n\n"
-        "**Architecture:**\n"
-        "- 🧮 **Kanaga Risk Engine** — PyTorch (ROCm on AMD MI300X if available)\n"
-        "- 👁 **Imina Na Vision** — Qwen2-VL LoRA fine-tuned on 10k Dogon graphs\n"
-        "- 🧠 **Lebe Escalation** — Qwen2.5-3B on AMD MI300X (Claude fallback)\n"
-        "- 🏛 **Hogonat DAO** — On-chain staking governance (Vyper, Arc L1)\n"
-        "- 🔗 **ThreatRegistry** — Immutable on-chain attack log\n"
+        "**Sigui** is an open-source project for a decentralized security layer for AI agents.\n\n"
+        "Proposed flow: agents call `/evaluate` for **$0.001 via x402**.\n"
+        "With a target latency under **50ms** (preliminary, unmeasured estimate), the 6-layer pipeline is designed to return: **ALLOW / BLOCK / ESCALATE**.\n\n"
+        "**Architecture (design overview):**\n"
+        "- 🧮 **Kanaga Risk Engine** — PyTorch (ROCm on AMD MI300X target; deployment not verified)\n"
+        "- 👁 **Imina Na Vision** — Imina-Na V2 LoRA adapter on Qwen2-VL-7B base (published training dataset: 1,000,000 examples)\n"
+        "- 🧠 **Lebe Escalation** — Qwen2.5-3B on AMD MI300X (Claude fallback) — roadmap component\n"
+        "- 🏛 **Hogonat DAO** — Vyper governance source (legacy Sepolia contract deprecated; compliant deployment pending)\n"
+        "- 🔗 **ThreatRegistry** — attack registry contract source (persistence only when a deployment is configured)\n"
         "- 💾 **MemoClaw** — Episodic memory + self-critique policy adaptation\n\n"
-        "*The loop is fully closed. Zero human intervention.*"
+        "*The loop is designed to be fully closed, with no human intervention. Metrics are unmeasured estimates; no benchmark artifact is published.*"
     ),
     version="2.0.0",
     docs_url="/docs",

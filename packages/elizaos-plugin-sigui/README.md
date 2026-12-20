@@ -16,7 +16,7 @@ Autonomous AI agents in Web3 execute multi-step financial actions (swaps, transf
 * **Mixing Chains**: Obfuscated transaction hops designed to launder stolen funds.
 * **Honeypot Contracts & Rug Pulls**: Unverified or malicious bytecode trapping agent liquidity.
 
-`plugin-sigui` acts as a **real-time pre-execution firewall** for any ElizaOS agent. In `<50ms`, transactions are visually and heuristically evaluated, returning an immutable verdict: `ALLOW`, `BLOCK`, or `ESCALATE`.
+`plugin-sigui` acts as a **pre-execution firewall** for any ElizaOS agent. With a target latency of `<50ms` (preliminary, unmeasured estimate), transactions are visually and heuristically evaluated, returning a verdict: `ALLOW`, `BLOCK`, or `ESCALATE`.
 
 ---
 
@@ -81,8 +81,8 @@ export const agent = {
 
 * **Adapter:** Imina-Na V2 LoRA adapter on Qwen2-VL-7B (`Ibonon/imina_na_v2_lora`; base model per `adapter_config.json`: `unsloth/qwen2-vl-7b-instruct-unsloth-bnb-4bit`).
 * **Dataset:** [Sigui-DePIN-1M](https://huggingface.co/datasets/Ibonon/sigui-depin-1m) (1,000,000 annotated blockchain transaction topologies).
-* **Inference Latency:** Average `35.3ms` (AMD MI300X hardware).
-* **Detection F1-Score:** `92.9%` against adversarial honeypots and drain patterns.
+* **Inference Latency:** `35.3ms` — preliminary, unmeasured estimate (AMD MI300X target; no benchmark report published).
+* **Detection F1-Score:** `92.9%` — preliminary, unmeasured estimate against adversarial honeypots and drain patterns.
 * **Zenodo Preprint (not peer-reviewed):** [DOI: 10.5281/zenodo.20550562](https://doi.org/10.5281/zenodo.20550562)
 
 ---

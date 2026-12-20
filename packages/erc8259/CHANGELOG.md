@@ -74,7 +74,7 @@ All notable changes to the `erc-8259` NPM package are documented here.
 - Reconciled `IAgentIdentityRegistry.sol` with upstream ERC-8259 (PR #2137, PR #2139).
 - Removed `verificationTier` parameter from `registerAgent()`.
 - Added `verificationExpiry` and `getEffectiveTier()`.
-- Added explicit normative requirement for `calculateTrustScore()` to use `getEffectiveTier()`.
+- Added explicit requirement in the ERC-8259 Draft for `calculateTrustScore()` to use `getEffectiveTier()`.
 - Fixed NatSpec comment syntax in `ERC8259Guard.sol`.
 
 ---

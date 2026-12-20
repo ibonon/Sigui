@@ -5,15 +5,15 @@ This directory contains the Aptos Move smart contracts for the Sigui Protocol, t
 ## Architecture
 
 Sigui Protocol on Aptos utilizes two core modules:
-1. **`agent_reputation`**: Implements the ERC-8259 identity and reputation standard for AI agents on-chain.
+1. **`agent_reputation`**: Move source prototype for ERC-8259 Draft identity and reputation concepts (source only, not deployed; not a compliant ERC-8259 implementation).
 2. **`threat_registry`**: A decentralized ledger of visual/semantic AI threat patterns, validated by multi-oracles.
 
 ## Formal Verification (Move Prover)
 
-The contracts are equipped with `spec` blocks designed for the Move Prover. This provides mathematical guarantees about the contract behavior, eliminating classes of runtime errors.
+The contracts are equipped with `spec` blocks designed for the Move Prover. **The Move Prover has not been executed in this repository**, so these specs are unverified and provide no mathematical guarantee yet.
 
-- Safety properties are defined for reputation score bounds.
-- Access control validation is formally verified.
+- Safety properties are written for reputation score bounds (not proved).
+- Access control validation is specified but not formally verified.
 
 ## Prerequisites
 
@@ -51,4 +51,4 @@ chmod +x deploy_testnet.sh
 
 ## High-Performance DePIN
 
-By deploying on Aptos, Sigui leverages **Block-STM** (Software Transactional Memory) parallel execution. This allows the network of Oracles to process thousands of simultaneous visual inspection verdicts per second with sub-second finality.
+If deployed on Aptos, Sigui would leverage **Block-STM** (Software Transactional Memory) parallel execution. The throughput claim (thousands of simultaneous inspections per second) is a design target, not a measured result.

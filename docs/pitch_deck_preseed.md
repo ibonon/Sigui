@@ -4,6 +4,8 @@
 > *"We're building the native regulatory layer of the post-human economy.
 > Every AI agent that moves value goes through Sigui."*
 
+> **Note on figures:** market-size, ARR and ecosystem adoption figures in this deck are planning assumptions or third-party estimates, not independently verified in this audit. Technical figures marked with an asterisk are preliminary, unmeasured estimates; no benchmark artifact is published.
+
 ---
 
 ## Slide 1 — The Hook
@@ -55,11 +57,13 @@ without human review. Without a security oracle:
 ├─────────────────┼───────────────────┼───────────────────┤
 │  $0.001/eval     │  BPS on loans      │  Enterprise tier  │
 │  Real-time       │  ERC-8259 score    │  Zero-knowledge   │
-│  <50ms verdict   │  0–1000 scale      │  proof system     │
+│  <50ms target*   │  0–1000 scale      │  proof system     │
 │  ALLOW/BLOCK/    │  Dynamic limits    │  HFT-ready        │
 │  ESCALATE        │  Rate adjustments  │  Strategy private │
 └─────────────────┴───────────────────┴───────────────────┘
 ```
+
+*<50ms is a preliminary, unmeasured estimate; no benchmark artifact is published.*
 
 ---
 
@@ -69,10 +73,10 @@ without human review. Without a security oracle:
 |---|---|
 | 🟢 PyPI Downloads | **122 excluding mirrors since June 2026** — 25/30 days (pypistats, 2026-12-19) |
 | ⚠️ Prototype Contract | **ERC-8259 on Sepolia (Legacy Vyper — Deprecated)** — `0x3806...3b29` (No compliant redeployment executed yet) |
-| 🟢 Live AI Model | **Imina Na V2** running on A10G GPU (Modal) |
-| 🟢 Dataset | **1,000,000** transaction graph topologies — unique in the world |
+| 🟡 AI Artifact | **Imina-Na V2 LoRA adapter** published (`Ibonon/imina_na_v2_lora`); A10G/Modal deployment not verified (roadmap) |
+| 🟢 Dataset | **1,000,000** transaction graph topologies published on Hugging Face |
 | 🟢 P2P Network | **NexusMind** — real WebSockets mesh, not a simulation |
-| 🟡 Academic Paper | **Trustformer** — arXiv submission in progress |
+| 🟡 Academic Paper | **Trustformer** — Zenodo preprint published (not peer-reviewed); arXiv not submitted |
 | 🟡 ERC-8259 Status | **ERC-8259** — Draft in `ethereum/ERCs` (PRs #2137, #2138, #2139, #2142 merged; not ratified) |
 
 **We built this with zero funding, from Bobo-Dioulasso, Burkina Faso.**
@@ -85,15 +89,15 @@ without human review. Without a security oracle:
 
 **1. The Dataset**
 Sigui DePIN-1M: 1,000,000 transaction graph topologies labeled with attack patterns.
-Nobody else has this. Training a competitor model would take 18+ months of data collection.
+The dataset is public; building a comparable corpus would require substantial additional data collection (no timeline is claimed).
 
 **2. The Model**
 Imina Na V2 — LoRA adapter (r=16, α=32) on Qwen2-VL-7B base (`Ibonon/imina_na_v2_lora`; base model per adapter_config.json: `unsloth/qwen2-vl-7b-instruct-unsloth-bnb-4bit`).
-Trained to see graph topology in visual form — a fundamentally different approach
+Designed for visual graph-topology inspection — a fundamentally different approach
 from rule-based security engines.
 
 **3. The Standard**
-ERC-8259 is not a product. It's a **protocol standard**.
+ERC-8259 is not yet a product. It is a **Draft ERC in `ethereum/ERCs`** (not ratified).
 If Ethereum adopts ERC-8259, every wallet, every DEX, every lending protocol
 will need to interface with Sigui.
 

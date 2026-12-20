@@ -46,16 +46,16 @@
     
     <!-- 01. HERO -->
     <section class="sigui-hero fade-up">
-      <div class="sigil">06 — Scientific Research &amp; Empirical Benchmarks</div>
+      <div class="sigil">06 — Scientific Research &amp; Preliminary Estimates</div>
 
       <h1 class="headline">
-        Empirical Evidence &amp; Performance:<br /><span>Sub-40ms Vision AI on AMD MI300X</span>
+        Research Notes &amp; Preliminary Estimates:<br /><span>Vision AI on AMD MI300X (Not Benchmarked)</span>
       </h1>
 
       <p class="subline">
-        Sigui documents its architecture in a Zenodo preprint (not peer-reviewed): 
-        fine-tuned multimodal vision transformers running on AMD Instinct™ MI300X accelerators delivering 92.9% F1-score.
-        Zenodo preprint with persistent DOI.
+        Sigui documents its architecture in a Zenodo preprint (not peer-reviewed).
+        The figures below are preliminary, unmeasured estimates for fine-tuned multimodal vision
+        transformers on AMD Instinct™ MI300X accelerators; no benchmark artifact has been published.
       </p>
 
       <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 10px;">
@@ -69,19 +69,19 @@
       <div class="status-cell">
         <span class="k">Macro F1-Score</span>
         <span class="v" style="color: var(--safe);">92.9%</span>
-        <span class="sub">10,000 Test Graphs</span>
+        <span class="sub">Preliminary estimate — not measured</span>
       </div>
 
       <div class="status-cell">
         <span class="k">ROC-AUC Score</span>
         <span class="v" style="color: var(--gold);">0.967</span>
-        <span class="sub">Discriminative Power</span>
+        <span class="sub">Estimate — not measured</span>
       </div>
 
       <div class="status-cell">
         <span class="k">AMD MI300X Latency</span>
         <span class="v" style="color: var(--safe);">35.3 ms</span>
-        <span class="sub">ROCm 6.2 + vLLM FP16</span>
+        <span class="sub">Estimate — not measured</span>
       </div>
 
       <div class="status-cell">
@@ -97,11 +97,15 @@
       </div>
     </section>
 
-    <!-- 03. BENCHMARK COMPARISON TABLE -->
+    <p style="text-align: center; font-family: var(--mono); font-size: 11px; color: var(--muted); margin: -18px 0 34px;">
+      All performance figures on this page are preliminary, unmeasured estimates. No test run, benchmark report or evaluation artifact is published.
+    </p>
+
+    <!-- 03. PRELIMINARY ESTIMATES TABLE -->
     <section class="sigui-card fade-up" style="margin-bottom: 50px; background: rgba(14, 14, 18, 0.95);">
       <div class="card-header">
-        <span class="card-title">🔬 Detection Accuracy &amp; Hardware Latency Benchmark</span>
-        <span class="brand-badge">EVALUATED ON 10,000 TEST GRAPHS</span>
+        <span class="card-title">🔬 Preliminary Detection &amp; Latency Estimates (Not Benchmarks)</span>
+        <span class="brand-badge">ESTIMATES — NO TEST RUN PUBLISHED</span>
       </div>
 
       <div style="overflow-x: auto;">
@@ -110,17 +114,17 @@
             <tr style="border-bottom: 1px solid var(--border); color: var(--gold);">
               <th style="padding: 14px 16px;">MODEL / ARCHITECTURE</th>
               <th style="padding: 14px 16px;">HARDWARE ACCELERATOR</th>
-              <th style="padding: 14px 16px;">MACRO F1</th>
-              <th style="padding: 14px 16px;">PRECISION</th>
-              <th style="padding: 14px 16px;">RECALL</th>
-              <th style="padding: 14px 16px;">MEAN LATENCY</th>
+              <th style="padding: 14px 16px;">MACRO F1 (EST.)</th>
+              <th style="padding: 14px 16px;">PRECISION (EST.)</th>
+              <th style="padding: 14px 16px;">RECALL (EST.)</th>
+              <th style="padding: 14px 16px;">MEAN LATENCY (EST.)</th>
             </tr>
           </thead>
           <tbody>
             <!-- Winner row -->
             <tr class="highlight-row" style="border-bottom: 1px solid var(--border-light);">
               <td style="padding: 14px 16px; font-weight: 600; color: var(--ivory);">
-                ⭐ Imina-Na V2 (Qwen2-VL-7B LoRA)
+                ⭐ Imina-Na V2 (Qwen2-VL-7B LoRA) — estimate
               </td>
               <td style="padding: 14px 16px; color: var(--gold); font-weight: 600;">
                 AMD Instinct MI300X (ROCm)
@@ -157,12 +161,15 @@
           </tbody>
         </table>
       </div>
+      <p style="font-family: var(--mono); font-size: 10px; color: var(--muted); padding: 12px 16px 0; margin: 0;">
+        Illustrative estimates only; the GNN and rule-scanner baselines are not reproduced in this repository either.
+      </p>
     </section>
 
     <!-- 04. THREE RESEARCH PILLARS -->
     <div style="margin-bottom: 20px;">
       <div class="sigil">Scientific Foundations</div>
-      <h2 style="font-family: var(--mono); font-size: 20px; color: var(--ivory);">Key Research Findings from the Paper</h2>
+      <h2 style="font-family: var(--mono); font-size: 20px; color: var(--ivory);">Key Research Proposals from the Paper</h2>
     </div>
 
     <div class="grid-3" style="margin-bottom: 50px;">
@@ -182,7 +189,7 @@
           <span class="brand-badge">PILLAR 2</span>
         </div>
         <p class="card-desc">
-          The 192GB HBM3 memory bandwidth on the AMD Instinct MI300X enables full FP16 model weights to remain pinned in memory. This eliminates KV cache page swapping and enables sustained sub-40ms execution under concurrent agent loads.
+          The 192GB HBM3 memory bandwidth on the AMD Instinct MI300X is intended to keep full FP16 model weights pinned in memory. This is designed to eliminate KV cache page swapping and support sustained sub-40ms execution (preliminary, unmeasured estimate).
         </p>
       </div>
 
@@ -192,7 +199,7 @@
           <span class="brand-badge">PILLAR 3</span>
         </div>
         <p class="card-desc">
-          Generating cryptographic witnesses over the BN128 scalar field allows on-chain smart contracts on Aptos and Ethereum to verify model classifications in under 5,000 gas units, ensuring zero leak of private agent trade parameters.
+          Generating cryptographic witnesses over the BN128 scalar field is designed to let on-chain smart contracts on Aptos and Ethereum verify model classifications with a target below 5,000 gas units (not measured). No on-chain verifier is claimed to be deployed, and the proof design aims to avoid leaking private agent trade parameters.
         </p>
       </div>
     </div>
@@ -271,7 +278,7 @@
             The autonomous AI security layer and ZK-shield for Web3 agent treasuries across EVM, Move, and SVM.
           </p>
           <div class="status-pill" style="display: inline-flex;">
-            <div class="pulse-dot"></div> ORACLE LIVE
+            <div class="pulse-dot"></div> ORACLE PREVIEW
           </div>
         </div>
 

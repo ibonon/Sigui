@@ -29,33 +29,33 @@ export function ScientificMetrics() {
   return (
     <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
       <div className="panel p-4 border-t-2 border-[#10b981]">
-        <div className="text-xs text-muted font-mono mb-1">Spectral Radius</div>
+        <div className="text-xs text-muted font-mono mb-1">Spectral Radius (simulated)</div>
         <div className="text-2xl font-bold text-white">{stats.spectralRadius.toFixed(3)}</div>
-        <div className="text-[10px] text-dim">Convergence boundary</div>
+        <div className="text-[10px] text-dim">Simulated placeholder — not measured</div>
       </div>
       
       <div className="panel p-4 border-t-2 border-[#0ea5e9]">
-        <div className="text-xs text-muted font-mono mb-1">Network Entropy</div>
+        <div className="text-xs text-muted font-mono mb-1">Network Entropy (simulated)</div>
         <div className="text-2xl font-bold text-white">{stats.entropy.toFixed(2)} nats</div>
-        <div className="text-[10px] text-dim">Information distribution</div>
+        <div className="text-[10px] text-dim">Simulated placeholder — not measured</div>
       </div>
       
       <div className="panel p-4 border-t-2 border-[#ef4444]">
-        <div className="text-xs text-muted font-mono mb-1">Variance Alert</div>
+        <div className="text-xs text-muted font-mono mb-1">Variance Alert (simulated)</div>
         <div className={`text-2xl font-bold ${varianceColor}`}>{stats.variance.toFixed(3)}</div>
-        <div className="text-[10px] text-dim">Informational collapse risk</div>
+        <div className="text-[10px] text-dim">Simulated placeholder — not measured</div>
       </div>
 
       <div className="panel p-4 border-t-2 border-[#f6c90e]">
-        <div className="text-xs text-muted font-mono mb-1">Energy Average</div>
+        <div className="text-xs text-muted font-mono mb-1">Energy Average (simulated)</div>
         <div className="text-2xl font-bold text-white">{Math.round(stats.avgWatts)} W</div>
-        <div className="text-[10px] text-dim">Local consumption</div>
+        <div className="text-[10px] text-dim">Simulated placeholder — not measured</div>
       </div>
 
       <div className="panel p-4 border-t-2 border-[#8b5cf6]">
-        <div className="text-xs text-muted font-mono mb-1">Efficiency (η)</div>
+        <div className="text-xs text-muted font-mono mb-1">Efficiency (η, simulated)</div>
         <div className="text-2xl font-bold text-white">{stats.eta.toFixed(3)}</div>
-        <div className="text-[10px] text-dim">TKN / Watt coefficient</div>
+        <div className="text-[10px] text-dim">Simulated placeholder — not measured</div>
       </div>
     </div>
   );

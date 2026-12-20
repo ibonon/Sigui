@@ -7,7 +7,7 @@ const milestones = [
     quarter: "Q1 2026",
     status: "done",
     items: [
-      { label: "Dataset Sigui-DePIN-1M généré (1.87M txs réelles)", done: true },
+      { label: "Dataset Sigui-DePIN-1M publié (1 000 000 exemples)", done: true },
       { label: "Imina-Na V2 — Fine-tuning LoRA sur Qwen2-VL-7B-Instruct (r=16, α=32)", done: true },
       { label: "SDK Python v0.3 publié sur PyPI", done: true },
       { label: "Intégrations LangChain / CrewAI / AutoGen / LangGraph", done: true },
@@ -38,7 +38,7 @@ const milestones = [
     quarter: "Q4 2026",
     status: "planned",
     items: [
-      { label: "Aptos Mainnet — DePIN node network live", done: false, chain: "aptos" },
+      { label: "Aptos Mainnet — réseau de nœuds DePIN (planifié, non déployé)", done: false, chain: "aptos" },
       { label: "OpenRouter — Imina-Na V2 comme provider public", done: false },
       { label: "Soumission NeurIPS / ICML (Trustformer paper)", done: false },
       { label: "Ecosystem: Ethereum, Arbitrum, Base, Polygon oracles", done: false },

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sigui Protocol | Sentinel AI Security Oracle</title>
+  <title>Sigui Protocol | Sentinel Interactive Simulation (Preview)</title>
   <link rel="stylesheet" href="css/sigui-theme.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -556,7 +556,7 @@
     <div class="nav-right">
       <div class="status-pill">
         <div class="pulse-dot"></div>
-        ORACLE LIVE • AMD MI300X
+        ORACLE PREVIEW • SIMULATION (MI300X TARGET)
       </div>
       <button class="nav-mobile-toggle" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
     </div>
@@ -564,15 +564,15 @@
 
   <!-- Main Scene -->
   <div class="scene">
-    <div class="sigil">DePIN AI Security Oracle</div>
+    <div class="sigil">DePIN AI Security — Interactive Simulation</div>
 
     <h1 class="headline">
-      Audit any <span>contract topology</span><br />before execution.
+      Simulate auditing any <span>contract topology</span><br />before execution.
     </h1>
 
     <p class="subline">
-      Real-time multimodal vision inspection (Qwen2-VL on AMD MI300X) + ZK proofs (PoC simulation; Circom circuit in progress).<br />
-      Sub-50ms pre-execution defense against Drain Stars, Mixer Chains, and Honeypots.
+      Static interactive simulation of multimodal vision inspection (Imina-Na V2 LoRA adapter target on AMD MI300X) and ZK proof UI (simulated; no proof generated).<br />
+      Target sub-50ms pre-execution defense against Drain Stars, Mixer Chains, and Honeypots (preliminary, unmeasured estimate). No live model or endpoint is connected.
     </p>
 
     <!-- Search Box -->
@@ -593,7 +593,7 @@
 
       <!-- Preset Demos -->
       <div class="presets">
-        <span class="preset-label">Live Test Scenarios:</span>
+        <span class="preset-label">Simulated Test Scenarios:</span>
         <button type="button" class="preset-chip chip-drain" id="btnDrain">🚨 DRAIN_STAR Demo</button>
         <button type="button" class="preset-chip chip-mix" id="btnMixer">⚡ MIXING_CHAIN Demo</button>
         <button type="button" class="preset-chip chip-safe" id="btnSafe">✅ SAFE_SWAP Demo</button>
@@ -615,12 +615,12 @@
             <span id="riskScore">—</span>
           </div>
           <div class="result-item">
-            <label>Inference Time</label>
-            <span id="latencyMs">35.3ms</span>
+            <label>Inference Time (simulated)</label>
+            <span id="latencyMs">35.3ms (est.)</span>
           </div>
           <div class="result-item">
             <label>ZK Validity</label>
-            <span id="zkProof">Groth16 BN128 (Circom v1 Verified)</span>
+            <span id="zkProof">Simulated proof placeholder (not verified)</span>
           </div>
         </div>
         <div class="result-reason" id="resultReason"></div>
@@ -641,9 +641,9 @@
           <div class="scan-line"></div>
           <div class="vision-overlay active" id="visionOverlay">
             <div><span class="tag">TOPOLOGY DETECTED:</span> <span id="vTopology">DRAIN_STAR</span></div>
-            <div><span class="tag">MODEL:</span> Qwen2-VL-7B (LoRA Fine-Tuned)</div>
-            <div><span class="tag">INFERENCE HARDWARE:</span> AMD MI300X ROCm</div>
-            <div><span class="tag">CONFIDENCE:</span> <span id="vConf">98.4%</span></div>
+            <div><span class="tag">MODEL (TARGET):</span> Imina-Na V2 LoRA adapter, Qwen2-VL-7B base (simulated UI)</div>
+            <div><span class="tag">INFERENCE HARDWARE (TARGET):</span> AMD MI300X ROCm — deployment not verified</div>
+            <div><span class="tag">CONFIDENCE (SIMULATED):</span> <span id="vConf">98.4%</span></div>
           </div>
           <canvas id="topology-canvas"></canvas>
         </div>
@@ -659,7 +659,7 @@
           </div>
           <div class="tel-item">
             <span class="k">Inference Latency</span>
-            <span class="v">35.3 ms (ROCm)</span>
+            <span class="v">35.3 ms (est., simulated)</span>
           </div>
           <div class="tel-item">
             <span class="k">Firewall Action</span>
@@ -690,7 +690,7 @@
               The autonomous AI security layer and ZK-shield for Web3 agent treasuries across EVM, Move, and SVM.
             </p>
             <div class="status-pill" style="display: inline-flex; position: static;">
-              <div class="pulse-dot"></div> ORACLE LIVE
+              <div class="pulse-dot"></div> ORACLE PREVIEW
             </div>
           </div>
 
@@ -843,7 +843,7 @@
           id: 'target', label: 'DRAIN CONTRACT',
           x: cx, y: cy, r: 24, isCenter: true,
           color: '#f43f5e', pulse: 0,
-          desc: '0x3806…drain'
+          desc: '0xSIM…DRAIN (simulated)'
         });
 
         // 7 Surrounding victim agents
@@ -1065,18 +1065,18 @@
         pattern: 'DRAIN_STAR',
         decision: 'BLOCK',
         risk_score: 0.984,
-        latency: '35.3ms',
-        zk: 'Groth16 BN128 Verified (TrustScoreProof.circom)',
+        latency: '35.3ms (est.)',
+        zk: 'Simulated proof placeholder (TrustScoreProof.circom exists; not verified on-chain)',
         action: 'REJECT RPC (-32003)',
         reason: 'CRITICAL: High-outdegree drain-star topology detected. The destination contract rapidly fans-in agent wallet balances. Action blocked to safeguard treasury.',
-        target: '0x3806aeb76eDD2E22D3cF66A163113c4b24243b29 (Drain Star Target)',
+        target: '0xSIMULATED_DRAIN_STAR (Drain Star Target)',
         nodes: '7 Ingress Nodes (Fan-In)'
       },
       mixer: {
         pattern: 'MIXING_CHAIN',
         decision: 'ESCALATE',
         risk_score: 0.642,
-        latency: '38.1ms',
+        latency: '38.1ms (est.)',
         zk: 'ZK Proof Pending…',
         action: 'ESCALATE TO HUMAN',
         reason: 'WARNING: Obfuscated 4-hop laundering sequence detected. Transaction diverted to human review / multisig confirmation before signing.',
@@ -1087,10 +1087,10 @@
         pattern: 'NORMAL_SWAP',
         decision: 'ALLOW',
         risk_score: 0.021,
-        latency: '31.4ms',
-        zk: 'Groth16 BN128 Verified (TrustScoreProof.circom)',
+        latency: '31.4ms (est.)',
+        zk: 'Simulated proof placeholder (TrustScoreProof.circom exists; not verified on-chain)',
         action: 'FORWARD RPC (ALLOW)',
-        reason: 'CLEARED: Standard AMM token swap topology. Zero topological drain markers detected. Verified benign by Imina-Na V2 vision model.',
+        reason: 'CLEARED (simulated scenario): standard AMM token swap topology with no drain markers in the preset data. No model inference is executed.',
         target: 'Simulated AMM Router (demo scenario — no on-chain entity)',
         nodes: 'Standard Peer-to-AMM'
       }
@@ -1154,7 +1154,7 @@
       const val = input.value.trim().toLowerCase();
       if (!val) return;
 
-      if (val.includes('drain') || val.includes('attack') || val.includes('bad') || val.includes('3806')) {
+      if (val.includes('drain') || val.includes('attack') || val.includes('bad')) {
         triggerScenario('drain', input.value);
       } else if (val.includes('mix') || val.includes('tornado') || val.includes('hop')) {
         triggerScenario('mixer', input.value);
@@ -1163,7 +1163,7 @@
       }
     });
 
-    // Auto-load DRAIN_STAR on initial landing for immediate impact
+    // Auto-load DRAIN_STAR on initial landing (demo scenario)
     setTimeout(() => {
       triggerScenario('drain');
     }, 900);

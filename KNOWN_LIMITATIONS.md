@@ -1,20 +1,22 @@
 # KNOWN LIMITATIONS & PENDING TASKS
 
-## ✅ Z3 — Real snarkjs Groth16 circuit integration into gateway (COMPLETED & VERIFIED)
+## ✅ Z3 — Local snarkjs Groth16 circuit integration into gateway (verified locally)
 
-**Status:** Completed and verified via end-to-end integration tests.
+**Status:** Completed; verified by local end-to-end tests only (no deployed public endpoint, no on-chain verifier, no benchmark).
 
 **Implementation details:**
 - [`circuits/TrustScoreProof.circom`](circuits/TrustScoreProof.circom) — Circom 2.2.3 Groth16 circuit implementing ERC-8259 trust score verification (88 non-linear constraints).
 - [`circuits/prover.js`](circuits/prover.js) — Node.js subprocess prover using `snarkjs.groth16.fullProve` and `snarkjs.groth16.verify`.
 - [`modules/zk_sigui.py`](modules/zk_sigui.py) — Async prover interface with zero silent fallback to simulated proofs. Returns typed `zk_error` on failure.
-- [`modules/gateway.py`](modules/gateway.py) — 4 active endpoints updated to use real Groth16 circuit:
+- [`modules/gateway.py`](modules/gateway.py) — 4 active endpoints updated to use the Groth16 circuit (local snarkjs prover):
   - `GET /api/zk-sigui/status`
   - `POST /api/zk-sigui/prove`
   - `POST /api/simulate-attack`
   - `POST /v2/evaluate?zk=true`
 
 All 4 nominal cases and 3 controlled failure modes (missing zkey, missing wasm, constraint violation) pass with verified proof of execution via [`tests/test_zk_gateway.py`](tests/test_zk_gateway.py) and [`circuits/test_circuit.js`](circuits/test_circuit.js).
+
+Tests were run locally against the FastAPI app (ASGI transport) and a local Node.js snarkjs process; no public RPC endpoint or on-chain deployment was tested. Performance metrics remain unmeasured.
 
 ---
 
