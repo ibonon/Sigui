@@ -96,7 +96,7 @@ class Settings(BaseSettings):
     vision_mock_mode: bool = Field(default=False)
     vision_timeout_s: float = Field(default=1.5)
     vision_endpoint: str = Field(default="http://134.199.201.220:8002/v1/chat/completions")
-    vision_model_name: str = Field(default="Ibonon/imina_na_lora")
+    vision_model_name: str = Field(default="Ibonon/imina_na_v2_lora")
     vision_confidence_block_threshold: float = Field(default=0.80)
 
     kanaga_enabled: bool = Field(default=True)
