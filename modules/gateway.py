@@ -1453,6 +1453,8 @@ def register_routes(app: FastAPI):
         if zk_requested:
             from modules.zk_sigui import zk_sigui as _zk
             # Build ERC-8259 agent state from live memory profile
+            # Internal agent_profile keys use snake_case and are mapped here to
+            # the ERC-8259 Draft circuit inputs (camelCase); they are not contract API names.
             _ap = agent_profile or {}
             import time as _time
             _zk_data = {
