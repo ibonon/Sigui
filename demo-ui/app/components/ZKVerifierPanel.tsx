@@ -104,7 +104,7 @@ export const ZKVerifierPanel: React.FC<ZKVerifierPanelProps> = () => {
           lineHeight: '1.4',
         }}
       >
-        ⚠️ <strong>SIMULATION MODE (Client-Side Math.random mock)</strong> — This demonstration UI simulates witness creation and verification latency. A production Circom Groth16 circuit (TrustScoreProof.circom) is deployed on the backend API (/api/zk-sigui/prove).
+        ⚠️ <strong>SIMULATION MODE (client-side mock)</strong> — This page computes illustrative values locally with Math.random(); it does not call the backend. A Circom circuit source exists (circuits/TrustScoreProof.circom) and the backend source exposes POST /api/zk-sigui/prove (modules/gateway.py); no deployed verifier or live endpoint was verified.
       </div>
 
       {/* Controls Grid */}
@@ -185,7 +185,7 @@ export const ZKVerifierPanel: React.FC<ZKVerifierPanelProps> = () => {
           transition: 'all 0.2s ease',
         }}
       >
-        {isGenerating ? '⚡ Computing Groth16 SNARK Witness…' : '🔐 Generate & Verify ZK-Proof'}
+        {isGenerating ? '⚡ Simulating Groth16 SNARK Witness…' : '🔐 Simulate & Verify ZK-Proof (mock)'}
       </button>
 
       {/* Results Display */}
@@ -213,11 +213,11 @@ export const ZKVerifierPanel: React.FC<ZKVerifierPanelProps> = () => {
                     color: proofResult.is_benign ? '#10b981' : '#f43f5e',
                   }}
                 >
-                  {proofResult.is_benign ? 'ZK-PROOF VERIFIED (BENIGN)' : 'ZK-PROOF REJECTED (MALICIOUS TOPOLOGY)'}
+                  {proofResult.is_benign ? 'SIMULATED RESULT — BENIGN (mock)' : 'SIMULATED RESULT — MALICIOUS TOPOLOGY (mock)'}
                 </span>
               </div>
               <span style={{ fontSize: '12px', fontFamily: 'JetBrains Mono, monospace', color: '#94a3b8' }}>
-                Verify time: {proofResult.verify_ms} ms
+                Simulated time (mock): {proofResult.verify_ms} ms
               </span>
             </div>
 

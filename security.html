@@ -54,7 +54,7 @@
 
       <p class="subline">
         Autonomous agents are prime targets for automated drainers, peel mixers, and front-running swarms.
-        Sigui classifies complex transaction neighborhoods into known adversarial topologies in under 30ms.
+        Sigui is designed to classify complex transaction neighborhoods into known adversarial topologies with a target under 30ms (preliminary, unmeasured estimate).
       </p>
 
       <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 10px;">
@@ -72,21 +72,21 @@
       </div>
 
       <div class="status-cell">
-        <span class="k">Drain Star Precision</span>
+        <span class="k">Drain Star Precision (est.)</span>
         <span class="v" style="color: var(--safe);">98.7%</span>
-        <span class="sub">False Positive Rate &lt; 0.5%</span>
+        <span class="sub">Estimate — not measured</span>
       </div>
 
       <div class="status-cell">
         <span class="k">Mitigation Latency</span>
         <span class="v" style="color: var(--safe);">&lt; 30 ms</span>
-        <span class="sub">Pre-Execution Interception</span>
+        <span class="sub">Target — not measured</span>
       </div>
 
       <div class="status-cell">
         <span class="k">Threat Propagation</span>
         <span class="v" style="color: var(--gold);">&lt; 5 ms</span>
-        <span class="sub">Real-Time WebSocket Sync</span>
+        <span class="sub">Target — not measured</span>
       </div>
 
       <div class="status-cell">
@@ -175,13 +175,13 @@
         <div class="pipeline-step">
           <div class="pipeline-num">STEP 01</div>
           <div class="pipeline-title">Vision Detection</div>
-          <div class="pipeline-desc">Imina-Na V2 classifies transaction graph as DRAIN_STAR with confidence ≥ 75%.</div>
+          <div class="pipeline-desc">Imina-Na V2 is designed to classify a transaction graph as DRAIN_STAR with confidence ≥ 75% (threshold definition).</div>
         </div>
         <div class="pipeline-arrow">→</div>
         <div class="pipeline-step">
           <div class="pipeline-num">STEP 02</div>
           <div class="pipeline-title">Local Blacklist</div>
-          <div class="pipeline-desc">Destination address injected into RAM Bloom filter in &lt; 0.5ms for instant block.</div>
+          <div class="pipeline-desc">Destination address injected into RAM Bloom filter in &lt; 0.5ms target (not measured) for instant block.</div>
         </div>
         <div class="pipeline-arrow">→</div>
         <div class="pipeline-step">
@@ -193,7 +193,7 @@
         <div class="pipeline-step">
           <div class="pipeline-num">STEP 04</div>
           <div class="pipeline-title">Network Broadcast</div>
-          <div class="pipeline-desc">WebSocket dispatcher pushes threat event to all agent instances in &lt; 5ms.</div>
+          <div class="pipeline-desc">WebSocket dispatcher is designed to push threat events to all agent instances with a target below 5ms (not measured).</div>
         </div>
       </div>
     </section>
@@ -242,13 +242,14 @@
             <div class="terminal-body" style="font-size: 10px; line-height: 1.4;">
 <pre><span class="comment"># Fetch top 50 recent topological threats</span>
 GET /api/threat-intel?limit=50
+Authorization: Bearer $SIGUI_API_KEY
 Response:
 {
   <span class="str">"status"</span>: <span class="str">"ok"</span>,
   <span class="str">"total_learned"</span>: <span class="gold">142</span>,
   <span class="str">"patterns"</span>: [
     {
-      <span class="str">"destination"</span>: <span class="str">"0x3806aeb76eDD...3b29"</span>,
+      <span class="str">"destination"</span>: <span class="str">"0xSIMULATED_DRAIN_TARGET"</span>,
       <span class="str">"pattern"</span>: <span class="danger">"DRAIN_STAR"</span>,
       <span class="str">"confidence"</span>: <span class="safe">0.984</span>,
       <span class="str">"times_seen"</span>: <span class="gold">7</span>
@@ -268,7 +269,7 @@ Response:
     <a href="research.html" class="next-page-card">
       <div class="next-page-meta">
         <div class="k">06 — SCIENTIFIC RESEARCH &amp; BENCHMARKS</div>
-        <div class="title">Review empirical performance data: 92.9% F1-score, ROC-AUC 0.967, and AMD MI300X benchmarks</div>
+        <div class="title">Review preliminary, unmeasured estimates: 92.9% F1-score, ROC-AUC 0.967, and AMD MI300X figures</div>
       </div>
       <div class="next-page-arrow">→</div>
     </a>
@@ -287,7 +288,7 @@ Response:
             The autonomous AI security layer and ZK-shield for Web3 agent treasuries across EVM, Move, and SVM.
           </p>
           <div class="status-pill" style="display: inline-flex;">
-            <div class="pulse-dot"></div> ORACLE LIVE
+            <div class="pulse-dot"></div> ORACLE PREVIEW
           </div>
         </div>
 
@@ -329,7 +330,7 @@ Response:
 
       <div class="footer-bottom">
         <div>© 2026 SIGUI PROTOCOL • OPEN-SOURCE MIT LICENSE</div>
-        <div>ZENODO DOI: 10.5281/ZENODO.20550562 • APTOS TESTNET VERIFIED</div>
+        <div>ZENODO PREPRINT (NOT PEER-REVIEWED): 10.5281/ZENODO.20550562 • APTOS: SOURCE ONLY, NOT DEPLOYED • ERC-8259: DRAFT (NOT RATIFIED)</div>
       </div>
     </div>
   </footer>

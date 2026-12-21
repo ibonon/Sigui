@@ -66,9 +66,10 @@ export function LandingPage({ onLaunchApp }: LandingPageProps) {
 
   const codeSnippets = {
     python: `# Install: pip install sigui-sdk
+import os
 from sigui_sdk import SiguiClient
 
-client = SiguiClient(api_key="sigui_live_key_alpha")
+client = SiguiClient(api_key=os.getenv("SIGUI_API_KEY"))
 
 # Intercept agent transaction before execution
 verdict = client.evaluate_action(
@@ -105,7 +106,7 @@ use sigui_rs::{SiguiOracle, ActionPayload};
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let oracle = SiguiOracle::new("sigui_live_key_alpha")?;
+    let oracle = SiguiOracle::new(&std::env::var("SIGUI_API_KEY")?)?;
     
     let verdict = oracle.evaluate(ActionPayload {
         action_type: "transfer".into(),
@@ -119,7 +120,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     curl: `# Direct HTTP v2 API call with Circle x402 Micropayment Header
 curl -X POST https://api.sigui.xyz/v2/evaluate \\
-  -H "Authorization: Bearer sigui_live_key_alpha" \\
+  -H "Authorization: Bearer $SIGUI_API_KEY" \\
   -H "Content-Type: application/json" \\
   -d '{
     "action_type": "transfer",
@@ -147,7 +148,7 @@ curl -X POST https://api.sigui.xyz/v2/evaluate \\
       tag: "NETWORK EFFECT MOAT",
       title: "Agent Stack Infiltration ('Sigui Inside')",
       subtitle: "The Standard for ElizaOS, Virtuals & OpenClaw",
-      desc: "By embedding Sigui evaluation badges across major agent frameworks (ElizaOS, Virtuals, Autonolas, OpenClaw), non-compliant agents are rejected by peers. Powered by the proprietary Sigui DePIN-1M dataset (1,000,000 transaction graph topologies).",
+      desc: "By embedding Sigui evaluation badges across major agent frameworks (ElizaOS, Virtuals, Autonolas, OpenClaw), non-compliant agents would be rejected by peers. Powered by the public Sigui DePIN-1M dataset (1,000,000 labeled examples, MIT license).",
       metric: "1M+",
       metricLabel: "Topovision Graph Dataset",
       badge: "Framework Moat",
@@ -168,22 +169,22 @@ curl -X POST https://api.sigui.xyz/v2/evaluate \\
       num: "04",
       tag: "DEPIN HARDWARE SCALING",
       title: "AMD MI300X Distributed Node Network",
-      subtitle: "Sub-50ms Vision Inference at Scale",
-      desc: "Fine-tuned vision model (Imina Na V2 — Qwen2-VL-7B) served across distributed AMD MI300X GPU nodes running ROCm. Nodes earn automated Circle x402 USDC micropayments ($0.001 per evaluation) for executing inference.",
-      metric: "<38ms",
-      metricLabel: "Avg Vision Latency",
+      subtitle: "Vision Inference Target <50ms (Preliminary Estimate)",
+      desc: "LoRA adapter (Imina Na V2) on a Qwen2-VL-7B base, designed to be served across distributed AMD MI300X GPU nodes running ROCm. Node rewards via Circle x402 USDC micropayments ($0.001 per evaluation) are a roadmap item; no deployment is verified.",
+      metric: "<38ms*",
+      metricLabel: "Avg Vision Latency (est., unmeasured)",
       badge: "AMD ROCm Stack",
     },
     {
       id: "pillar-5",
       num: "05",
-      tag: "REGULATORY STANDARD",
-      title: "ERC-8259 Standard & Hogonat DAO",
+      tag: "ERC-8259 DRAFT",
+      title: "ERC-8259 Draft & Hogonat DAO",
       subtitle: "The DePIN Governance & Identity Protocol",
-      desc: "Deployed live on Ethereum Sepolia (0x3806aeb...), ERC-8259 sets the regulatory standard for machine-to-machine interactions. Staking nodes and Hogonat governance agents dynamically update security policies on-chain.",
-      metric: "Sepolia",
-      metricLabel: "Live Smart Contract",
-      badge: "ERC-8259 Standard",
+      desc: "The legacy Vyper deployment on Ethereum Sepolia (0x3806aeb...) is DEPRECATED (déprécié, predates PR #2137). ERC-8259 is a Draft in ethereum/ERCs, not Review or Final; no compliant redeployment has been executed yet. Staking nodes and Hogonat governance are roadmap items.",
+      metric: "Draft",
+      metricLabel: "ERC-8259 Status",
+      badge: "ERC-8259 Draft",
     },
   ];
 
@@ -203,8 +204,12 @@ curl -X POST https://api.sigui.xyz/v2/evaluate \\
           style={{ display: "inline-flex", alignItems: "center", gap: "8px", background: "rgba(16, 185, 129, 0.1)", border: "1px solid rgba(16, 185, 129, 0.3)", borderRadius: "20px", padding: "6px 16px", fontSize: "12px", fontFamily: "JetBrains Mono, monospace", color: "#10b981", marginBottom: "28px" }}
         >
           <span style={{ width: "8px", height: "8px", borderRadius: "50%", background: "#10b981", display: "inline-block", boxShadow: "0 0 10px #10b981", animation: "pulse 2s infinite" }} />
-          SIGUI V3.0 LIVE — ARC TESTNET & ETHEREUM SEPOLIA (ERC-8259)
+          SIGUI V3.0 — ARC TESTNET & SEPOLIA CONTRACT DEPRECATED (ERC-8259 DRAFT)
         </motion.div>
+
+        <div style={{ maxWidth: "780px", margin: "0 auto 20px auto", fontSize: "12px", fontFamily: "JetBrains Mono, monospace", color: "#fbbf24" }}>
+          ⚠️ DEPRECATED (déprécié): the legacy Sepolia contract 0x3806aeb... predates ERC-8259 PR #2137. No compliant redeployment has been executed yet.
+        </div>
 
         {/* Main Headline */}
         <motion.h1
@@ -213,7 +218,7 @@ curl -X POST https://api.sigui.xyz/v2/evaluate \\
           transition={{ duration: 0.6, delay: 0.1 }}
           style={{ fontSize: "clamp(2.5rem, 5.5vw, 4.8rem)", fontWeight: 800, lineHeight: 1.08, letterSpacing: "-0.03em", marginBottom: "24px" }}
         >
-          The Security & Regulatory Layer <br />
+          The Security & Verification Layer <br />
           for the <span style={{ background: "linear-gradient(135deg, #10b981 0%, #0ea5e9 50%, #8b5cf6 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Post-Human Agent Economy</span>
         </motion.h1>
 
@@ -224,7 +229,7 @@ curl -X POST https://api.sigui.xyz/v2/evaluate \\
           transition={{ duration: 0.6, delay: 0.2 }}
           style={{ fontSize: "1.15rem", color: "#9ca3af", maxWidth: "780px", margin: "0 auto 36px auto", lineHeight: 1.6 }}
         >
-          Sigui inspects multi-agent transactions in under <strong style={{ color: "#0ea5e9" }}>50ms</strong> before on-chain execution. Powered by AMD MI300X vision models (<strong style={{ color: "#10b981" }}>Imina Na V2</strong>), zero-knowledge proofs (<strong style={{ color: "#8b5cf6" }}>ZK-Sigui</strong>), and Circle x402 USDC micropayments.
+          Sigui is designed to inspect multi-agent transactions with a target under <strong style={{ color: "#0ea5e9" }}>50ms</strong> before on-chain execution (preliminary, unmeasured estimate). Powered by AMD MI300X vision models (<strong style={{ color: "#10b981" }}>Imina Na V2</strong>), zero-knowledge proofs (<strong style={{ color: "#8b5cf6" }}>ZK-Sigui</strong>), and Circle x402 USDC micropayments.
         </motion.p>
 
         {/* Action CTAs */}
@@ -238,7 +243,7 @@ curl -X POST https://api.sigui.xyz/v2/evaluate \\
             onClick={onLaunchApp}
             style={{ background: "linear-gradient(135deg, #10b981 0%, #059669 100%)", color: "#000", fontWeight: 700, padding: "14px 28px", borderRadius: "12px", fontSize: "15px", cursor: "pointer", border: "none", boxShadow: "0 0 24px rgba(16, 185, 129, 0.4)", transition: "all 0.2s" }}
           >
-            ⚡ Launch Live Oracle App →
+            ⚡ Open Oracle Simulator →
           </button>
           <a
             href="https://github.com/ibonon/Sigui"
@@ -271,9 +276,9 @@ curl -X POST https://api.sigui.xyz/v2/evaluate \\
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "20px", marginTop: "60px" }}>
           {[
             { value: "$0.001", label: "Micropayment / Eval", sub: "Circle x402 USDC", color: "#10b981" },
-            { value: "< 38ms", label: "Avg Vision Latency", sub: "AMD MI300X ROCm", color: "#0ea5e9" },
+            { value: "< 38ms*", label: "Avg Vision Latency (estimate)", sub: "Non mesuré — AMD MI300X ROCm", color: "#0ea5e9" },
             { value: "1,000,000", label: "Graph Topologies", sub: "Dataset Moat", color: "#8b5cf6" },
-            { value: "99.4%", label: "Detection Rate", sub: "Drain Star & Mixers", color: "#f59e0b" },
+            { value: "92.9%*", label: "F1-Score (estimate)", sub: "Non mesuré — aucun benchmark publié", color: "#f59e0b" },
           ].map((m, i) => (
             <motion.div
               key={i}
@@ -294,9 +299,9 @@ curl -X POST https://api.sigui.xyz/v2/evaluate \\
       <section style={{ position: "relative", zIndex: 1, padding: "80px 24px", background: "rgba(15, 23, 42, 0.5)", borderTop: "1px solid rgba(148, 163, 184, 0.1)", borderBottom: "1px solid rgba(148, 163, 184, 0.1)" }}>
         <div className="max-w-5xl mx-auto">
           <div style={{ textAlign: "center", marginBottom: "40px" }}>
-            <span style={{ color: "#0ea5e9", fontFamily: "JetBrains Mono, monospace", fontSize: "12px", textTransform: "uppercase", letterSpacing: "2px" }}>Live Interactive Demo</span>
+            <span style={{ color: "#0ea5e9", fontFamily: "JetBrains Mono, monospace", fontSize: "12px", textTransform: "uppercase", letterSpacing: "2px" }}>Interactive Simulation</span>
             <h2 style={{ fontSize: "2.4rem", fontWeight: 800, marginTop: "8px" }}>Test the Sigui Security Pipeline</h2>
-            <p style={{ color: "#9ca3af", maxWidth: "600px", margin: "8px auto 0 auto" }}>Select an agent transaction scenario below to inspect it in real-time through Sigui’s 5-stage risk pipeline.</p>
+            <p style={{ color: "#9ca3af", maxWidth: "600px", margin: "8px auto 0 auto" }}>Select a scenario to run an illustrative simulation of Sigui’s 5-stage risk pipeline. Values shown are simulated, not measured.</p>
           </div>
 
           <div style={{ background: "rgba(17, 24, 39, 0.75)", border: "1px solid rgba(148, 163, 184, 0.15)", borderRadius: "20px", padding: "28px", backdropFilter: "blur(24px)", boxShadow: "0 20px 40px rgba(0,0,0,0.5)" }}>
@@ -343,13 +348,13 @@ curl -X POST https://api.sigui.xyz/v2/evaluate \\
               {simRunning && (
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "center", height: "100px", color: "#0ea5e9" }}>
                   <span style={{ display: "inline-block", width: "12px", height: "12px", borderRadius: "50%", background: "#0ea5e9", marginRight: "10px", animation: "pulse 1s infinite" }} />
-                  RUNNING SIGUI ORACLE PIPELINE (MI300X GPU INFERENCE)…
+                  RUNNING SIMULATED SIGUI ORACLE PIPELINE…
                 </div>
               )}
 
               {!simRunning && !simResult && (
                 <div style={{ color: "#6b7280", textAlign: "center", padding: "30px" }}>
-                  Click one of the scenario buttons above to trigger a live evaluation run.
+                  Click one of the scenario buttons above to run the illustrative simulation.
                 </div>
               )}
 
@@ -363,7 +368,7 @@ curl -X POST https://api.sigui.xyz/v2/evaluate \\
                       </span>
                     </div>
                     <div style={{ fontSize: "12px", color: "#9ca3af" }}>
-                      Latency: <span style={{ color: "#10b981" }}>{simResult.processing_time_ms}ms</span>
+                      Latency (simulated): <span style={{ color: "#10b981" }}>{simResult.processing_time_ms}ms</span>
                     </div>
                   </div>
 
@@ -489,7 +494,7 @@ curl -X POST https://api.sigui.xyz/v2/evaluate \\
           <span>CIRCLE x402</span>
           <span>ARC TESTNET</span>
           <span>AMD MI300X</span>
-          <span>ETH SEPOLIA (ERC-8259)</span>
+          <span>ETH SEPOLIA (ERC-8259 — DEPRECATED)</span>
           <span>QWEN2-VL-7B</span>
         </div>
       </section>

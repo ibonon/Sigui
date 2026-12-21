@@ -5,7 +5,7 @@ export const capabilities = [
     id: "network",
     tag: "Network",
     title: "Oracle Décentralisé",
-    description: "Un réseau mondial de validateurs qui inspectent les transactions IA avec une latence < 50ms. Le trafic est routé dynamiquement vers les nœuds les plus performants.",
+    description: "Un réseau mondial de validateurs conçu pour inspecter les transactions IA avec une latence cible < 50 ms (estimation préliminaire non mesurée). Le trafic serait routé dynamiquement vers les nœuds les plus performants.",
     icon: "🌐",
     features: ["Routing dynamique", "Haute disponibilité", "No single point of failure"]
   },
@@ -13,9 +13,9 @@ export const capabilities = [
     id: "security",
     tag: "Security",
     title: "Pipeline de Risque en 5 Couches",
-    description: "Inspection multimodale (visuelle, sémantique, réputationnelle) avant toute exécution. Chaque verdict produit une preuve ZK-STARK infalsifiable.",
+    description: "Inspection multimodale (visuelle, sémantique, réputationnelle) avant toute exécution. Les preuves ZK-STARK sont une proposition d'architecture, non implémentée à ce jour.",
     icon: "🛡️",
-    features: ["Imina-Na V2 (Visuel)", "Analyse sémantique LLM", "Preuves ZK-STARK"]
+    features: ["Imina-Na V2 (Visuel)", "Analyse sémantique LLM", "ZK-STARK (proposé, non implémenté)"]
   },
   {
     id: "marketplace",
@@ -23,7 +23,7 @@ export const capabilities = [
     title: "Modèles & Datasets Open-Source",
     description: "Accédez aux meilleurs modèles de détection (Trustformer) et aux datasets d'attaques IA mis à jour par la communauté. Monétisez vos propres règles de sécurité.",
     icon: "🛒",
-    features: ["1M+ images d'attaques", "Modèles Hugging Face", "Monétisation de règles"]
+    features: ["1 000 000 d'exemples publiés", "Modèles Hugging Face", "Monétisation de règles"]
   },
   {
     id: "wallet",
@@ -47,7 +47,7 @@ export const capabilities = [
     title: "Trustformer : La Génération Suivante",
     description: "Architecture IA native qui élimine le rendu PNG pour l'inspection visuelle. Traitement direct du DOM avec attention pondérée par la réputation.",
     icon: "🔬",
-    features: ["Latence cible < 5ms", "Traitement DOM natif", "Preprint arXiv"]
+    features: ["Latence cible < 5ms (estimation)", "Traitement DOM natif", "Preprint Zenodo (non évalué)"]
   },
   {
     id: "swarm",
@@ -60,7 +60,7 @@ export const capabilities = [
   {
     id: "identity",
     tag: "Identity",
-    title: "Standard ERC-8259",
+    title: "ERC-8259 Draft",
     description: "Identité et réputation on-chain pour agents autonomes. Chaque agent possède une adresse vérifiable et construit sa confiance au fil des transactions.",
     icon: "🆔",
     features: ["Réputation persistante", "Révocation instantanée", "Interopérabilité Web3"]
@@ -70,9 +70,9 @@ export const capabilities = [
 export const sahelionStack = [
   { level: "Couche 1", name: "Réseau", tech: "NexusMind P2P Mesh", desc: "Topologie décentralisée, DHT Kademlia, propagation en temps réel." },
   { level: "Couche 2", name: "Sécurité", tech: "Sigui Protocol + ERC-8259", desc: "Orchestration des verdicts, consensus, et réputation on-chain." },
-  { level: "Couche 3", name: "Intelligence", tech: "Imina-Na V2 + Trustformer", desc: "Détection visuelle et sémantique des menaces IA, latence < 5ms." },
+  { level: "Couche 3", name: "Intelligence", tech: "Imina-Na V2 + Trustformer", desc: "Détection visuelle et sémantique des menaces IA, latence cible < 5 ms (estimation non mesurée)." },
   { level: "Couche 4", name: "SDK", tech: "pip install sigui-sdk", desc: "Décorateur Python universel pour agents LangGraph, CrewAI, AutoGen." },
-  { level: "Couche 5", name: "Standard", tech: "ERC-8259", desc: "Interopérabilité Web3, preuve de réputation et d'identité agentique." },
+  { level: "Couche 5", name: "ERC-8259 Draft", tech: "ERC-8259", desc: "Interopérabilité Web3, preuve de réputation et d'identité agentique." },
 ];
 
 export const operatorVision = [
@@ -86,10 +86,10 @@ export const operatorVision = [
 ];
 
 export const metrics = [
-  { value: "1M+", label: "Images dans le dataset", sub: "Dataset Imina-Na" },
-  { value: "92.9%", label: "F1-Score", sub: "Détection visuelle" },
-  { value: "<50ms", label: "Latence d'inspection", sub: "Par transaction" },
-  { value: "380+", label: "Attaques enregistrées", sub: "Base de menaces" },
+  { value: "1 000 000", label: "Exemples dans le dataset", sub: "Dataset publié (MIT)" },
+  { value: "92.9%*", label: "F1-Score", sub: "Estimation préliminaire, non mesurée" },
+  { value: "<50ms*", label: "Latence d'inspection", sub: "Cible — non mesurée" },
+  { value: "Draft", label: "Statut ERC-8259", sub: "Brouillon dans ethereum/ERCs · ERC-8259 Draft (not ratified)" },
 ];
 
 export const integrations = [

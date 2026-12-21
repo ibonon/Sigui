@@ -18,7 +18,7 @@ import urllib.request
 sys.stdout.reconfigure(encoding="utf-8")
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
-SIGUI_API_KEY = os.getenv("SIGUI_API_KEY", "sigui_live_key_alpha")
+SIGUI_API_KEY = os.getenv("SIGUI_API_KEY")
 SIGUI_ENDPOINT = os.getenv("SIGUI_ENDPOINT", "http://127.0.0.1:8000").rstrip("/")
 
 
@@ -30,7 +30,7 @@ def check_status():
             data = json.loads(resp.read().decode("utf-8"))
             print("✅ Sigui Gateway Status: ONLINE")
             print(f"  • Vision Engine: {data.get('vision_status', 'Active (AMD MI300X ROCm)')}")
-            print(f"  • ERC-8259 Standard: {data.get('erc8259_contract', 'Deprecated Sepolia 0x3806aeb... (see Issue #2)')}")
+            print(f"  • ERC-8259 Standard: {data.get('erc8259_contract', 'Deprecated Sepolia 0x3806aeb... (legacy; no compliant redeployment)')}")
             print("  • ZK Engine: Groth16 BN128 (Circom TrustScoreProof)")
     except Exception as e:
         print("⚡ Sigui Gateway: OFFLINE / Local Mode")

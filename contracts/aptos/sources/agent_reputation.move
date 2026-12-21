@@ -13,8 +13,9 @@
 ///   `min`/`max` guards instead of unchecked addition.
 ///
 /// ## Formal verification
-/// Every public function carries a `spec` block that is checked by the **Move Prover**.
-/// Running `aptos move prove` against this package will verify the full specification.
+/// Public functions carry `spec` blocks written for the **Move Prover**.
+/// The Move Prover has not been executed in this repository; running `aptos move prove`
+/// would be required to verify the specification (no proof is claimed yet).
 module sigui::agent_reputation {
 
     // ───────────────────────────────────────────────────────────

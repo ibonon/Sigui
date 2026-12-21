@@ -4,6 +4,8 @@
 > *"We're building the native regulatory layer of the post-human economy.
 > Every AI agent that moves value goes through Sigui."*
 
+> **Note on figures:** market-size, ARR and ecosystem adoption figures in this deck are planning assumptions or third-party estimates, not independently verified in this audit. Technical figures marked with an asterisk are preliminary, unmeasured estimates; no benchmark artifact is published.
+
 ---
 
 ## Slide 1 — The Hook
@@ -55,11 +57,13 @@ without human review. Without a security oracle:
 ├─────────────────┼───────────────────┼───────────────────┤
 │  $0.001/eval     │  BPS on loans      │  Enterprise tier  │
 │  Real-time       │  ERC-8259 score    │  Zero-knowledge   │
-│  <50ms verdict   │  0–1000 scale      │  proof system     │
+│  <50ms target*   │  0–1000 scale      │  proof system     │
 │  ALLOW/BLOCK/    │  Dynamic limits    │  HFT-ready        │
 │  ESCALATE        │  Rate adjustments  │  Strategy private │
 └─────────────────┴───────────────────┴───────────────────┘
 ```
+
+*<50ms is a preliminary, unmeasured estimate; no benchmark artifact is published.*
 
 ---
 
@@ -67,13 +71,13 @@ without human review. Without a security oracle:
 
 | Metric | Status |
 |---|---|
-| 🟢 PyPI Downloads | **721 organic** (no marketing budget) |
-| ⚠️ Prototype Contract | **ERC-8259 on Sepolia (Legacy Vyper — Deprecated)** — `0x3806...3b29` (Compliant redeployment tracked) |
-| 🟢 Live AI Model | **Imina Na V2** running on A10G GPU (Modal) |
-| 🟢 Dataset | **1,000,000** transaction graph topologies — unique in the world |
+| 🟢 PyPI Downloads | **122 excluding mirrors since June 2026** — 25/30 days (pypistats, 2026-12-19) |
+| ⚠️ Prototype Contract | **ERC-8259 on Sepolia (Legacy Vyper — Deprecated)** — `0x3806...3b29` (No compliant redeployment executed yet) |
+| 🟡 AI Artifact | **Imina-Na V2 LoRA adapter** published (`Ibonon/imina_na_v2_lora`); A10G/Modal deployment not verified (roadmap) |
+| 🟢 Dataset | **1,000,000** transaction graph topologies published on Hugging Face |
 | 🟢 P2P Network | **NexusMind** — real WebSockets mesh, not a simulation |
-| 🟡 Academic Paper | **Trustformer** — arXiv submission in progress |
-| 🟡 EIP Submission | **ERC-8259** — Ethereum Improvement Proposal in draft |
+| 🟡 Academic Paper | **Trustformer** — Zenodo preprint published (not peer-reviewed); arXiv not submitted |
+| 🟡 ERC-8259 Status | **ERC-8259** — Draft in `ethereum/ERCs` (PRs #2137, #2138, #2139, #2142 merged; not ratified) |
 
 **We built this with zero funding, from Bobo-Dioulasso, Burkina Faso.**
 
@@ -85,15 +89,15 @@ without human review. Without a security oracle:
 
 **1. The Dataset**
 Sigui DePIN-1M: 1,000,000 transaction graph topologies labeled with attack patterns.
-Nobody else has this. Training a competitor model would take 18+ months of data collection.
+The dataset is public; building a comparable corpus would require substantial additional data collection (no timeline is claimed).
 
 **2. The Model**
-Imina Na V2 — Qwen2-VL-7B fine-tuned with LoRA (r=16, α=32).
-Trained to see graph topology in visual form — a fundamentally different approach
+Imina Na V2 — LoRA adapter (r=16, α=32) on Qwen2-VL-7B base (`Ibonon/imina_na_v2_lora`; base model per adapter_config.json: `unsloth/qwen2-vl-7b-instruct-unsloth-bnb-4bit`).
+Designed for visual graph-topology inspection — a fundamentally different approach
 from rule-based security engines.
 
 **3. The Standard**
-ERC-8259 is not a product. It's a **protocol standard**.
+ERC-8259 is not yet a product. It is a **Draft ERC in `ethereum/ERCs`** (not ratified).
 If Ethereum adopts ERC-8259, every wallet, every DEX, every lending protocol
 will need to interface with Sigui.
 
@@ -168,10 +172,10 @@ Total Addressable Market (2026):
 ### Founder
 **[Your Name]** — Bobo-Dioulasso, Burkina Faso
 
-- Built Sigui from 0 to live contract with zero funding
-- AI/ML expertise: fine-tuned Qwen2-VL-7B on custom 1M dataset
+- Built Sigui from 0 to testnet prototype (legacy Sepolia contract, deprecated) with zero funding
+- AI/ML expertise: LoRA adapter published on Hugging Face; published training dataset: 1,000,000 examples
 - Web3 depth: ERC standard authorship, multi-chain contracts
-- Proof: 721 PyPI downloads, Sepolia prototype contract, published dataset
+- Proof: 122 PyPI downloads excluding mirrors since June 2026 (25/30 days; pypistats, 2026-12-19), legacy Sepolia testnet prototype (deprecated), published dataset
 
 ### Key Hire (Pre-Seed)
 **ZK / Rust Engineer** — to implement ZK-Sigui proof circuits and $SIGUI staking contracts
@@ -187,7 +191,7 @@ Total Addressable Market (2026):
 | ZK Engineering | $120k | Hire ZK/Rust engineer, 12 months |
 | Compute (GPU) | $50k | Dedicated inference nodes, SLA guarantee |
 | Immunefi Bounty | $100k | $100k adversarial attack program |
-| Legal & EIP | $30k | ERC-8259 formal submission, entity setup |
+| Legal & ERC-8259 | $30k | ERC-8259 Draft status follow-up, entity setup |
 | Operations | $50k | Runway, travel (ETH Global, conferences) |
 | **Buffer** | **$150k** | **12-month runway safety** |
 
@@ -204,8 +208,8 @@ Total Addressable Market (2026):
 **Why now:** The agent economy is live. ElizaOS has 400k deployments. Virtuals has $200M cap.
 The infrastructure for agent trust does not exist yet. In 12 months it will be too late.
 
-**Why us:** We are the only team with a live ERC-8259 contract, a fine-tuned VLM for
-graph topology, and a 1M-sample proprietary dataset. We built this with no money.
+**Why us:** We maintain the ERC-8259 Draft reference implementation, a fine-tuned LoRA adapter for
+graph topology, and a published 1M-example dataset. We built this with no money.
 With $300k, we build the standard.
 
 **Why you:** Your portfolio of [DeFi protocols / agent frameworks / crypto infra] benefits
@@ -221,6 +225,6 @@ to build yourself — or your portfolio companies will.
 
 **Contact & Proof:**
 - 🔗 GitHub: [github.com/ibonon/Sigui](https://github.com/ibonon/Sigui)
-- 📄 Contract: [Sepolia Etherscan (Legacy Vyper - ⚠️ Deprecated pre-PR #2137)](https://sepolia.etherscan.io/address/0x3806aeb76eDD2E22D3cF66A163113c4b24243b29) — *Redeployment tracked at [Issue #2](https://github.com/ibonon/Sigui/issues/2)*
+- 📄 Contract: [Sepolia Etherscan (Legacy Vyper - ⚠️ Deprecated pre-PR #2137)](https://sepolia.etherscan.io/address/0x3806aeb76eDD2E22D3cF66A163113c4b24243b29) — *No compliant redeployment executed yet*
 - 🤗 Dataset: [Ibonon/sigui-depin-1m](https://huggingface.co/datasets/Ibonon/sigui-depin-1m)
-- 🤗 Model: [Ibonon/Imina-Na-V2](https://huggingface.co/Ibonon/Imina-Na-V2)
+- 🤗 LoRA adapter: [Ibonon/imina_na_v2_lora](https://huggingface.co/Ibonon/imina_na_v2_lora) (base model per adapter_config.json: `unsloth/qwen2-vl-7b-instruct-unsloth-bnb-4bit`)

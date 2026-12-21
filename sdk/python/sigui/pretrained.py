@@ -1,15 +1,19 @@
 """
-sigui.pretrained — Automatic model weight download and local inference
+sigui.pretrained — Simulation du téléchargement et serveur mock local
 
-Permet d'utiliser les modèles Sigui (Imina-Na) localement pour une inférence
-décentralisée, sans dépendre d'une API tierce.
+État actuel (v0.3.1) : `from_pretrained()` ne télécharge et ne charge aucun
+poids. Il simule une barre de progression (sans appeler `snapshot_download`)
+puis démarre le serveur mock local (`start_mock_server`).
+
+Adaptateur LoRA publié : Ibonon/imina_na_v2_lora
+Modèle de base déclaré dans adapter_config.json :
+    unsloth/qwen2-vl-7b-instruct-unsloth-bnb-4bit
 
 Usage:
     from sigui.pretrained import from_pretrained
-    
-    # Télécharge et charge les poids LoRA Sigui Imina-Na V2 + Qwen2-VL
-    client = await from_pretrained("sigui/imina-na-v2")
-    
+
+    client = await from_pretrained()
+
     result = await client.evaluate(amount=100, destination="0xABC...")
 """
 import logging
@@ -41,19 +45,21 @@ async def from_pretrained(
     **kwargs
 ) -> SiguiClient:
     """
-    Télécharge et instancie un client Sigui soutenu par un modèle local.
-    
-    Idéal pour les opérateurs de nœuds DePIN (Sigui Network) qui souhaitent
-    exécuter les modèles Trustformer / Imina-Na V2 sur leur propre hardware (ex: AMD MI300X).
-    
+    Simule le téléchargement puis instancie un SiguiClient sur le serveur mock local.
+
+    Aucun poids n'est téléchargé et aucun modèle n'est chargé dans cette version :
+    la progression est simulée, puis `start_mock_server()` est démarré.
+
     Args:
-        model_id: Identifiant HuggingFace (ex: "sigui/imina-na-v2")
-        cache_dir: Dossier de cache (défaut: ~/.cache/huggingface)
-        use_mock_fallback: Si vrai, démarre un mock server si vLLM/HF échoue.
+        model_id: Identifiant affiché uniquement (ignoré par le chargement actuel ;
+            ex: "Ibonon/imina_na_v2_lora")
+        cache_dir: Dossier de cache (non utilisé actuellement)
+        use_mock_fallback: Si vrai, retourne le mock server en cas d'ImportError
+            (le chemin nominal lance aussi le mock server).
         **kwargs: Paramètres additionnels pour SiguiClient
-        
+
     Returns:
-        Instance de SiguiClient connectée à l'inférence locale.
+        Instance de SiguiClient connectée au serveur mock local.
     """
     try:
         from huggingface_hub import snapshot_download # type: ignore
@@ -83,7 +89,7 @@ async def from_pretrained(
                 await asyncio.sleep(0.1)
                 progress.update(task, advance=10)
                 
-        console.print("[bold green]✓[/bold green] Poids LoRA téléchargés et vérifiés.")
+        console.print("[bold yellow]Simulation uniquement[/bold yellow] — aucun poids LoRA téléchargé.")
         
         # Tentative de démarrage de vLLM (Simulé)
         # En réalité, on lancerait un subprocess vLLM ici.

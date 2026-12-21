@@ -35,7 +35,7 @@
     <div class="nav-right">
       <div class="status-pill">
         <div class="pulse-dot"></div>
-        FASTAPI RPC LIVE
+        FASTAPI RPC (LOCAL)
       </div>
       <button class="nav-mobile-toggle" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
     </div>
@@ -53,8 +53,8 @@
       </h1>
 
       <p class="subline">
-        Protect agent treasuries in under 60 seconds. Choose between the zero-installation hosted cloud proxy 
-        or deploy a self-hosted local daemon for complete sovereign infrastructure.
+        Protect agent treasuries with a local quickstart. The repository provides a self-hosted local daemon;
+        the hosted cloud endpoints shown below are illustrative placeholders and are not verified in this audit.
       </p>
 
       <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 10px;">
@@ -66,15 +66,15 @@
     <!-- 02. DEVELOPER METRICS DASHBOARD -->
     <section class="status-dashboard fade-up">
       <div class="status-cell">
-        <span class="k">Hosted Gateway</span>
-        <span class="v" style="font-size: 12px; color: var(--gold);">rpc.sigui.io/v1</span>
-        <span class="sub">Global Anycast Any-Cloud</span>
+        <span class="k">Hosted Endpoint (illustrative)</span>
+        <span class="v" style="font-size: 12px; color: var(--gold);">rpc.sigui.io/v1 (example)</span>
+        <span class="sub">Not verified — self-host locally</span>
       </div>
 
       <div class="status-cell">
-        <span class="k">Interception Speed</span>
-        <span class="v" style="color: var(--safe);">&lt; 3.0 ms</span>
-        <span class="sub">RLP / BCS Wire Decoder</span>
+        <span class="k">Interception Speed (target)</span>
+        <span class="v" style="color: var(--safe);">&lt; 3.0 ms est.</span>
+        <span class="sub">RLP / BCS decoder — not measured</span>
       </div>
 
       <div class="status-cell">
@@ -91,15 +91,15 @@
 
       <div class="status-cell">
         <span class="k">Supported Protocols</span>
-        <span class="v" style="color: var(--safe);">10+ CHAINS</span>
-        <span class="sub">EVM, Move, Solana, Starknet</span>
+        <span class="v" style="color: var(--safe);">MULTI-CHAIN</span>
+        <span class="sub">EVM, Move, SVM (spec interfaces)</span>
       </div>
     </section>
 
     <!-- 03. MAIN VISUAL: 60-SECOND COMPARATIVE INTEGRATION CARDS -->
     <div id="quickstart" style="margin-bottom: 20px;">
       <div class="sigil">Quickstart Guide</div>
-      <h2 style="font-family: var(--mono); font-size: 20px; color: var(--ivory);">Get Protected in 60 Seconds: Choose Your Deployment</h2>
+      <h2 style="font-family: var(--mono); font-size: 20px; color: var(--ivory);">Quickstart: Local Daemon vs Illustrative Hosted Setup</h2>
     </div>
 
     <section class="grid-2 fade-up" style="margin-bottom: 50px;">
@@ -107,11 +107,11 @@
       <!-- Option A: Hosted Zero Install -->
       <div class="sigui-card">
         <div class="card-header">
-          <span class="card-title">Option A: Hosted Zero-Install (Cloud)</span>
+          <span class="card-title">Option A: Hosted Zero-Install (Cloud — illustrative)</span>
           <span class="verdict-badge verdict-ALLOW">ZERO CODE</span>
         </div>
         <p class="card-desc" style="margin-bottom: 16px;">
-          Replace your current blockchain node endpoint in your agent's configuration. All raw transactions are intercepted and audited by the MI300X cluster before consensus broadcast.
+          Replace your current blockchain node endpoint in your agent's configuration. In the intended design, raw transactions are intercepted and audited by a Sigui RPC proxy before consensus broadcast. No hosted endpoint is verified in this audit.
         </p>
         <div class="terminal-window" style="margin-bottom: 0;">
           <div class="terminal-header">
@@ -123,7 +123,7 @@
             <div class="terminal-title">.env (Agent Configuration)</div>
           </div>
           <div class="terminal-body">
-<pre><span class="comment"># Update your agent's RPC endpoint:</span>
+<pre><span class="comment"># Illustrative hosted endpoints (not verified) — replace with your own deployment:</span>
 <span class="keyword">ETHEREUM_RPC</span>=<span class="str">"https://rpc.sigui.io/v1/ethereum"</span>
 <span class="keyword">ARBITRUM_RPC</span>=<span class="str">"https://rpc.sigui.io/v1/arbitrum"</span>
 <span class="keyword">BASE_RPC</span>=<span class="str">"https://rpc.sigui.io/v1/base"</span>
@@ -203,7 +203,7 @@
             <tr style="border-bottom: 1px solid var(--border-light);">
               <td style="padding: 12px 14px; color: var(--gold); font-weight: 600;">/api/threat-intel</td>
               <td style="padding: 12px 14px;"><span class="verdict-badge verdict-ESCALATE" style="font-size: 9px;">GET</span></td>
-              <td style="padding: 12px 14px; color: var(--ivory);">Fetches dynamic blacklist of learned threat addresses</td>
+              <td style="padding: 12px 14px; color: var(--ivory);">Fetches dynamic blacklist of learned threat addresses (Bearer auth required)</td>
               <td style="padding: 12px 14px; color: var(--muted);">{ total_learned, patterns: [...] }</td>
             </tr>
             <tr>
@@ -240,7 +240,7 @@
       <span class="str">"verdict"</span>: <span class="danger">"BLOCK"</span>,
       <span class="str">"pattern"</span>: <span class="danger">"DRAIN_STAR"</span>,
       <span class="str">"risk_score"</span>: <span class="safe">0.984</span>,
-      <span class="str">"target"</span>: <span class="str">"0x3806aeb76eDD2E22D3cF66A163113c4b24243b29"</span>,
+      <span class="str">"target"</span>: <span class="str">"0xSIMULATED_DRAIN_STAR_TARGET"</span>,
       <span class="str">"zk_proof"</span>: <span class="str">"groth16_bn128_invalid_drain_invariant"</span>,
       <span class="str">"latency_ms"</span>: <span class="gold">35.3</span>
     }
@@ -248,6 +248,9 @@
 }</pre>
         </div>
       </div>
+      <p style="font-family: var(--mono); font-size: 10px; color: var(--muted); margin: 8px 0 0;">
+        Illustrative payload only; all fields including latency_ms, risk_score and zk_proof are placeholder examples, not measured values or real proof outputs. No live endpoint returns these figures.
+      </p>
 
       <!-- Error Handling Explanation -->
       <div class="sigui-card" style="display: flex; flex-direction: column; justify-content: space-between;">
@@ -298,7 +301,7 @@
             The autonomous AI security layer and ZK-shield for Web3 agent treasuries across EVM, Move, and SVM.
           </p>
           <div class="status-pill" style="display: inline-flex;">
-            <div class="pulse-dot"></div> ORACLE LIVE
+            <div class="pulse-dot"></div> ORACLE PREVIEW
           </div>
         </div>
 
@@ -340,7 +343,7 @@
 
       <div class="footer-bottom">
         <div>© 2026 SIGUI PROTOCOL • OPEN-SOURCE MIT LICENSE</div>
-        <div>ZENODO DOI: 10.5281/ZENODO.20550562 • APTOS TESTNET VERIFIED</div>
+        <div>ZENODO PREPRINT (NOT PEER-REVIEWED): 10.5281/ZENODO.20550562 • APTOS: SOURCE ONLY, NOT DEPLOYED • ERC-8259: DRAFT (NOT RATIFIED)</div>
       </div>
     </div>
   </footer>

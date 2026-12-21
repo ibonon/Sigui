@@ -5,7 +5,7 @@ Pydantic Settings with dotenv loading
 
 from typing import Optional
 
-from pydantic import Field, model_validator
+from pydantic import AliasChoices, Field, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -96,7 +96,7 @@ class Settings(BaseSettings):
     vision_mock_mode: bool = Field(default=False)
     vision_timeout_s: float = Field(default=1.5)
     vision_endpoint: str = Field(default="http://134.199.201.220:8002/v1/chat/completions")
-    vision_model_name: str = Field(default="Ibonon/imina_na_lora")
+    vision_model_name: str = Field(default="Ibonon/imina_na_v2_lora")
     vision_confidence_block_threshold: float = Field(default=0.80)
 
     kanaga_enabled: bool = Field(default=True)
@@ -120,7 +120,11 @@ class Settings(BaseSettings):
     db_path: str = Field(default="./db/sigui.db")
 
     # ─── API v2 Security ──────────────────────────────────────────────────────
-    sigui_api_keys: str = Field(default="sigui_live_key_alpha,sigui_live_key_beta,demo_key")
+    # Keys from SIGUI_API_KEYS (comma-separated) or SIGUI_API_KEY. No default key.
+    sigui_api_keys: str = Field(
+        default="",
+        validation_alias=AliasChoices("SIGUI_API_KEYS", "SIGUI_API_KEY"),
+    )
     rate_limit_per_min: int = Field(default=120)
 
     # ─── Demo Mode ────────────────────────────────────────────────────────────

@@ -1,16 +1,16 @@
 # Sigui SDK — Autonomous Security for AI Agents (v0.3.1)
 
 [![PyPI version](https://img.shields.io/pypi/v/sigui-sdk.svg)](https://pypi.org/project/sigui-sdk/)
-[![Downloads](https://img.shields.io/badge/downloads-721%2Fmo-blue.svg)](https://pypi.org/project/sigui-sdk/)
+[![Downloads](https://img.shields.io/badge/downloads-122%20(excl.%20mirrors%2C%20since%20Jun%202026)%20%C2%B7%2025%2F30d-blue.svg)](https://pypi.org/project/sigui-sdk/)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://python.org)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![HuggingFace](https://img.shields.io/badge/🤗-Imina--Na--V2-orange.svg)](https://huggingface.co/Ibonon/Imina-Na-V2)
+[![HuggingFace LoRA Adapter](https://img.shields.io/badge/🤗-Imina--Na--V2%20LoRA-orange.svg)](https://huggingface.co/Ibonon/imina_na_v2_lora)
 [![Starknet](https://img.shields.io/badge/Starknet-Cairo_2.x-red.svg)](https://starknet.io)
 [![Aptos](https://img.shields.io/badge/Aptos-Move-green.svg)](https://aptosfoundation.org)
 
 **Sigui** is an open-source security oracle that protects AI agents from sending erroneous or malicious crypto payments. 
 
-In version **0.3.1**, we introduce massive upgrades: **ElizaOS Native Integration**, a built-in **Local Mock Server** for hackathons, **Hugging Face `from_pretrained`** support for DePIN nodes, and **Multi-Chain Smart Contracts** (EVM, Starknet Cairo, Aptos Move).
+In version **0.3.1**, we introduce **ElizaOS Native Integration**, a built-in **Local Mock Server** for hackathons, a **`from_pretrained` entrypoint** (currently simulated, see below), and **Multi-Chain Smart Contracts** (EVM, Starknet Cairo, Aptos Move).
 
 ## Table of Contents
 
@@ -18,7 +18,7 @@ In version **0.3.1**, we introduce massive upgrades: **ElizaOS Native Integratio
 2. [What's New in 0.3.1](#-whats-new-in-031)
 3. [Local Development (Mock Server)](#-local-development-mock-server-new)
 4. [Framework Integrations (ElizaOS, LangChain, etc.)](#-framework-integrations)
-5. [DePIN Node: from_pretrained](#-depin-node-from_pretrained-new)
+5. [DePIN Node: from_pretrained](#-depin-node-from_pretrained)
 6. [Multi-Chain Smart Contracts](#-multi-chain-smart-contracts-new)
 7. [Core API Reference](#-core-api-reference)
 
@@ -47,7 +47,7 @@ pip install "sigui-sdk[smolagents]"      # HuggingFace smolagents
 
 - **ElizaOS Plugin**: Natively integrate Sigui into the Eliza ecosystem.
 - **Local Mock Server**: Test your integration without spinning up Docker or needing a GPU.
-- **Pretrained Weights**: Run the [`Ibonon/Imina-Na-V2`](https://huggingface.co/Ibonon/Imina-Na-V2) LoRA model (Qwen2-VL-7B-Instruct, r=16, α=32) locally via `huggingface_hub`.
+- **LoRA Adapter**: [`Ibonon/imina_na_v2_lora`](https://huggingface.co/Ibonon/imina_na_v2_lora) is published on Hugging Face (PEFT LoRA, r=16, α=32; base model per `adapter_config.json`: `unsloth/qwen2-vl-7b-instruct-unsloth-bnb-4bit`). The SDK's `from_pretrained()` does not load it yet (see below).
 - **Multichain Reputation**: Support for ERC-8259 across Ethereum (Solidity), Starknet (Cairo), and Aptos (Move).
 
 ---
@@ -107,23 +107,21 @@ sigui_tool = create_langchain_tool(client, auto_escalate=True)
 
 ---
 
-## 🖥️ DePIN Node: `from_pretrained` [NEW]
+## 🖥️ DePIN Node: `from_pretrained`
 
-If you are a Sigui DePIN node operator (e.g., running AMD MI300X), you can download the model weights directly and run local inference via the SDK.
+> **Current behavior (v0.3.1)**: `from_pretrained()` does **not** download or load the Imina-Na V2 LoRA adapter (`Ibonon/imina_na_v2_lora`). It simulates a download/progress bar (it does not call `snapshot_download`) and starts the bundled local mock server (`start_mock_server`). The `model_id` argument is only used in console output.
 
 ```python
 import asyncio
 from sigui import from_pretrained
 
 async def run_node():
-    # Automatically downloads Imina-Na V2 weights from HuggingFace
-    # Model: Ibonon/Imina-Na-V2 (Qwen2-VL-7B-Instruct + LoRA r=16, α=32)
-    # and spins up a local inference engine.
-    client = await from_pretrained("Ibonon/Imina-Na-V2")
-    
+    # Simulated progress + local mock server — no real model inference.
+    client = await from_pretrained()
+
     result = await client.evaluate(amount=100, destination="0xAbc...")
     print(result.verdict)
-    
+
     await client.close()
 
 asyncio.run(run_node())
@@ -135,9 +133,9 @@ asyncio.run(run_node())
 
 Sigui enforces reputation across execution environments:
 
-- **Ethereum (Solidity)**: Canonical ERC-8259 normative standard (`packages/erc8259`, `assets/erc-8259`). *Note: Legacy Vyper prototype in `contracts/ethereum` is deprecated.*
+- **Ethereum (Solidity)**: Reference implementations for the ERC-8259 Draft (`packages/erc8259`, `assets/erc-8259`); Draft in `ethereum/ERCs`, not ratified. *Note: Legacy Vyper prototype in `contracts/ethereum` is deprecated (Sepolia address predates PR #2137; no compliant redeployment has been executed yet).*
 - **Starknet (Cairo 2.x)**: Native ZK-Rollup multi-oracle oracle validation (`contracts/starknet`). High-throughput proprietary architecture.
-- **Aptos (Move)**: Highly parallelized Block-STM execution with Move Prover formal verification (`contracts/aptos`).
+- **Aptos (Move)**: Source-only contracts (`contracts/aptos`, not deployed); `spec` blocks for the Move Prover exist but the prover has not been run.
 
 ---
 

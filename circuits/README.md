@@ -1,8 +1,8 @@
 # ERC-8259 Trust Score Groth16 Zero-Knowledge Circuit
 
-This directory implements the first honest Zero-Knowledge proof circuit for the normative ERC-8259 `calculateTrustScore()` function.
+This directory contains a Zero-Knowledge circuit implementing the formula from the ERC-8259 Draft `calculateTrustScore()` reference implementation.
 
-## 1. Specification & Normative Formula
+## 1. Specification & Draft Formula
 
 The circuit models the exact formula merged in `ethereum/ERCs:master` (PR #2142 & PR #2143):
 

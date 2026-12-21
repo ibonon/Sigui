@@ -102,9 +102,9 @@ Je suis [Votre Nom], fondateur de Sigui - la première infrastructure de sécuri
 
 Avec l'émergence de l'économie des agents autonomes, [Protocol Name] fait face à un nouveau vecteur d'attaque critique. Nos données montrent que [relevant statistic].
 
-Sigui protège $[amount] en TVL et a bloqué [number] attaques avec une précision de 96%. Notre solution:
+Sigui vise à protéger $[amount] en TVL et à bloquer les attaques d'agents IA (aucune précision mesurée ; estimations préliminaires non vérifiées). Notre solution :
 
-- ✅ <50ms response time avec AMD MI300X
+- ✅ Cible <50ms response time avec AMD MI300X (estimation préliminaire, non mesurée)
 - ✅ Identité cryptographique portable cross-chain
 - ✅ Revenue sharing - vous êtes payé pour partager les menaces détectées
 - ✅ Zero integration friction avec notre SDK

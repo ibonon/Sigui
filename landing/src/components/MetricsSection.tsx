@@ -29,7 +29,7 @@ export default function MetricsSection() {
             transition={{ duration: 0.72, delay: 0.2 }}
             className="font-mono text-[13px] text-[var(--text-muted)] leading-relaxed max-w-sm"
           >
-            Imina-Na V2, entraîné et validé sur des données réelles de menaces IA.
+            Imina-Na V2 (adaptateur LoRA), dataset d'entraînement publié : 1 000 000 d'exemples.
             Open-source, auditable, reproductible.
           </motion.p>
         </div>

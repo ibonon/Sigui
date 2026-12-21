@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sigui Protocol | The Autonomous AI Security Layer</title>
-  <meta name="description" content="Sigui Protocol is the decentralized AI security oracle and ZK-shield for autonomous financial agents. Sub-50ms pre-execution defense." />
+  <meta name="description" content="Sigui Protocol is an open-source project for a decentralized AI security layer for autonomous financial agents. Target pre-execution latency under 50ms (preliminary, unmeasured estimate); ZK proof layer proposed." />
   <link rel="stylesheet" href="css/sigui-theme.css" />
 </head>
 <body>
@@ -35,7 +35,7 @@
     <div class="nav-right">
       <div class="status-pill">
         <div class="pulse-dot"></div>
-        ORACLE LIVE • AMD MI300X
+        ORACLE PREVIEW • AMD MI300X
       </div>
       <button class="nav-mobile-toggle" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
     </div>
@@ -53,37 +53,37 @@
       </h1>
 
       <p class="subline">
-        Pre-execution visual topology inspection and zero-knowledge proofs that intercept 
-        malicious smart contracts and drain topologies in under 50 milliseconds.
+        Pre-execution visual topology inspection and zero-knowledge proofs designed to intercept
+        malicious smart contracts and drain topologies. Target latency: under 50ms (preliminary, unmeasured estimate).
       </p>
 
       <div style="display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; margin-bottom: 36px;">
-        <a href="sentinel.html" class="btn-primary">⚡ Launch Sentinel</a>
+        <a href="sentinel.html" class="btn-primary">⚡ Open Sentinel Simulator</a>
         <a href="architecture.html" class="btn-secondary">📐 Read Architecture</a>
         <a href="docs.html" class="btn-secondary">🛡️ Integrate Sigui</a>
       </div>
     </section>
 
-    <!-- 02. LIVE SYSTEM STATUS DASHBOARD -->
+    <!-- 02. SYSTEM STATUS DASHBOARD (STATIC DEMO) -->
     <section class="status-dashboard fade-up">
       <div class="status-cell">
         <span class="k">Oracle Status</span>
         <span class="v" style="color: var(--safe);">
-          <span class="pulse-dot" style="background: var(--safe); box-shadow: 0 0 10px var(--safe);"></span> LIVE
+          <span class="pulse-dot" style="background: var(--safe); box-shadow: 0 0 10px var(--safe);"></span> PREVIEW
         </span>
-        <span class="sub">Decentralized SOC</span>
+        <span class="sub">Static demo — no live endpoint</span>
       </div>
 
       <div class="status-cell">
         <span class="k">Macro F1 Score</span>
         <span class="v" style="color: var(--gold);">92.9%</span>
-        <span class="sub">10,000 Test Graphs</span>
+        <span class="sub">Preliminary estimate — not measured</span>
       </div>
 
       <div class="status-cell">
         <span class="k">Inference Latency</span>
         <span class="v" style="color: var(--gold);">35.3 ms</span>
-        <span class="sub">AMD MI300X ROCm</span>
+        <span class="sub">Estimate — not measured</span>
       </div>
 
       <div class="status-cell">
@@ -94,8 +94,8 @@
 
       <div class="status-cell">
         <span class="k">Supported Networks</span>
-        <span class="v">10+ CHAINS</span>
-        <span class="sub">EVM, Move, Cairo, SVM</span>
+        <span class="v">MULTI-CHAIN</span>
+        <span class="sub">EVM, Move, SVM targets</span>
       </div>
     </section>
 
@@ -105,7 +105,7 @@
         <div class="sigil">Operational Workflow</div>
         <h2 class="section-title">What is <span>Sigui Protocol?</span></h2>
         <p class="card-desc" style="max-width: 680px; margin-top: 8px;">
-          When an AI agent (ElizaOS, AutoGPT, trading bot) initiates a transaction, Sigui intercepts the payload at wire-speed, analyzes the transaction topology with computer vision, verifies the safety invariants in ZK, and aborts before the treasury is drained.
+          Sigui is designed to inspect an AI agent's transaction before broadcast: Sigui Guard intercepts the payload (target <3ms, not measured), Imina-Na V2 classifies the transaction topology with computer vision (35.3ms estimate, not measured), and ZK-Sigui is a proposed proof layer (Groth16 PoC). Verdicts are designed to ALLOW or BLOCK with JSON-RPC error -32003.
         </p>
       </div>
 
@@ -121,21 +121,21 @@
           <div class="pipeline-node">
             <div class="num">02. INTERCEPTION</div>
             <div class="name">Sigui Guard</div>
-            <div class="detail">Wire-speed RPC proxy intercepts calldata (&lt;3ms)</div>
+            <div class="detail">RPC proxy intercepts calldata (&lt;3ms target, not measured)</div>
           </div>
           <div class="pipeline-arrow">→</div>
 
           <div class="pipeline-node" style="border-color: rgba(245, 166, 35, 0.4);">
             <div class="num">03. VISION AUDIT</div>
             <div class="name">Imina-Na V2</div>
-            <div class="detail">Qwen2-VL classifies graph topology on MI300X (35.3ms)</div>
+            <div class="detail">Qwen2-VL classifies graph topology on MI300X (35.3ms estimate, not measured)</div>
           </div>
           <div class="pipeline-arrow">→</div>
 
           <div class="pipeline-node">
             <div class="num">04. PROOF</div>
             <div class="name">ZK-Sigui</div>
-            <div class="detail">Groth16 BN128 witness generation (64 bytes)</div>
+            <div class="detail">Groth16 BN128 witness generation (64 bytes, PoC simulation; not verified on-chain)</div>
           </div>
           <div class="pipeline-arrow">→</div>
 
@@ -175,7 +175,7 @@
             <span class="brand-badge">GROTH16 ZK</span>
           </div>
           <p class="card-desc">
-            Generates succinct 64-byte non-drain proofs over the BN128 prime field. Proves transaction benignity on-chain without revealing sensitive trading strategies.
+            The proposed ZK-Sigui circuit targets 64-byte non-drain proofs over the BN128 prime field, designed to prove transaction benignity without revealing trading strategies. No on-chain verifier is claimed to be deployed.
           </p>
         </div>
 
@@ -238,19 +238,19 @@
     <section style="margin-bottom: 56px;">
       <div class="section-header">
         <div class="sigil">Open Science Foundation</div>
-        <h2 class="section-title">Peer-Reviewed Research & <span>Open Data</span></h2>
+        <h2 class="section-title">Zenodo Preprint (not peer-reviewed) &amp; <span>Open Data</span></h2>
       </div>
 
       <div class="grid-2">
         <div class="sigui-card">
           <div class="card-header">
-            <span class="card-title">📈 Empirical Research Lab</span>
-            <span class="verdict-badge verdict-ALLOW">DOI: 10.5281</span>
+            <span class="card-title">📈 Research Notes</span>
+            <a href="https://doi.org/10.5281/zenodo.20550562" target="_blank" class="verdict-badge verdict-ALLOW">DOI: 10.5281/zenodo.20550562</a>
           </div>
           <p class="card-desc" style="margin-bottom: 16px;">
-            Scientific validation published with persistent Zenodo DOI. Includes ROC-AUC curves (0.967) and hardware benchmarks on AMD ROCm compute clusters.
+            Zenodo preprint (not peer-reviewed) with persistent DOI. Includes preliminary, unmeasured ROC-AUC (0.967) and hardware latency estimates.
           </p>
-          <a href="research.html" class="btn-secondary" style="font-size: 11px; height: 38px;">Inspect Research Paper & Benchmarks →</a>
+          <a href="research.html" class="btn-secondary" style="font-size: 11px; height: 38px;">Inspect Research Paper & Estimates →</a>
         </div>
 
         <div class="sigui-card">
@@ -259,7 +259,7 @@
             <span class="verdict-badge verdict-ALLOW">HUGGING FACE</span>
           </div>
           <p class="card-desc" style="margin-bottom: 16px;">
-            1,000,000 labeled transaction graph topologies open-sourced under Creative Commons 4.0 for community training and benchmarking.
+            1,000,000 labeled transaction graph topologies open-sourced under the MIT license for community training and benchmarking.
           </p>
           <a href="dataset.html" class="btn-secondary" style="font-size: 11px; height: 38px;">Explore 1M Graph Dataset →</a>
         </div>
@@ -269,8 +269,8 @@
     <!-- 07. NEXT STEP FUNNEL BANNER -->
     <a href="sentinel.html" class="next-page-card">
       <div class="next-page-meta">
-        <div class="k">Live Demonstration</div>
-        <div class="title">Audit any transaction in real-time with Sentinel Oracle</div>
+        <div class="k">Interactive Simulation</div>
+        <div class="title">Simulate a transaction audit with the Sentinel demo (static scenario data)</div>
       </div>
       <div class="next-page-arrow">→</div>
     </a>
@@ -289,7 +289,7 @@
             The autonomous AI security layer and ZK-shield for Web3 agent treasuries across EVM, Move, and SVM.
           </p>
           <div class="status-pill" style="display: inline-flex;">
-            <div class="pulse-dot"></div> ORACLE LIVE
+            <div class="pulse-dot"></div> ORACLE PREVIEW
           </div>
         </div>
 
@@ -331,7 +331,7 @@
 
       <div class="footer-bottom">
         <div>© 2026 SIGUI PROTOCOL • OPEN-SOURCE MIT LICENSE</div>
-        <div>ZENODO DOI: 10.5281/ZENODO.20550562 • APTOS TESTNET VERIFIED</div>
+        <div>ZENODO PREPRINT (NOT PEER-REVIEWED): 10.5281/ZENODO.20550562 • APTOS: SOURCE ONLY, NOT DEPLOYED • ERC-8259: DRAFT (NOT RATIFIED)</div>
       </div>
     </div>
   </footer>

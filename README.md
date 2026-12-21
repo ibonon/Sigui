@@ -2,22 +2,23 @@
 
 [![Contributions Welcome](https://img.shields.io/badge/contributions-welcome-brightgreen.svg?style=flat)](CONTRIBUTING.md)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat)](CONTRIBUTING.md)
-[![PyPI Downloads](https://img.shields.io/badge/PyPI-721%20downloads-blue.svg)](https://pypi.org/project/sigui-sdk/)
-[![HuggingFace Model](https://img.shields.io/badge/🤗%20HuggingFace-Imina--Na--V2-orange.svg)](https://huggingface.co/Ibonon/Imina-Na-V2)
+[![PyPI Downloads](https://img.shields.io/badge/PyPI-122%20downloads%20(excl.%20mirrors%2C%20since%20Jun%202026)%20%C2%B7%2025%2F30d-blue.svg)](https://pypi.org/project/sigui-sdk/)
+[![HuggingFace LoRA Adapter](https://img.shields.io/badge/🤗%20HuggingFace-Imina--Na--V2%20LoRA-orange.svg)](https://huggingface.co/Ibonon/imina_na_v2_lora)
+[![ERC-8259 Draft](https://img.shields.io/badge/ERC--8259-Draft%20%28not%20ratified%29-blueviolet.svg)](https://github.com/ethereum/ERCs)
 [![ERC-8259 Sepolia](https://img.shields.io/badge/ERC--8259-Sepolia%20(Deprecated)-red.svg)](https://sepolia.etherscan.io/address/0x3806aeb76eDD2E22D3cF66A163113c4b24243b29)
 [![Vision](https://img.shields.io/badge/🔮%20Vision-5%20Pillars-ff6b35.svg)](VISION.md)
 [![npm version](https://img.shields.io/npm/v/erc-8259?label=erc-8259&color=red)](https://www.npmjs.com/package/erc-8259)
 [![npm downloads](https://img.shields.io/npm/dw/erc-8259?label=npm%20downloads&color=blue)](https://www.npmjs.com/package/erc-8259)
-[![Cairo 2.8.4](https://img.shields.io/badge/Starknet%20Cairo%202.8.4-8%2F8%20Passing-brightgreen.svg)](contracts/starknet)
+[![Cairo 2.8.4](https://img.shields.io/badge/Starknet%20Cairo%202.8.4-tests%20not%20run%20(scarb%20unavailable)-lightgrey.svg)](contracts/starknet)
 
 > [!WARNING]
-> **⚠️ DEPRECATED CONTRACT** — The Vyper contract deployed at `0x3806aeb76eDD2E22D3cF66A163113c4b24243b29` predates ERC-8259 PR #2137 and does NOT include `verification_expiry`, `get_effective_tier`, or incident lifecycle (`retract_attack`/`resolve_attack`). It accepts `verification_tier` directly at registration (privilege escalation risk). **DO NOT use this address in production or as a reference implementation.** A corrected deployment is tracked at [Redeployment Issue #2](https://github.com/ibonon/Sigui/issues/2).
+> **⚠️ DEPRECATED CONTRACT** — The Vyper contract deployed at `0x3806aeb76eDD2E22D3cF66A163113c4b24243b29` predates ERC-8259 PR #2137 and does NOT implement the ERC-8259 Draft's `verificationExpiry` / `getEffectiveTier` semantics or incident lifecycle (`retractAttack`/`resolveAttack`; legacy `ThreatRegistry` only exposes `recordAttack`). It accepts `verification_tier` directly at registration (privilege escalation risk). **DO NOT use this address in production or as a reference implementation.** No compliant redeployment has been executed yet.
 
 > **"NexusMind is the network. Sigui is the law."**
 
-Sigui is a decentralized security infrastructure (DePIN) for AI agents, now fully integrated with **NexusMind**, a Real P2P distributed intelligence mesh network. Utilizing the massive parallel power of AMD MI300X GPUs, Sigui detects on-chain threats via visual graph analysis, while NexusMind orchestrates real-time decentralized compute nodes.
+Sigui is a decentralized security infrastructure (DePIN) project for AI agents, integrated with **NexusMind**, a P2P distributed intelligence mesh network. Designed for AMD MI300X GPUs (hardware deployment not independently verified), Sigui aims to detect on-chain threats via visual graph analysis, while NexusMind orchestrates decentralized compute nodes.
 
-In < 50ms, the 5-layer Risk Engine, **Imina Na V2** vision model (trained on 1,000,000 samples), and MemoClaw memory return a verdict: `ALLOW / BLOCK / ESCALATE`. Blocked attacks are permanently recorded in `ThreatRegistry` on Arc L1 (*legacy `ThreatRegistry.vy` pending ERC-8259 lifecycle redeployment*). The loop is fully closed. Zero human intervention.
+With a target latency of < 50ms (preliminary, unmeasured estimate), the 5-layer Risk Engine, **Imina Na V2** vision LoRA adapter (published training dataset: 1,000,000 examples), and MemoClaw memory return a verdict: `ALLOW / BLOCK / ESCALATE`. Blocked attacks are recorded in `ThreatRegistry` when a deployment is configured (the legacy Sepolia Vyper contract is deprecated; Arc testnet addresses are recorded in `contracts/ethereum/*.deployed.json` and were not independently verified in this audit). The loop is designed to be fully closed, with no human intervention.
 
 ---
 
@@ -75,13 +76,13 @@ and portable reputation across chains, consumed through
 `check_action(engine="hosted")` — never as a prerequisite.
 
 ## 🌐 NEW: NexusMind Real P2P Mesh Network
-Sigui's network layer has been completely overhauled with **NexusMind**. Instead of a mock simulation, the system now runs a **real WebSockets P2P topology**.
+Sigui's network layer includes **NexusMind** (`nexus_worker.py` and local WebSocket tracker code). No hosted mesh deployment is verified.
 
 ### Core NexusMind Features
 - **Real P2P Nodes (`nexus_worker.py`)**: Individual Python processes act as compute nodes, running actual asynchronous Proof-of-Work hashing and Matrix/Prime calculations.
 - **Tracker & Gossip Protocol**: The Sigui Gateway doubles as a Bootstrap Tracker. Nodes announce their ports, receive the peer list, and gossip tasks to one another.
-- **Scientific Network Telemetry**: The UI visualizes real-time network health, monitoring **Spectral Radius**, **Information Entropy (nats)**, and **Variance** to predict and prevent informational collapse.
-- **Cinematic CRT Dashboard**: The Next.js dashboard features a new "Network" view with an Echarts Force-Directed Map, live WebSockets terminal feed, and a hacker-style CRT overlay.
+- **Network Telemetry Dashboard**: The locally served UI can display **Spectral Radius**, **Information Entropy (nats)**, and **Variance** from a running backend as illustrative monitoring signals; no hosted deployment is verified and no predictive validation has been published.
+- **Cinematic CRT Dashboard**: The Next.js dashboard features a new "Network" view with an Echarts Force-Directed Map, WebSocket terminal feed, and a hacker-style CRT overlay.
 
 ---
 
@@ -91,13 +92,13 @@ Sigui's network layer has been completely overhauled with **NexusMind**. Instead
 - **Starknet (Cairo 2.8.4)**:
     - Complete refactor of `agent_reputation.cairo` with enhanced event structures.
     - Implementation of robust saturating math for reputation delta calculations.
-    - Updated `Scarb.toml` to use `audited` libfuncs for production readiness.
+    - Updated `Scarb.toml` to use `audited` libfuncs.
 - **Aptos (Move)**:
     - Optimized `threat_registry.move` by streamlining oracle validation.
     - Standardized naming conventions in `reputation_tests.move` (e.g., `total_agents`).
 
 ### 🖥️ Dashboard & UI (Next.js)
-- **New Modules**: Added "Swarm Multi-Agent Intelligence" and "System Logs" live streaming panels.
+- **New Modules**: Added "Swarm Multi-Agent Intelligence" and "System Logs" streaming panels.
 - **UX Overhaul**: Improved layout density with 48px grid spacing and refined typography.
 - **Navigation**: Renamed "P2P Network" to "Network" to reflect the broader Sigui × NexusMind integration.
 
@@ -106,23 +107,23 @@ Sigui's network layer has been completely overhauled with **NexusMind**. Instead
 
 ---
 
-## 🌟 Agent Identity System (ERC-8259 — Live on Ethereum Sepolia)
+## 🌟 Agent Identity System (ERC-8259 — Draft; Sepolia contract deprecated)
 Sigui includes a revolutionary Agent DID (Decentralized Identity) system that solves the fundamental problem of agent identity verification: reputation is cryptographically bound to identity, not disposable wallets.
 
 - **Portable Reputation**: Reputation follows identity across wallets/chains.
 - **Multi-Tier Verification**: Bronze → Silver → Gold → Platinum verification levels.
 - **6-Factor Scoring**: Identity (25%) + Transactions (30%) + Verification (20%) + Cross-chain (10%) + Threat Intel (10%) + Insurance (5%).
-- **Normative Standard**: [`isActive` gate fix (PR #2142)](https://github.com/ethereum/ERCs/pull/2142) merged on `ethereum/ERCs:master` — `getEffectiveTier`, `isVerified`, `calculateTrustScore` all return 0 / false for inactive agents. npm package `erc-8259@1.3.0` implements this fix.
+- **Specification status — Draft**: ERC-8259 is a Draft in `ethereum/ERCs`. PRs #2137, #2138, #2139 and #2142 are merged into `master`; it is not Review, not Final, and has not been ratified or endorsed by the Ethereum Foundation. The [`isActive` gate fix (PR #2142)](https://github.com/ethereum/ERCs/pull/2142) makes `getEffectiveTier`, `isVerified` and `calculateTrustScore` return 0 / false for inactive agents. npm package `erc-8259@1.3.0` and later (current 1.3.1) include this fix.
 
-### 📍 Live Contract Deployment
+### 📍 Contract Deployment Status (Sepolia — Deprecated)
 
 > [!CAUTION]
 > ⚠️ **DEPRECATED CONTRACT — DO NOT USE IN PRODUCTION**  
-> The Vyper contract deployed at `0x3806aeb76eDD2E22D3cF66A163113c4b24243b29` predates ERC-8259 PR #2137 and does NOT include `verification_expiry`, `get_effective_tier`, or incident lifecycle (`retract_attack`/`resolve_attack`). It accepts `verification_tier` directly at registration (privilege escalation risk). DO NOT use this address in production or as a reference implementation. A corrected deployment is tracked at [Redeployment Issue #2](https://github.com/ibonon/Sigui/issues/2).
+> The Vyper contract deployed at `0x3806aeb76eDD2E22D3cF66A163113c4b24243b29` predates ERC-8259 PR #2137 and does NOT implement the ERC-8259 Draft's `verificationExpiry` / `getEffectiveTier` semantics or incident lifecycle (`retractAttack`/`resolveAttack`; legacy `ThreatRegistry` only exposes `recordAttack`). It accepts `verification_tier` directly at registration (privilege escalation risk). DO NOT use this address in production or as a reference implementation. No compliant redeployment has been executed yet.
 
 | Network | Contract | Status | Address |
 |---|---|---|---|
-| Ethereum Sepolia | ERC-8259 AgentRegistry | ⚠️ **DEPRECATED (Pre-PR #2137)** | [`0x3806aeb76eDD2E22D3cF66A163113c4b24243b29`](https://sepolia.etherscan.io/address/0x3806aeb76eDD2E22D3cF66A163113c4b24243b29) |
+| Ethereum Sepolia | ERC-8259 AgentIdentityRegistry | ⚠️ **DEPRECATED (Pre-PR #2137)** | [`0x3806aeb76eDD2E22D3cF66A163113c4b24243b29`](https://sepolia.etherscan.io/address/0x3806aeb76eDD2E22D3cF66A163113c4b24243b29) |
 
 ### 🛡️ Smart Contract Guard: `erc-8259` (2-Line Integration)
 Protect any DeFi vault, liquidity pool, or smart contract from rogue autonomous agents with **2 lines of Solidity**:
@@ -162,17 +163,15 @@ contract ProtectedVault is ERC8259Guard {
 
 ## 🧠 Imina Na — The Vision Oracle
 Traditional security engines use simple thresholds. Imina Na sees the attack topology.
-- **Architecture**: Fine-tuned **Qwen2-VL-7B-Instruct** (LoRA r=16, α=32)
-- **Model Hub**: [Ibonon/Imina-Na-V2](https://huggingface.co/Ibonon/Imina-Na-V2) on HuggingFace
-- **Dataset**: [Sigui DePIN-1M](https://huggingface.co/datasets/Ibonon/sigui-depin-1m) — 1,000,000 labeled transaction graph topologies · [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20550562.svg)](https://doi.org/10.5281/zenodo.20550562)
-- **Hardware**: AMD MI300X (ROCm stack) for training and inference
+- **Adapter**: [Ibonon/imina_na_v2_lora](https://huggingface.co/Ibonon/imina_na_v2_lora) — LoRA adapter (PEFT LoRA, r=16, α=32, target modules `q_proj`, `k_proj`, `v_proj`, `o_proj`)
+- **Base model (per `adapter_config.json`)**: `unsloth/qwen2-vl-7b-instruct-unsloth-bnb-4bit` (the Hub model card lists `Qwen/Qwen2-VL-7B-Instruct`)
+- **Training dataset (published)**: [Sigui DePIN-1M](https://huggingface.co/datasets/Ibonon/sigui-depin-1m) — 1,000,000 labeled transaction graph topologies · [![Zenodo preprint DOI (not peer-reviewed)](https://zenodo.org/badge/DOI/10.5281/zenodo.20550562.svg)](https://doi.org/10.5281/zenodo.20550562)
+- **Hardware target**: AMD MI300X (ROCm stack) — training/inference hardware not independently verified
 - **Patterns detected**: `DRAIN_STAR`, `MIXING_CHAIN`, `COORDINATED_CLUSTER`
 
-### Architecture Choice: Why 7B over 2B?
+### Base-model choice: 7B vs 2B (no reproduced comparison)
 
-> Le choix du 7B par rapport au 2B est dicté par la nécessité de capturer des topologies complexes (drain stars, mixing chains) qui exigent une capacité de raisonnement spatial et sémantique supérieure, tout en restant inférable en <50ms sur AMD MI300X.
-
-The **7B parameter scale** provides the model with sufficient attention heads and depth to distinguish between subtly different multi-hop transaction graphs. The 2B variant was evaluated early in development but consistently failed to differentiate `DRAIN_STAR` (many-to-one convergence with peer senders ≥4) from `COORDINATED_CLUSTER` patterns when graph density exceeded 15 nodes. The 7B variant, with LoRA applied at rank r=16 and scaling factor α=32 on `{q_proj, k_proj, v_proj, o_proj}`, achieves the necessary spatial reasoning depth while the LoRA adapters keep the inference footprint minimal — preserving the <50ms SLA on AMD MI300X.
+The public v2 artifact is a LoRA adapter whose `adapter_config.json` declares `unsloth/qwen2-vl-7b-instruct-unsloth-bnb-4bit`; the older `Ibonon/imina_na_lora` adapter targets `Qwen/Qwen2-VL-2B-Instruct`. No reproducible ablation study comparing the 2B and 7B variants has been published, so the earlier "why 7B" performance claim is withdrawn. Latency figures remain preliminary, unmeasured estimates.
 
 ---
 
@@ -186,14 +185,14 @@ AI Agent ──── POST /evaluate ($0.001) ───────────�
          │  ① Agent DID Check    (cryptographic identity)            │    │
          │  ② Behavior Engine    (numpy, < 2ms)                      │    │
          │  ③ Anti-Splitting     (flow tracking, cumulative USDC)    │    │
-         │  ④ Imina Na Vision    (AMD MI300X ROCm, < 50ms)           │    │
+         │  ④ Imina Na Vision    (AMD MI300X ROCm, < 50ms target)    │    │
          │  ⑤ NexusMind P2P      (real-time compute delegation)      │    │
          │                                                           │    │
          │  PolicyBrain ←→ LangGraph ←→ CrewAI (self-critique)       │    │
          └───────────────────────────────────────────────────────────┘    │
                                                                           │
          ALLOW  ──────────────────────────────────────────────────────────┘
-         BLOCK  ──── ThreatRegistry (Arc L1, legacy Vyper pending upgrade)
+         BLOCK  ──── ThreatRegistry (Arc testnet config; legacy Vyper pending upgrade)
          ESCALATE ── Qwen2.5 (AMD MI300X) → Claude 3.5 fallback
 ```
 
@@ -208,7 +207,8 @@ AI Agent ──── POST /evaluate ($0.001) ───────────�
 ### 1. Launch the Sigui Gateway / Tracker
 ```bash
 pip install -r requirements.txt
-pip install websockets
+# API v2 Bearer key — no default key (set in env or .env)
+export SIGUI_API_KEY="your_generated_api_key"
 uvicorn main:app --port 8000 --reload
 # Gateway API: http://localhost:8000
 ```
@@ -274,14 +274,14 @@ Sigui/
 ├── circuits/                       # Circom TrustScoreProof Groth16 circuit & prover.js
 ├── contracts/
 │   ├── ethereum/
-│   │   ├── ThreatRegistry.vy       # Arc L1 Attack Log (Legacy Vyper - Deprecated)
+│   │   ├── ThreatRegistry.vy       # Arc testnet Attack Log (Legacy Vyper - Deprecated)
 │   │   ├── Hogonat.vy              # Governance DAO
 │   │   └── NexusMindSiguiBridge.vy # P2P Reputation Bridge
 │   ├── starknet/                   # Cairo 2.8.4 contracts
 │   └── aptos/                      # Move contracts
 ├── sdk/python/sigui/               # Hosted Python SDK (pip install sigui-sdk)
 ├── tests/                          # Pytest & Foundry (tests/audit_erc8259/) suites
-└── demo-ui/                        # Next.js Live Dashboard (React, Echarts, Tailwind)
+└── demo-ui/                        # Next.js Demo Dashboard (React, Echarts, Tailwind)
 ```
 
 ---
@@ -290,7 +290,7 @@ Sigui/
 - **Phase 1 ✅ Agent Identity System** - Cryptographic identity for AI agents
 - **Phase 2 ✅ NexusMind Integration** - Real P2P compute and topological metrics
 - **Phase 3 🔄 Threat Intelligence Network** - Decentralized marketplace for attack patterns
-- **Phase 4 🔄 Open Protocol Standard** - ERC-8259 AgentRegistry: Initial Sepolia deployment (`0x3806aeb76eDD2E22D3cF66A163113c4b24243b29` — ⚠️ Deprecated pre-PR #2137) **DEPRECATED** (predates PR #2137). Corrected spec-compliant redeployment in progress (tracked at [Issue #2](https://github.com/ibonon/Sigui/issues/2)).
+- **Phase 4 🔄 Open Protocol Draft** - ERC-8259 AgentIdentityRegistry: Initial Sepolia deployment (`0x3806aeb76eDD2E22D3cF66A163113c4b24243b29` — ⚠️ Deprecated pre-PR #2137) **DEPRECATED** (predates PR #2137). No compliant redeployment has been executed yet.
 - **Phase 5 🔮 Edge Security & TinyML** - Pushing security to the absolute edge of the network.
   - **On-Chip Protection**: Ultra-quantized "Sigui Lite" models running directly inside Hardware Wallets (Ledger, Trezor) to proactively block malicious signatures (e.g., hidden `setApprovalForAll` drains) in an air-gapped environment.
   - **Autonomous DePIN & IoT**: Empowering constrained physical infrastructure and sensors to locally validate the security of their own on-chain micro-transactions without cloud latency.

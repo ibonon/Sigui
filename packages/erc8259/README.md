@@ -5,21 +5,24 @@
 [![License: CC0-1.0](https://img.shields.io/badge/License-CC0_1.0-lightgrey.svg)](LICENSE)
 [![NPM Version](https://img.shields.io/npm/v/erc-8259)](https://www.npmjs.com/package/erc-8259)
 
-Standard Solidity interfaces and `ERC8259Guard` for **ERC-8259: AI Agent Identity & Threat Registry**.
+Solidity interfaces and `ERC8259Guard` for **ERC-8259: AI Agent Identity & Threat Registry**.
+
+> [!NOTE]
+> **Draft status** — ERC-8259 is a Draft in `ethereum/ERCs`. PRs #2137, #2138, #2139 and #2142 are merged into `master`; it is not Review, not Final, and has not been ratified or endorsed by the Ethereum Foundation.
 
 Protect your DeFi protocols and smart contracts from rogue autonomous AI agents in **2 lines of code**.
 
 ---
 
 > [!CAUTION]
-> **CRITICAL SECURITY FIX - v1.3.0 - UPGRADE IMMEDIATELY**
+> **CRITICAL SECURITY FIX - v1.3.0+ (current 1.3.1) - UPGRADE IMMEDIATELY**
 > Versions prior to 1.3.0 contained a logic flaw where **deactivated agents retained verified status**:
 > - `getEffectiveTier(agent)` returned non-zero for deactivated agents with unexpired tiers.
 > - `isVerified(agent)` returned `true` for deactivated agents.
 > - `calculateTrustScore(agent)` awarded full trust score to deactivated agents.
 > This allowed banned/compromised agents to bypass `ERC8259Guard` checks.
 > Found by internal audit (2026-11-04) - present since v1.0.0.
-> **Upgrade to v1.3.0 immediately.** See [CHANGELOG.md](./CHANGELOG.md) for details.
+> **Upgrade to v1.3.0 or later (current 1.3.1) immediately.** See [CHANGELOG.md](./CHANGELOG.md) for details.
 
 > [!IMPORTANT]
 > **UPGRADE NOTICE FOR USERS OF v1.0.x / v1.1.0**:
@@ -28,7 +31,7 @@ Protect your DeFi protocols and smart contracts from rogue autonomous AI agents 
 > - Missing `getEffectiveTier(address)`.
 > - Incorrectly accepted `verificationTier` in `registerAgent()`, which allowed self-assigned verification tiers.
 >
-> **Upgrade to v1.2.1 immediately.** In v1.2.0+, newly registered agents strictly initialize at Tier 0 (unverified), and verification status expires dynamically via `getEffectiveTier()`. See [CHANGELOG.md](./CHANGELOG.md) for details.
+> **Upgrade to v1.3.1 immediately** (which includes the v1.3.0 security fix). In v1.2.0+, newly registered agents strictly initialize at Tier 0 (unverified), and verification status expires dynamically via `getEffectiveTier()`. See [CHANGELOG.md](./CHANGELOG.md) for details.
 
 ---
 
@@ -85,10 +88,10 @@ contract Vault is ERC8259Guard {
 
 ---
 
-## 📍 Live Deployments
+## 📍 Deployment Status
 
 > [!WARNING]
-> ⚠️ **DEPRECATED CONTRACT NOTICE (Sepolia)**: The Vyper contract deployed at `0x3806aeb76eDD2E22D3cF66A163113c4b24243b29` predates ERC-8259 PR #2137 and does NOT include `verification_expiry`, `get_effective_tier`, or incident lifecycle (`retract_attack`/`resolve_attack`). It accepts `verification_tier` directly at registration (privilege escalation risk). **DO NOT use this address in production or as a reference implementation.** A corrected deployment is tracked at [Redeployment Issue #2](https://github.com/ibonon/Sigui/issues/2).
+> ⚠️ **DEPRECATED CONTRACT NOTICE (Sepolia)**: The Vyper contract deployed at `0x3806aeb76eDD2E22D3cF66A163113c4b24243b29` predates ERC-8259 PR #2137 and does NOT implement the ERC-8259 Draft's `verificationExpiry` / `getEffectiveTier` semantics or incident lifecycle (`retractAttack`/`resolveAttack`; legacy `ThreatRegistry` only exposes `recordAttack`). It accepts `verification_tier` directly at registration (privilege escalation risk). **DO NOT use this address in production or as a reference implementation.** No compliant redeployment has been executed yet.
 
 | Network | Contract | Status | Address |
 |---|---|---|---|
@@ -99,7 +102,7 @@ contract Vault is ERC8259Guard {
 
 ## 📜 Standard Specification
 
-* **Specification**: [ERC-8259 Spec](https://eips.ethereum.org/EIPS/eip-8259)
+* **Specification**: [ERC-8259 Draft](https://eips.ethereum.org/EIPS/eip-8259)
 * **Discussion Forum**: [Fellowship of Ethereum Magicians](https://ethereum-magicians.org/t/erc-8259-ai-agent-identity-reputation-threat-registry-draft-v2-request-for-feedback/28521)
 * **Changelog**: Full history in [CHANGELOG.md](./CHANGELOG.md)
 * **License**: CC0-1.0

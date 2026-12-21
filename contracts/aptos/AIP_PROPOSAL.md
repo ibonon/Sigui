@@ -18,7 +18,7 @@ As autonomous AI agents (such as ElizaOS, CrewAI, AutoGPT, and trading subagents
 
 This standard introduces:
 1. **Move Object-Based Agent Identity**: A decentralized agent identifier (`did:sigui:aptos:...`) instantiated as an Aptos Object with granular capability management.
-2. **Tiered Dynamic Reputation Engine**: An on-chain scoring system categorizing agents into four verifiable tiers (**Bronze, Silver, Gold, Platinum**) with mathematical bounds and formal verification via the Move Prover.
+2. **Tiered Dynamic Reputation Engine**: An on-chain scoring system categorizing agents into four tiers (**Bronze, Silver, Gold, Platinum**) with mathematical bounds and `spec` blocks intended for Move Prover verification (not yet executed).
 3. **Decentralized Security & Threat Registry**: An on-chain registry allowing verified AI security oracles to record malicious topologies and execute automated slashing on compromised or adversarial agents.
 
 ### Out of scope
@@ -35,7 +35,7 @@ Current blockchain architectures treat autonomous AI agents identically to regul
 - Agents have no persistent, portable reputation across dApps.
 - Compromised agents cannot be paused or slashed before draining user pools.
 
-This proposal leverages Aptos's unique **Object-Oriented Move model** and **Move Prover formal verification** to create an open, protocol-agnostic agent infrastructure:
+This proposal leverages Aptos's unique **Object-Oriented Move model** and **Move Prover specification blocks** (verification not yet run) to create an open, protocol-agnostic agent infrastructure:
 
 ```
 ┌────────────────────────────────────────────────────────────┐
@@ -50,7 +50,7 @@ This proposal leverages Aptos's unique **Object-Oriented Move model** and **Move
 │   • Identity: Object<AgentProfile>                         │
 │   • Tier: Bronze (0) → Silver (1) → Gold (2) → Platinum(3) │
 │   • Trust Score: 0 - 1000                                  │
-│   • Move Prover Invariants: Proved No-Overflow             │
+│   • Move Prover Spec: No-Overflow (not yet proved)         │
 └──────────────┬───────────────────────────────▲─────────────┘
                │                               │
 2. Interacts with DeFi                         │ 3. Reports Attack /
@@ -174,7 +174,7 @@ public fun get_agent_score(agent_addr: address): u64 acquires AgentProfile
 
 ## Formal Verification (Move Prover)
 
-The reference implementation is mathematically verified using the **Aptos Move Prover**, guaranteeing zero runtime arithmetic overflows and strict invariant preservation:
+The reference implementation includes `spec` blocks written for the **Aptos Move Prover**. The Move Prover has not been executed in this repository, so no mathematical proof or zero-overflow guarantee is claimed yet:
 
 ```move
 spec update_reputation {
@@ -209,9 +209,9 @@ An open-source reference implementation is available in this repository (`contra
 
 ## Testing Plan
 
-* **Unit & Invariant Tests**: 100% test coverage using `aptos move test`.
-* **Prover Verification**: Verified via `aptos move prove` with zero violations.
-* **Integration Tests**: Tested against automated agent loops in TypeScript (ElizaOS plugin) and Python (Sigui Guard RPC proxy).
+* **Unit & Invariant Tests (planned)**: target 100% coverage using `aptos move test` (not run in this repository audit).
+* **Prover Verification (planned)**: to be executed via `aptos move prove`; no run or zero-violation result is claimed.
+* **Integration Tests (planned)**: to be run against automated agent loops in TypeScript (ElizaOS plugin) and Python (Sigui Guard RPC proxy).
 
 ---
 

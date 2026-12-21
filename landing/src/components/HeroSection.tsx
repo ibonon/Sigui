@@ -30,7 +30,7 @@ export default function HeroSection() {
           className="inline-flex items-center gap-2 font-mono text-[11px] border border-[var(--border)] text-[var(--text-muted)] px-3 py-1.5 rounded-sm mb-8"
         >
           <span className="w-1.5 h-1.5 rounded-full bg-[var(--status-green)] animate-pulse" />
-          Oracle de sécurité actif — réseau Starknet & Ethereum
+          Projet open source — déploiement non vérifié
         </motion.div>
 
         {/* Tagline */}
@@ -63,9 +63,9 @@ export default function HeroSection() {
           transition={{ duration: 0.72, delay: 0.28 }}
           className="font-mono text-[13px] text-[var(--text-muted)] leading-relaxed max-w-2xl mx-auto mb-10"
         >
-          Sigui est un oracle de sécurité décentralisé qui inspecte chaque transaction en{" "}
-          <span className="text-[var(--text)]">moins de 50ms</span>, avant qu'elle ne soit exécutée.
-          Détection visuelle multimodale, preuves ZK-STARK, réputation on-chain.
+          Sigui est un projet d'oracle de sécurité décentralisé conçu pour inspecter chaque transaction avec une{" "}
+          <span className="text-[var(--text)]">latence cible inférieure à 50 ms</span> (estimation préliminaire non mesurée).
+          Détection visuelle multimodale, architecture de preuves ZK-STARK (proposée, non implémentée), réputation on-chain.
         </motion.p>
 
         {/* CTAs */}
@@ -118,18 +118,18 @@ export default function HeroSection() {
                 <div className="w-2.5 h-2.5 rounded-full bg-[#febc2e]" />
                 <div className="w-2.5 h-2.5 rounded-full bg-[#28c840]" />
               </div>
-              <span className="font-mono text-[11px] text-[var(--text-muted)]">sigui — live inspector</span>
+              <span className="font-mono text-[11px] text-[var(--text-muted)]">sigui — aperçu illustratif</span>
               <span className="ml-auto font-mono text-[11px] text-[var(--status-green)] flex items-center gap-1.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-[var(--status-green)] animate-pulse" />
-                LIVE
+                DÉMO
               </span>
             </div>
             <div className="p-8 grid grid-cols-1 md:grid-cols-3 gap-8">
               {/* Metric mini-cards */}
               {[
-                { label: "Transactions inspectées", value: "2,847,291", color: "text-[var(--text)]" },
-                { label: "Attaques bloquées", value: "1,204", color: "text-red-400" },
-                { label: "Latence moyenne", value: "38ms", color: "text-[var(--status-green)]" },
+                { label: "Transactions inspectées (illustratif)", value: "2,847,291", color: "text-[var(--text)]" },
+                { label: "Attaques bloquées (illustratif)", value: "1,204", color: "text-red-400" },
+                { label: "Latence moyenne (estimation)", value: "~38ms*", color: "text-[var(--status-green)]" },
               ].map((m) => (
                 <div key={m.label} className="border border-[var(--border)] rounded-sm p-6 bg-[var(--bg)]">
                   <div className={`font-mono text-xl font-bold ${m.color}`}>{m.value}</div>

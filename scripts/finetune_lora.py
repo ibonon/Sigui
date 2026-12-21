@@ -1,14 +1,13 @@
 """
 LoRA fine-tuning entrypoint for Imina Na V2 on AMD/ROCm.
 
-Base model : Qwen2-VL-7B-Instruct (fine-tuned with LoRA r=16, α=32)
-Hub        : https://huggingface.co/Ibonon/Imina-Na-V2
+Base model (script default): Qwen/Qwen2-VL-7B-Instruct
+Published adapter `Ibonon/imina_na_v2_lora` declares in adapter_config.json:
+    base_model_name_or_path = unsloth/qwen2-vl-7b-instruct-unsloth-bnb-4bit
+Hub        : https://huggingface.co/Ibonon/imina_na_v2_lora
 
-Architecture Choice — Why 7B?
-    The 7B scale provides the spatial-semantic reasoning depth required to
-    distinguish complex topologies (drain stars, mixing chains) at graph
-    densities >15 nodes, while LoRA adapters keep the fine-tuning footprint
-    minimal and inference latency under 50ms on AMD MI300X.
+Note: the earlier 2B-vs-7B ablation claim is not reproduced or published here
+and is not claimed.
 
 This script is intentionally lightweight: it validates inputs, builds the
 training config, and runs a PEFT/TRL training loop when dependencies exist.
