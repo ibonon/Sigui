@@ -74,3 +74,24 @@ npm test
 # 3. Direct CLI verification
 npx snarkjs groth16 verify verification_key.json public.json proof.json
 ```
+
+## 6. On-chain (EVM) Verification
+
+`contracts/erc8259/Groth16Verifier.sol` is the Solidity verifier exported by
+snarkjs from `TrustScoreProof_final.zkey`:
+
+```bash
+node node_modules/snarkjs/build/cli.cjs zkey export solidityverifier \
+  TrustScoreProof_final.zkey ../contracts/erc8259/Groth16Verifier.sol
+
+# Regenerate the checked-in real proofs used by the Foundry test
+node export_evm_fixture.js
+
+# From the repository root
+forge test --match-contract Groth16VerifierTest -vvv
+```
+
+The Foundry suite (`tests/audit_erc8259/Groth16Verifier.t.sol`) verifies real
+Groth16 proofs on the EVM (unexpired active agent and inactive agent) and
+checks that forged public signals, tampered proof points and cross-scenario
+replays are rejected.
