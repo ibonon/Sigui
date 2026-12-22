@@ -1,0 +1,23 @@
+# Minimal dependency set for the root pytest suite in CI.
+#
+# Deliberately excludes the heavy/optional production stack (torch, crewai,
+# langchain, web3, flash-attn, triton, psycopg2...) that the tests import under
+# try/except or do not exercise. Optional packages (rlp, base58) stay absent so
+# their tests keep skipping explicitly, exactly as in minimal local runs.
+pytest>=8.0
+pytest-asyncio>=0.23
+respx>=0.21
+fastapi>=0.111
+httpx>=0.27,<0.30
+numpy>=1.26
+loguru>=0.7.2,<0.8.0
+pydantic>=2.7,<3.0
+pydantic-settings>=2.2,<3.0
+python-dotenv>=1.0,<2.0
+aiosqlite>=0.20
+cryptography>=42.0
+pycryptodome>=3.20
+networkx>=3.2
+anthropic>=0.28
+aiohttp>=3.9
+strawberry-graphql>=0.348.0,<0.349.0
