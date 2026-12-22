@@ -73,6 +73,12 @@ class MemoClaw:
             await self._db.execute(
                 "ALTER TABLE decisions ADD COLUMN chain TEXT DEFAULT 'arc'"
             )
+        # log_decision() writes sigui_mode; older schema.sql only declared
+        # arcwarden_mode. Add the column so inserts do not fail at runtime.
+        if not await self._column_exists("decisions", "sigui_mode"):
+            await self._db.execute(
+                "ALTER TABLE decisions ADD COLUMN sigui_mode TEXT DEFAULT 'NORMAL'"
+            )
         if not await self._column_exists("treasury_log", "chain"):
             await self._db.execute(
                 "ALTER TABLE treasury_log ADD COLUMN chain TEXT DEFAULT 'arc'"
