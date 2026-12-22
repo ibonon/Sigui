@@ -67,6 +67,15 @@ export const capabilities = [
   }
 ];
 
+// Adapted view of `capabilities` consumed by FeaturesSection.tsx.
+export const features = capabilities.map((cap) => ({
+  id: cap.id,
+  icon: cap.icon,
+  title: cap.title,
+  description: cap.description,
+  badge: cap.tag,
+}));
+
 export const sahelionStack = [
   { level: "Couche 1", name: "Réseau", tech: "NexusMind P2P Mesh", desc: "Topologie décentralisée, DHT Kademlia, propagation en temps réel." },
   { level: "Couche 2", name: "Sécurité", tech: "Sigui Protocol + ERC-8259", desc: "Orchestration des verdicts, consensus, et réputation on-chain." },
