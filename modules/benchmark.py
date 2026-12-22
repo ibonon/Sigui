@@ -1,6 +1,7 @@
 """
-Sigui — Benchmark: real CPU (numpy) vs GPU (PyTorch) latency measurement.
-All timings are measured live — nothing is hardcoded.
+Sigui — Benchmark: real CPU (numpy) vs PyTorch latency measurement.
+Risk-engine timings are measured live; the vision layer has no benchmark yet
+and is reported as unmeasured (null), never as a hardcoded estimate.
 """
 
 from __future__ import annotations
@@ -96,17 +97,25 @@ class BenchmarkService:
             blocks = sum(1 for r in recent if str(r["decision"]) == "BLOCK")
             block_rate = round(blocks / max(1, len(recent)), 4)
 
+        # _measure_*_latency_ms() already returns milliseconds per call.
+        # Multiply nothing here: the previous `* 1000` turned ms into µs while
+        # still labelling the field `_ms`.
         return {
             "risk_engine": {
-                "cpu_baseline_ms": round(cpu_ms * 1000, 4),
-                "runtime_avg_ms": round(torch_ms * 1000, 4),
-                "target_gpu_ms": round(torch_ms * 1000, 4),
+                "cpu_baseline_ms": round(cpu_ms, 6),
+                "runtime_avg_ms": round(torch_ms, 6),
+                "target_gpu_ms": round(torch_ms, 6),
                 "speedup_vs_cpu": speedup,
+                "device": device_label,
+                "measured": True,
             },
             "vision_layer": {
-                "baseline_ms": 35.30,
-                "target_ms": 35.30,
-                "note": "35.30 ms is a preliminary, unmeasured estimate — not a benchmark result.",
+                # No vision inference benchmark has been recorded. Return null
+                # rather than a hardcoded placeholder (was 35.30 ms).
+                "baseline_ms": None,
+                "target_ms": None,
+                "measured": False,
+                "note": "Unmeasured — no vision inference benchmark has been run.",
             },
             "quality": {
                 "block_rate_recent": block_rate,

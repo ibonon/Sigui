@@ -140,7 +140,7 @@ export function DecisionDonut({ allow, block, escalate }: DecisionDonutProps) {
 interface BarGaugeProps {
   cpuMs: number;
   amdMs: number;
-  visionMs: number;
+  visionMs: number | null;
 }
 
 export function BarGauge({ cpuMs, amdMs, visionMs }: BarGaugeProps) {
@@ -169,7 +169,14 @@ export function BarGauge({ cpuMs, amdMs, visionMs }: BarGaugeProps) {
             { value: visionMs, itemStyle: { color: "rgba(139,92,246,0.7)", borderRadius: [0, 6, 6, 0] } },
           ],
           barWidth: 22,
-          label: { show: true, position: "right", color: "#f5f7ff", fontSize: 11, formatter: "{c}ms" },
+          label: {
+            show: true,
+            position: "right",
+            color: "#f5f7ff",
+            fontSize: 11,
+            formatter: (p: { value: number | null }) =>
+              p.value == null ? "unmeasured" : `${p.value}ms`,
+          },
         },
       ],
     }),

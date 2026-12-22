@@ -379,7 +379,7 @@ export function DashboardTabs({
               <BarGauge
                 cpuMs={benchmark.risk_engine.cpu_baseline_ms}
                 amdMs={benchmark.risk_engine.runtime_avg_ms}
-                visionMs={benchmark.vision_layer.target_ms}
+                visionMs={benchmark.vision_layer.target_ms ?? null}
               />
             </div>
 
