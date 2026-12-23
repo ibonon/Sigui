@@ -1,237 +1,342 @@
 ---
-aip: 
-title: On-Chain Autonomous Agent Identity and Security Reputation Standard
+aip:
+title: On-Chain Autonomous Agent Identity and Security Reputation on Aptos
 author: Eric Warma (@ibonon) <ericwarma2006@gmail.com>, Sigui Protocol Team
 discussions-to: https://github.com/aptos-foundation/AIPs/issues
-Status: Draft
+Status: Draft (not submitted, not ratified)
 type: Standard (Framework)
 created: 09/13/2026
 ---
 
-# AIP-XXX: On-Chain Autonomous Agent Identity & Security Reputation Standard (Using Move Objects)
+# AIP-XXX: On-Chain Autonomous Agent Identity & Security Reputation (Draft)
+
+> **Status accuracy note (2026-12-22).** This is a working draft kept in the
+> repository for review; it has **not** been submitted to the Aptos AIP process
+> and is not ratified. The reference Move implementation exists, passes 25 unit
+> tests, and was deployed to **Aptos devnet** (not testnet) on 2026-12-22. The
+> Move Prover specs have **not** been verified successfully, the contracts have
+> **not** been audited, and no public testnet or mainnet deployment exists. See
+> [`deployments/devnet-2026-12-22.json`](deployments/devnet-2026-12-22.json) and
+> [`README.md`](README.md).
+>
+> Earlier revisions of this file described Move Objects, a 0–1000 score with
+> `INITIAL_SCORE = 500`, and quoted transaction hashes that did not exist. None
+> of those claims match the current implementation and they have been removed.
 
 ## Summary
 
-This proposal defines a native, standardized framework for Autonomous AI Agent Identity, Security Auditing, and Tiered On-Chain Reputation on Aptos. 
+This draft proposes a minimal, composable registry for autonomous AI agents on
+Aptos:
 
-As autonomous AI agents (such as ElizaOS, CrewAI, AutoGPT, and trading subagents) increasingly sign transactions, interact with DeFi liquidity pools, and manage treasuries on Aptos, smart contracts require a trust-minimized, composable mechanism to verify an agent's operational integrity, track historical performance, and preemptively block known malicious topologies (e.g., Drain Stars and Honeypots).
+1. **Agent identity and reputation (`sigui::agent_reputation`)**: each agent
+   address may register a W3C DID (`did:sigui:aptos:...` encoded as UTF-8
+   bytes) and receives a reputation profile held in an on-chain table. An
+   authorised oracle can update score, slash an agent (25 %, marking it
+   inactive), reactivate it, and transfer its oracle role. Protocols can read
+   score, tier and active status through view functions.
+2. **Threat registry (`sigui::threat_registry`)**: any signer can report a
+   threat pattern (severity + opaque hash); a whitelist of oracles validates
+   reports, requiring **two distinct oracles** before a threat is marked
+   validated.
 
-This standard introduces:
-1. **Move Object-Based Agent Identity**: A decentralized agent identifier (`did:sigui:aptos:...`) instantiated as an Aptos Object with granular capability management.
-2. **Tiered Dynamic Reputation Engine**: An on-chain scoring system categorizing agents into four tiers (**Bronze, Silver, Gold, Platinum**) with mathematical bounds and `spec` blocks intended for Move Prover verification (not yet executed).
-3. **Decentralized Security & Threat Registry**: An on-chain registry allowing verified AI security oracles to record malicious topologies and execute automated slashing on compromised or adversarial agents.
+The current implementation uses ordinary Aptos resources and
+`aptos_std::table::Table`, **not Move Objects**; agents do not own transferable
+capability objects. Identity is simply an address-keyed profile registered by
+the agent's signer account.
 
-### Out of scope
-- Off-chain LLM inference orchestration and GPU scheduling (handled off-chain by oracles such as Sigui).
-- Fiat-to-crypto on-ramping for AI agent wallets.
-- Cross-chain bridge custody logic.
+## Motivation
 
----
+Autonomous agents interacting with Aptos protocols need portable, queryable
+signals about identity and past behaviour, and a shared record of known
+malicious patterns. A small on-chain registry can let other Move modules gate
+actions with checks such as `agent_reputation::get_tier(owner, agent)`, while
+keeping the trust assumptions explicit (oracle privileges, reporting openness,
+and the absence of an on-chain economic bond).
 
-## High-level Overview
+## Out of scope
 
-Current blockchain architectures treat autonomous AI agents identically to regular human externally owned accounts (EOAs). Consequently:
-- DeFi protocols cannot distinguish between a verified algorithmic market-maker and a rogue drain bot.
-- Agents have no persistent, portable reputation across dApps.
-- Compromised agents cannot be paused or slashed before draining user pools.
+- Off-chain LLM/vision inference and GPU scheduling.
+- Automatic slashing triggered by `threat_registry`; currently validation and
+  reputation slashing are manual, separate entry calls.
+- Economic bonds, staking, fees, arbitration, governance or oracle slashing.
+- Bridging, fiat on-ramps, privacy, and cross-chain state.
+- A compliant ERC-8259 implementation (this draft is Aptos-native and minimal).
 
-This proposal leverages Aptos's unique **Object-Oriented Move model** and **Move Prover specification blocks** (verification not yet run) to create an open, protocol-agnostic agent infrastructure:
+## Current implementation status
 
-```
-┌────────────────────────────────────────────────────────────┐
-│                    Autonomous AI Agent                     │
-│          (did:sigui:aptos:agent_genesis_001)               │
-└─────────────────────────────┬──────────────────────────────┘
-                              │
-               1. Registers Identity Object
-                              ▼
-┌────────────────────────────────────────────────────────────┐
-│              agent_reputation::AgentProfile                │
-│   • Identity: Object<AgentProfile>                         │
-│   • Tier: Bronze (0) → Silver (1) → Gold (2) → Platinum(3) │
-│   • Trust Score: 0 - 1000                                  │
-│   • Move Prover Spec: No-Overflow (not yet proved)         │
-└──────────────┬───────────────────────────────▲─────────────┘
-               │                               │
-2. Interacts with DeFi                         │ 3. Reports Attack /
-   (Aries, Thala, Liquidswap)                  │    Updates Reputation
-               ▼                               │
-┌──────────────────────────────────────────────┴─────────────┐
-│              threat_registry::ThreatRegistry               │
-│   • Decentralized Multi-Oracle Consensus                   │
-│   • Topological Threat Registry (DRAIN_STAR, MIXING_CHAIN) │
-│   • Automated Slashing & Quarantine Capabilities           │
-└────────────────────────────────────────────────────────────┘
-```
+| Deliverable | Status (2026-12-22) |
+|---|---|
+| Move modules `agent_reputation`, `threat_registry` | Implemented in `contracts/aptos/sources/` |
+| Move unit tests | **25 passed, 0 failed** locally with Aptos CLI 9.7.0 |
+| Devnet deployment | **Executed**; 5 transactions verified through devnet REST |
+| Aptos testnet deployment | **Not executed**; faucet requires Google/Firebase authentication, created account remains unfunded |
+| Move Prover (`aptos move prove --dev`) | **Attempted, failed**; 15 roots reported ok, 8 failed; no proof claimed |
+| TypeScript read client | Minimal read-only client in `packages/aptos-client-sigui/` (6 unit tests, live devnet smoke test) |
+| Benchmark | Reproducible rules-only benchmark on 40 authored labeled scenarios; **not** an evaluation on `sigui-depin-1m` |
+| Independent security audit | Not performed |
 
-Aptos protocols can inspect an agent's reputation in **1 line of Move code** (`agent_reputation::get_tier(agent_addr) >= TIER_GOLD`), granting fee discounts, higher borrowing limits, or automated guardrails.
+## Specification
 
----
+### `agent_reputation`
 
-## Impact
-
-* **DeFi Protocols (Lending, DEXes, Liquid Staking)**: Can conditionally gate high-value liquidity to verified agents with proven reputations, preventing flash-loan exploit bots.
-* **AI Agent Developers (ElizaOS, LangChain, CrewAI)**: Gain native on-chain identity and reputation that persists across all Aptos dApps without vendor lock-in.
-* **End Users**: Treasuries delegated to autonomous agents are protected by on-chain automated slashing and pre-execution security oracles.
-
-If this proposal is not adopted, autonomous agents on Aptos will remain indistinguishable from malicious drainers, leaving protocols vulnerable to automated multi-hop drain attacks.
-
----
-
-## Alternative Solutions
-
-### Why not port Ethereum's ERC-8259 (EVM Standard)?
-An earlier exploration evaluated porting ERC-8259 (Account Abstraction Security Oracle). However, Ethereum standards suffer from severe limitations when applied to Aptos:
-1. **Account-Centric Bottlenecks**: EVM standards couple state to account addresses. Aptos **Move Objects** allow agents to own modular, transferrable capability objects, sub-accounts, and segregated resources.
-2. **Lack of Formal Verification**: EVM smart contracts rely on runtime reentrancy guards and defensive checks. Aptos Move enables compile-time mathematical proofs via the **Move Prover**.
-3. **Sub-second Finality**: Aptos Block-STM parallel execution allows high-frequency reputation updates without network congestion.
-
-Therefore, an Aptos-native AIP utilizing Move Objects is strictly superior.
-
----
-
-## Specification and Implementation Details
-
-### 1. Reputation Tiers & Constants
+Constants:
 
 ```move
-const TIER_BRONZE: u8 = 0;    // Score 0 - 249   (New / Unverified)
-const TIER_SILVER: u8 = 1;    // Score 250 - 499 (Standard Agent)
-const TIER_GOLD: u8 = 2;      // Score 500 - 749 (High Reliability)
-const TIER_PLATINUM: u8 = 3;  // Score 750 - 1000 (Institutional Grade)
-
-const MAX_SCORE: u64 = 1000;
-const INITIAL_SCORE: u64 = 500; // Genesis Silver
+const MAX_SCORE: u64 = 1_000_000;
+const INITIAL_SCORE: u64 = 100;
+const TIER_BRONZE: u8 = 0;
+const TIER_SILVER: u8 = 1;
+const TIER_GOLD: u8 = 2;
+const TIER_PLATINUM: u8 = 3;
+// Tier lower bounds: 0, 250, 500, 850
+// Slashing: 2_500 / 10_000 basis points = 25 %
 ```
 
-### 2. Core Structs (Move Objects & Resources)
+Data model:
 
 ```move
-/// Persistent on-chain identity and reputation profile for an AI agent.
-struct AgentProfile has key, store {
-    did: String,                  // Decentralized ID: "did:sigui:aptos:..."
-    tier: u8,                     // Bronze | Silver | Gold | Platinum
-    score: u64,                   // Saturating 0 - 1000
-    tx_count: u64,                // Total audited transactions
-    blocked_count: u64,           // Intercepted malicious actions
-    slashed_stake: u64,           // Cumulative slashed amount (Octas)
-    is_active: bool,              // Operational status
-    last_updated: u64,            // Timestamp (seconds)
+struct AgentProfile has store {
+    reputation_score: u64,
+    tier: u8,
+    threat_count: u64,
+    is_active: bool,
+    registered_at: u64,
+    last_updated: u64,
+    did: vector<u8>,
 }
 
-/// Global registry managing agent registrations and oracle authorizations.
 struct ReputationRegistry has key {
-    admin: address,
-    oracle: address,
+    agents: Table<address, AgentProfile>,
     total_agents: u64,
-    register_events: event::EventHandle<AgentRegisteredEvent>,
-    update_events: event::EventHandle<ReputationUpdatedEvent>,
-    slash_events: event::EventHandle<AgentSlashedEvent>,
+    oracle: address,
+    agent_registered_events: EventHandle<AgentRegisteredEvent>,
+    reputation_updated_events: EventHandle<ReputationUpdatedEvent>,
+    agent_slashed_events: EventHandle<AgentSlashedEvent>,
 }
 ```
 
-### 3. Core Interface & Public Functions
+The registry is stored under the `registry_owner` address that calls
+`initialize`. That signer becomes the initial oracle. Functions take the
+registry owner address explicitly so one contract package can serve multiple
+registries.
 
-#### Registration
+Entry functions:
+
 ```move
-public entry fun register_agent(
-    account: &signer,
-    did: String,
-) acquires ReputationRegistry
-```
-Creates an agent identity profile with initial Silver standing (`score = 500`).
-
-#### Reputation Updates & Slashing
-```move
-public entry fun update_reputation(
-    oracle: &signer,
-    agent_addr: address,
-    delta: u64,
-    is_positive: bool,
-) acquires AgentProfile, ReputationRegistry
-
-public entry fun slash_agent(
-    oracle: &signer,
-    agent_addr: address,
-    slash_amount: u64,
-    penalty_score: u64,
-) acquires AgentProfile, ReputationRegistry
+public entry fun initialize(admin: &signer)
+public entry fun register_agent(account: &signer, registry_owner: address, did: vector<u8>)
+public entry fun update_reputation(oracle: &signer, registry_owner: address, agent: address, delta: u64, increase: bool, reason: vector<u8>)
+public entry fun slash_agent(oracle: &signer, registry_owner: address, agent: address, reason: vector<u8>)
+public entry fun reactivate_agent(oracle: &signer, registry_owner: address, agent: address)
+public entry fun transfer_oracle(oracle: &signer, registry_owner: address, new_oracle: address)
 ```
 
-#### Composable View Functions for Protocols
+Behaviour:
+
+- `register_agent` requires an existing registry, non-empty `did`, and no
+  existing profile for the signing account. It creates a profile with score
+  `100`, tier Bronze (`0`), `threat_count = 0`, active `true`, timestamps from
+  `timestamp::now_seconds()`.
+- `update_reputation` accepts only the current oracle, requires `delta > 0`,
+  an existing active agent, and applies saturating addition capped at
+  `MAX_SCORE` or saturating subtraction floored at `0`; tier is recomputed.
+- `slash_agent` accepts only the current oracle, requires an active agent,
+  deducts `floor(score * 2500 / 10000)`, recomputes tier, sets `is_active =
+  false`, and increments `threat_count`.
+- `reactivate_agent` accepts only the current oracle and sets `is_active =
+  true`.
+- `transfer_oracle` accepts only the current oracle and replaces it.
+
+View functions:
+
 ```move
-#[view]
-public fun get_agent_tier(agent_addr: address): u8 acquires AgentProfile
-
-#[view]
-public fun is_agent_active(agent_addr: address): bool acquires AgentProfile
-
-#[view]
-public fun get_agent_score(agent_addr: address): u64 acquires AgentProfile
+#[view] public fun get_reputation(registry_owner: address, agent: address): u64
+#[view] public fun get_tier(registry_owner: address, agent: address): u8
+#[view] public fun is_active(registry_owner: address, agent: address): bool
+#[view] public fun get_threat_count(registry_owner: address, agent: address): u64
+#[view] public fun get_did(registry_owner: address, agent: address): vector<u8>
+#[view] public fun total_agents(registry_owner: address): u64
+#[view] public fun get_oracle(registry_owner: address): address
 ```
 
----
+The per-agent views abort if the registry or profile does not exist.
 
-## Formal Verification (Move Prover)
+Error codes use `std::error` categories with local subcodes:
 
-The reference implementation includes `spec` blocks written for the **Aptos Move Prover**. The Move Prover has not been executed in this repository, so no mathematical proof or zero-overflow guarantee is claimed yet:
+- `EALREADY_INITIALIZED = 1` (`already_exists`)
+- `ENOT_INITIALIZED = 2` (`not_found`)
+- `ENOT_ORACLE = 3` (`permission_denied`)
+- `EAGENT_NOT_FOUND = 4` (`not_found`)
+- `EAGENT_ALREADY_EXISTS = 5` (`already_exists`)
+- `EAGENT_INACTIVE = 6` (`invalid_state`)
+- `EDID_EMPTY = 7` (`invalid_argument`)
+- `EZERO_DELTA = 8` (`invalid_argument`)
+
+### `threat_registry`
+
+Data model:
 
 ```move
-spec update_reputation {
-    ensures is_positive ==> (
-        old(profile.score) + delta > MAX_SCORE ==> profile.score == MAX_SCORE
-    );
-    ensures !is_positive ==> (
-        delta >= old(profile.score) ==> profile.score == 0
-    );
+struct ThreatPattern has store, drop, copy {
+    id: u64,
+    severity: u8,
+    pattern_hash: vector<u8>,
+    reporter: address,
+    validated: bool,
+    timestamp: u64,
+    validator_count: u64,
+    validators: vector<address>, // prevents one oracle validating twice
 }
 
-spec slash_agent {
-    ensures profile.score <= old(profile.score);
-    ensures profile.slashed_stake == old(profile.slashed_stake) + slash_amount;
-    ensures profile.is_active == (profile.score > 0);
+struct ThreatRegistry has key {
+    threats: Table<u64, ThreatPattern>,
+    threat_count: u64,
+    oracles: vector<address>,
 }
 ```
 
----
+Functions:
 
-## Reference Implementation
+```move
+public entry fun initialize(admin: &signer)
+public entry fun add_oracle(admin: &signer, registry_addr: address, new_oracle: address)
+public fun report_threat(reporter: &signer, registry_addr: address, severity: u8, pattern_hash: vector<u8>): u64
+public entry fun report_threat_entry(reporter: &signer, registry_addr: address, severity: u8, pattern_hash: vector<u8>)
+public entry fun validate_threat(oracle: &signer, registry_addr: address, threat_id: u64)
+#[view] public fun get_threat_count(registry_addr: address): u64
+#[view] public fun is_threat_validated(registry_addr: address, threat_id: u64): bool
+```
 
-An open-source reference implementation is available in this repository (`contracts/aptos/`). The Move modules are compiled and formally specified, but **testnet deployment is planned / in progress — no verified on-chain transactions exist at this time**.
+Behaviour:
 
-* **Repository:** [`https://github.com/ibonon/Sigui/tree/master/contracts/aptos`](https://github.com/ibonon/Sigui/tree/master/contracts/aptos)
-* **Modules (source only, not yet deployed):**
-  * `sigui::agent_reputation`
-  * `sigui::threat_registry`
-* **On-chain status:** none. When a testnet deployment occurs, this section will record the full 64-character transaction hash(es) for independent verification on the Aptos Explorer. Until then, no on-chain claims are made in this proposal.
+- `initialize` creates the registry under the admin signer if absent and seeds
+  the oracle whitelist with the admin address. It is idempotent (returns
+  without changes if the resource already exists).
+- `add_oracle` requires the signer address to equal `registry_addr` and adds a
+  new distinct address to the oracle whitelist.
+- `report_threat` is permissionless, assigns the next sequential id, stores
+  the threat with `validated = false`, emits `ThreatReportedEvent`, and returns
+  the id. `report_threat_entry` is the entry wrapper.
+- `validate_threat` requires a whitelisted oracle signer, an existing threat
+  not already validated, and that the same oracle has not already validated
+  that threat (`EORACLE_ALREADY_VALIDATED = 4`). It records the oracle; on the
+  second distinct validator, `validated` becomes `true`.
+  `is_threat_validated` returns `false` for an unknown threat id.
+- Events are `#[event]` structs emitted through `0x1::event::emit`.
 
----
+Errors: `ENOT_AUTHORIZED = 1`, `ETHREAT_NOT_FOUND = 2`,
+`EALREADY_VALIDATED = 3`, `EORACLE_ALREADY_VALIDATED = 4`.
 
-## Testing Plan
+## Formal verification
 
-* **Unit & Invariant Tests (planned)**: target 100% coverage using `aptos move test` (not run in this repository audit).
-* **Prover Verification (planned)**: to be executed via `aptos move prove`; no run or zero-violation result is claimed.
-* **Integration Tests (planned)**: to be run against automated agent loops in TypeScript (ElizaOS plugin) and Python (Sigui Guard RPC proxy).
+`spec` blocks are present in both modules for the Move Prover, covering
+abort conditions, score bounds, update monotonicity, access control and
+registry invariants. **They are not verified.**
 
----
+On 2026-12-22, `aptos move prove --dev` was attempted locally with Aptos CLI
+9.7.0, Boogie 3.5.6 and Z3 4.13.0 (the CLI rejected Boogie 3.5.8 and Z3 5.5.0
+as too new). The log reports 15 verification roots ok and 8 failed, with
+`abort not covered by any of the aborts_if clauses`, `abort code not covered
+by any of the aborts_if or aborts_with clauses`, one `post-condition does not
+hold` (`slash_agent`), and 5 `unexpected boogie output: *** MODEL` parse
+diagnostics; the command exits non-zero. A `--lean` attempt also failed
+(`VEREX_ROOT is not set`).
 
-## Risks and Drawbacks
+Until the prover succeeds, this draft makes **no formal correctness or
+overflow-freedom guarantee**; integer widths and saturating guards are an
+implementation property, not a proven theorem.
 
-* **Oracle Centralization**: Mitigated by requiring multi-signature threshold consensus for registering high-severity threats in `threat_registry.move`.
-* **Griefing Slashing**: Slashing requires cryptographic proof or verified oracle consensus; malicious reports result in oracle bond forfeiture.
+## On-chain deployment record (devnet only)
 
----
+The current reference package is deployed on **Aptos devnet**, package and
+deployer address:
 
-## Future Potential
+`0x978c84160da62827983c17803e3faa94f371067e0b3869595d8c2232edaf1581`
 
-1. **Native Aptos AI Agent Registry Indexer**: An automated dashboard indexing all autonomous agents operating on Aptos.
-2. **DeFi Protocol Composability**: Integration with Aptos lending protocols to enable under-collateralized loans for Platinum-tier AI agents.
-3. **Cross-Agent Swarm Intelligence**: Collaborative reputation sharing between agent collectives on Aptos.
+| Action | Transaction hash (devnet) |
+|---|---|
+| Publish package | `0x4cb7ed215d413705ee0de2a01ff74830df8dc8777427d1aaf0f8051b63309bc8` |
+| `agent_reputation::initialize` | `0xd2463334f1852a22356560bbb2aca7a708fbd12d848b98745436a41392bcdad0` |
+| `threat_registry::initialize` | `0xcf7d41fbe2190c560ce5e68049e2c820c025a9d812323a9cb6563a42f7c97a5a` |
+| `agent_reputation::register_agent` | `0x82523fff628b4e65cfd7b770dc9a8dcaa3833e049be628eaac8708e6bf0ecc4b` |
+| `threat_registry::report_threat_entry` | `0x20c95269e0b70e2bb397a9edc5764d0c4c747ce8759cb03b8ce84fb15a2cdb41` |
 
----
+All five transactions were checked via
+`https://api.devnet.aptoslabs.com/v1/transactions/by_hash/<hash>` (`success:
+true`). Recorded views: `get_reputation = 100`, `get_tier = 0` (Bronze),
+`is_active = true`, per-agent `get_threat_count = 0`, registry
+`get_threat_count = 1`, `is_threat_validated(1) = false`. Full archive:
+[`deployments/devnet-2026-12-22.json`](deployments/devnet-2026-12-22.json).
 
-## Suggested Timeline
+**No testnet deployment exists.** The testnet faucet requires Google/Firebase
+bearer authentication, unavailable at deployment time; an unauthenticated POST
+to `https://faucet-e2.testnet.aptoslabs.com/fund` returned HTTP 500. A testnet
+account was created but left unfunded
+(`0x68b4c2d422df6576d9c1af0bd6639d03099d0db99cc2f62d6592e9886f6786a4`). No
+testnet transaction hash is claimed.
 
-* **Milestone 1 (In progress)**: Reference Move modules compiled and formally specified (`contracts/aptos/`). Testnet deployment planned — full 64-character transaction hashes will be published here for verification once deployed.
-* **Milestone 2 (Q4 2026)**: Formal AIP submission to `aptos-foundation/AIPs`, community review, and SDK TypeScript/Python bindings.
-* **Milestone 3 (Q1 2027)**: Mainnet audit and deployment alongside leading Aptos DeFi protocols.
+## Testing, benchmark and client
+
+- Move unit tests: `25 passed, 0 failed` (`contracts/aptos/tests/`:
+  `reputation_tests.move` 16, `threat_registry_tests.move` 9) covering
+  initialization, duplicates, empty DID, defaults, saturating updates, tier
+  transitions, slashing, reactivation, oracle transfer/access, threat ids,
+  distinct-oracle quorum, double validation by the same oracle, and unknown
+  threats.
+- Reproducible risk/decision benchmark: `benchmarks/run_benchmark.py` on 40
+  authored labeled scenarios (20 benign / 20 malicious). Archived run:
+  BLOCK-only accuracy `0.9750` (19 TP, 0 FP, 20 TN, 1 FN — one malicious
+  scenario escalated); BLOCK-or-ESCALATE accuracy `0.9750` (20 TP, 1 FP,
+  19 TN, 0 FN; F1 `0.97561`); rules-only latency mean ≈ `0.27 ms`, p95 ≈
+  `0.31 ms` on the recorded run. This corpus is **not** `sigui-depin-1m`; the HF dataset
+  (~10.8 GB) was not downloaded and no performance claim is made for it.
+- TypeScript read client: `packages/aptos-client-sigui/` wraps six views via
+  `@aptos-labs/ts-sdk`, passes 6 mocked unit tests, builds with `tsc`, and its
+  live devnet smoke test reproduced the view values above. Write payloads are
+  not included.
+
+Pending: successful Move Prover run, testnet deployment on a funded account,
+benchmark on `sigui-depin-1m` or another public real dataset, independent
+audit, and an Aptos ecosystem partner confirmation.
+
+## Risks and drawbacks
+
+- **Oracle centralisation**: `agent_reputation` has one oracle per registry
+  with unilateral update/slash/reactivate/transfer powers. `threat_registry`
+  starts with one oracle; quorum validation only works after `add_oracle` and
+  there is no oracle removal, governance, or oracle slashing.
+- **Permissionless reporting**: anyone can create threat entries; there is no
+  bond, fee, rate limit, expiry or deletion, so spam/griefing and storage
+  growth are unaddressed.
+- **No automatic enforcement**: validating a threat does not slash an agent or
+  block its transactions on-chain; consumers and oracles must act separately.
+- **Slashing granularity**: integer division truncates to zero for scores
+  below 4, and `reactivate_agent` does not require the agent to be inactive.
+- **Unverified code**: specs do not currently verify, and no security audit
+  has been performed.
+- **Deployment asymmetry**: only devnet is live; testnet funding is blocked,
+  and devnet state is not a production or mainnet commitment.
+
+## Reference implementation
+
+- Move modules and tests: [`contracts/aptos/`](.) —
+  `sources/agent_reputation.move`, `sources/threat_registry.move`,
+  `tests/reputation_tests.move`, `tests/threat_registry_tests.move`.
+- Deployment archive: [`deployments/devnet-2026-12-22.json`](deployments/devnet-2026-12-22.json).
+- TypeScript read client:
+  [`packages/aptos-client-sigui/`](../../packages/aptos-client-sigui).
+- Benchmark harness and report: [`benchmarks/`](../../benchmarks).
+
+## Suggested next milestones
+
+1. Fix the Move Prover specifications and toolchain output issue; publish the
+   exact remaining failures until a clean run is obtained.
+2. Fund an Aptos testnet account through the authenticated faucet, deploy the
+   same package, verify every transaction via testnet REST, and record it in a
+   separate `deployments/testnet-*.json` file.
+3. Evaluate the risk engine on `sigui-depin-1m` (or another public real
+   dataset) with reproducible scripts and clear provenance, instead of relying
+   on the authored scenario corpus.
+4. Commission an independent Move audit before any mainnet or AIP submission.
+5. Seek ecosystem partner confirmation and decide whether economic bonding /
+   oracle governance belongs in a future version of this standard.
