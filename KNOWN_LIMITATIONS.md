@@ -2,7 +2,7 @@
 
 ## ✅ Z3 — Local snarkjs Groth16 circuit integration into gateway (verified locally)
 
-**Status:** Completed; verified by local end-to-end tests only (no deployed public endpoint, no on-chain verifier, no benchmark).
+**Status:** Completed; verified by local end-to-end tests only (no deployed public endpoint, no deployed on-chain verifier, no registry-state binding — see issue #6, no benchmark).
 
 **Implementation details:**
 - [`circuits/TrustScoreProof.circom`](circuits/TrustScoreProof.circom) — Circom 2.2.3 Groth16 circuit implementing ERC-8259 trust score verification (88 non-linear constraints).

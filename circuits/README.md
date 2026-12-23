@@ -30,20 +30,28 @@ function getEffectiveTier(address agent) external view returns (uint8) {
 }
 ```
 
-## 2. Public vs. Private Signals (Product Trade-Off)
+## 2. Signals and Scope (v0 development circuit)
 
 - **Public Signals** (Known to verifier / on-chain caller):
   - `trustScore`: The calculated trust score (0..1000).
   - `currentTimestamp`: Timestamp at evaluation time (UNIX seconds).
   - `agentAddress`: Agent identifier (field element representation).
 
-- **Private Signals** (Witness kept confidential):
+- **Witness inputs** (prover-supplied, not confidential):
   - `isActive`: Boolean flag (0 = inactive, 1 = active).
   - `storedTier`: Base tier from registry (uint8).
   - `verificationExpiry`: Verification expiration timestamp.
   - `reputationScore`: Base reputation score (0..1000).
 
-**Justification**: Preserves agent privacy. An agent can cryptographically prove to counter-parties or verifiers that its published `trustScore` was correctly computed from valid registry state without exposing its raw internal reputation metrics, tier, or expiration boundaries.
+**Scope and privacy caveat (see [issue #6](https://github.com/ibonon/Sigui/issues/6))**:
+this v0 circuit does **not** bind its witness to ERC-8259 registry state and
+does **not** provide the privacy originally claimed. No registry state root or
+storage proof is a public input, so a prover can choose the four witness values
+freely and still obtain a valid proof for a chosen `trustScore`. Those inputs
+also correspond to public registry getters, so they are not confidential from
+an on-chain observer. A proof only demonstrates arithmetic conformance of
+`trustScore` to prover-supplied inputs for `(currentTimestamp, agentAddress)`;
+see §6.
 
 ## 3. Circuit Metrics & Constraints
 
@@ -95,3 +103,24 @@ The Foundry suite (`tests/audit_erc8259/Groth16Verifier.t.sol`) verifies real
 Groth16 proofs on the EVM (unexpired active agent and inactive agent) and
 checks that forged public signals, tampered proof points and cross-scenario
 replays are rejected.
+
+**What this proves — and what it does not**
+
+- **Verified:** the on-chain verifier checks Groth16 proof validity for the
+  arithmetic relation encoded in `TrustScoreProof.circom` and the three public
+  inputs `(trustScore, currentTimestamp, agentAddress)`. Nothing else is
+  checked on-chain; the verifier contract does not read ERC-8259 storage.
+- **No registry link ([issue #6](https://github.com/ibonon/Sigui/issues/6)):**
+  there is no registry state root, storage proof or Merkle binding among the
+  public inputs. Witness values are chosen by the prover, so a valid proof does
+  **not** show that an agent's actual on-chain ERC-8259 state produced
+  `trustScore`. A prover can construct valid proofs for arbitrary chosen state.
+- **Local non-ceremonial setup:** `TrustScoreProof_final.zkey` (and
+  `pot10_final.ptau`) are local development artifacts from a non-ceremonial
+  setup; no multi-party ceremony transcript or contribution record is present
+  in the repository. Toxic waste is therefore uncontrolled, and this zkey or
+  verifier must not be used in production or for security-critical decisions.
+- **Operational status:** the contract and Foundry tests are local artifacts;
+  there is no deployed verifier or independent audit. Treat proofs as
+  development/regression artifacts until issue #6 (registry binding) is fixed,
+  a proper trusted setup is performed, and the verifier is audited/deployed.
