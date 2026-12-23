@@ -25,6 +25,7 @@ Tests were run locally against the FastAPI app (ASGI transport) and a local Node
 - **Root Python suite (`pytest -v`):** uses [`pyproject.toml`](pyproject.toml) (`testpaths = ["tests"]`). Tests requiring optional packages not installed in a minimal environment (`rlp` for raw EVM RLP decoding in [`tests/test_sigui_guard.py`](tests/test_sigui_guard.py), `base58` for DID tests in [`tests/test_vision_integration.py`](tests/test_vision_integration.py)) skip explicitly via `pytest.importorskip`.
 - **Hosted SDK (`sdk/python/`):** run `pytest` from `sdk/python/` (uses [`sdk/python/pyproject.toml`](sdk/python/pyproject.toml)).
 - **Smart contracts & UI:** [`tests/audit_erc8259/`](tests/audit_erc8259) requires `forge` (Foundry), [`contracts/starknet/`](contracts/starknet) requires `scarb`, [`contracts/aptos/`](contracts/aptos) requires `aptos`, and [`demo-ui/`](demo-ui) requires `npm install --legacy-peer-deps` (`next dev -p 3001`). On environments without these toolchains, those targets remain unverified locally.
+- **Aptos local status (2026-12-22):** Move unit tests pass locally (`aptos move test`: 25 passed, 0 failed, CLI 9.7.0); Move Prover was attempted (`aptos move prove --dev` with Boogie 3.5.6 + Z3 4.13.0) and reported 15 roots ok / 8 failed, so no proof is claimed; devnet deployment is verifiable via REST, testnet is blocked; `packages/aptos-client-sigui` passes 6 Vitest tests and `tsc` build locally (Node 24.19.0 / npm 11.17.0).
 
 ---
 
@@ -41,13 +42,21 @@ executed yet. Until redeployed, all documentation marks this address as DEPRECAT
 Starknet Foundation Seed Grant: **rejected** (generic rejection, no actionable
 feedback). No next steps identified.
 
-## ℹ️ Aptos Grant (action required, separate track)
+## ℹ️ Aptos Grant (separate track — partial progress, blockers remain)
 
 Aptos Foundation: constructive feedback from Corey (July 3). Re-candidature
 actionable in 3–4 weeks after:
 1. Real testnet deployment with full 64-char tx hash archived
+   - **Partial — devnet done, testnet not done.** Real devnet deployment on 2026-12-22 recorded with full hashes, gas, versions and REST checks in [`contracts/aptos/deployments/devnet-2026-12-22.json`](contracts/aptos/deployments/devnet-2026-12-22.json): publish, `agent_reputation::initialize`, `threat_registry::initialize`, `register_agent`, `report_threat_entry` all returned `success: true` on `https://api.devnet.aptoslabs.com/v1/transactions/by_hash/<hash>`. Module address `0x978c84160da62827983c17803e3faa94f371067e0b3869595d8c2232edaf1581`.
+   - **Testnet blocked:** faucet requires Google/Firebase bearer authentication; unauthenticated `POST https://faucet-e2.testnet.aptoslabs.com/fund` returned HTTP 500. Testnet account `sigui_deployer` (`0x68b4c2d422df6576d9c1af0bd6639d03099d0db99cc2f62d6592e9886f6786a4`) created but unfunded. No testnet transaction hash exists; do not confuse the devnet hashes with testnet.
 2. Public benchmark report (accuracy / FP / FN on sigui-depin-1m)
+   - **Partial — reproducible benchmark on an authored corpus, not on `sigui-depin-1m`.** [`benchmarks/run_benchmark.py`](benchmarks/run_benchmark.py) measures the rules-only `RiskEngine.score` + `DecisionEngine.decide` path on 40 labeled scenarios (20 benign / 20 malicious) in [`benchmarks/scenarios.json`](benchmarks/scenarios.json). Archived real run [`benchmarks/results/latest.md`](benchmarks/results/latest.md) (base commit `f54f19d`): BLOCK-only accuracy 0.9750, TP 19, FP 0, TN 20, FN 1; BLOCK-or-ESCALATE accuracy 0.9750, TP 20, FP 1, TN 19, FN 0, precision 0.9524, recall 1.0, F1 0.9756; rules-only latency mean 0.2703 ms, median 0.2537 ms, p95 0.3114 ms on the recorded Windows run (400 measured actions, 10 iterations).
+   - **Dataset not evaluated:** Hugging Face `Ibonon/sigui-depin-1m` (`qwen2_vl_real_data.jsonl` ≈260 MB, `images.tar` ≈10.8 GB) is not present locally and was not downloaded; no LLM/vision/on-chain latency is measured.
 3. SDK Aptos TypeScript client (minimal — 50 lines)
+   - **Minimal read-only client done.** [`packages/aptos-client-sigui/`](packages/aptos-client-sigui) (`@sigui/aptos-client`) wraps six views with `@aptos-labs/ts-sdk`: `getReputation`, `getTier`, `isActive`, `getAgentThreatCount`, `getThreatCount`, `isThreatValidated`. 6 Vitest tests pass, `tsc` build passes, and live devnet smoke test [`examples/devnet-smoke.mjs`](packages/aptos-client-sigui/examples/devnet-smoke.mjs) returned reputation 100, tier 0, active true, agentThreatCount 0, threatCount 1, threat1Validated false. Read-only (no wallet, signing, write payloads or npm publication).
 4. At least 1 confirmed Aptos ecosystem partner (email evidence)
+   - **Not done.** No confirmed Aptos ecosystem partner or email evidence yet.
+
+Additional honest status: Move unit tests pass (25/25); Move Prover was attempted and failed (15 roots ok, 8 failed with `abort not covered` / `post-condition does not hold`, plus 5 Boogie model-output parse diagnostics), so the `spec` blocks are unverified and no formal proof is claimed; no independent security audit has been performed.
 
 See full assessment: `.gemini/antigravity/brain/14f02cd7-0b64-4563-99b1-f608fb5edc5d/aptos_grant_assessment.md`
