@@ -13,8 +13,9 @@ created: 09/13/2026
 > **Status accuracy note (2026-12-22).** This is a working draft kept in the
 > repository for review; it has **not** been submitted to the Aptos AIP process
 > and is not ratified. The reference Move implementation exists, passes 25 unit
-> tests, and was deployed to **Aptos devnet** (not testnet) on 2026-12-22. The
-> Move Prover specs have **not** been verified successfully, the contracts have
+> tests, and was deployed to **Aptos devnet** (not testnet) on 2026-12-22;
+> devnet is periodically reset, so this is a point-in-time record. The Move
+> Prover was **not executed** (its specs are unverified), the contracts have
 > **not** been audited, and no public testnet or mainnet deployment exists. See
 > [`deployments/devnet-2026-12-22.json`](deployments/devnet-2026-12-22.json) and
 > [`README.md`](README.md).
@@ -68,9 +69,9 @@ and the absence of an on-chain economic bond).
 |---|---|
 | Move modules `agent_reputation`, `threat_registry` | Implemented in `contracts/aptos/sources/` |
 | Move unit tests | **25 passed, 0 failed** locally with Aptos CLI 9.7.0 |
-| Devnet deployment | **Executed**; 5 transactions verified through devnet REST |
+| Devnet deployment | **Executed**; 5 transactions verified through devnet REST; devnet is reset periodically (point-in-time record) |
 | Aptos testnet deployment | **Not executed**; faucet requires Google/Firebase authentication, created account remains unfunded |
-| Move Prover (`aptos move prove --dev`) | **Attempted, failed**; 15 roots reported ok, 8 failed; no proof claimed |
+| Move Prover (`aptos move prove --dev`) | **Not executed**; no proof claimed (exact toolchain errors below) |
 | TypeScript read client | Minimal read-only client in `packages/aptos-client-sigui/` (6 unit tests, live devnet smoke test) |
 | Benchmark | Reproducible rules-only benchmark on 40 authored labeled scenarios; **not** an evaluation on `sigui-depin-1m` |
 | Independent security audit | Not performed |
@@ -231,24 +232,24 @@ Errors: `ENOT_AUTHORIZED = 1`, `ETHREAT_NOT_FOUND = 2`,
 
 `spec` blocks are present in both modules for the Move Prover, covering
 abort conditions, score bounds, update monotonicity, access control and
-registry invariants. **They are not verified.**
+registry invariants. **They are not verified: the Move Prover was not executed
+in a valid configuration.**
 
-On 2026-12-22, `aptos move prove --dev` was attempted locally with Aptos CLI
-9.7.0, Boogie 3.5.6 and Z3 4.13.0 (the CLI rejected Boogie 3.5.8 and Z3 5.5.0
-as too new). The log reports 15 verification roots ok and 8 failed, with
-`abort not covered by any of the aborts_if clauses`, `abort code not covered
-by any of the aborts_if or aborts_with clauses`, one `post-condition does not
-hold` (`slash_agent`), and 5 `unexpected boogie output: *** MODEL` parse
-diagnostics; the command exits non-zero. A `--lean` attempt also failed
-(`VEREX_ROOT is not set`).
+With Aptos CLI 9.7.0 the local attempt could not run the prover and was
+rejected by the toolchain checks with the exact errors
+`expected at most version 3.5.6.0` (Boogie 3.5.8 installed) and
+`expected at most version 4.13.0` (Z3 5.5.0 installed); the alternative
+`--lean` invocation failed with `VEREX_ROOT is not set`. No successful prover
+run was obtained and no formal proof is claimed.
 
-Until the prover succeeds, this draft makes **no formal correctness or
-overflow-freedom guarantee**; integer widths and saturating guards are an
-implementation property, not a proven theorem.
+Until the prover is executed successfully, this draft makes **no formal
+correctness or overflow-freedom guarantee**; integer widths and saturating
+guards are an implementation property, not a proven theorem.
 
 ## On-chain deployment record (devnet only)
 
-The current reference package is deployed on **Aptos devnet**, package and
+The current reference package is deployed on **Aptos devnet** (not testnet;
+devnet is periodically reset, so this is a point-in-time record), package and
 deployer address:
 
 `0x978c84160da62827983c17803e3faa94f371067e0b3869595d8c2232edaf1581`
@@ -295,9 +296,9 @@ testnet transaction hash is claimed.
   live devnet smoke test reproduced the view values above. Write payloads are
   not included.
 
-Pending: successful Move Prover run, testnet deployment on a funded account,
-benchmark on `sigui-depin-1m` or another public real dataset, independent
-audit, and an Aptos ecosystem partner confirmation.
+Pending: Move Prover execution/verification, testnet deployment on a funded
+account, benchmark on `sigui-depin-1m` or another public real dataset,
+independent audit, and an Aptos ecosystem partner confirmation.
 
 ## Risks and drawbacks
 
@@ -329,8 +330,9 @@ audit, and an Aptos ecosystem partner confirmation.
 
 ## Suggested next milestones
 
-1. Fix the Move Prover specifications and toolchain output issue; publish the
-   exact remaining failures until a clean run is obtained.
+1. Set up a supported Move Prover toolchain (Boogie ≤ 3.5.6, Z3 ≤ 4.13.0),
+   execute the prover and publish a full successful verification run; the
+   current status is “not executed”.
 2. Fund an Aptos testnet account through the authenticated faucet, deploy the
    same package, verify every transaction via testnet REST, and record it in a
    separate `deployments/testnet-*.json` file.

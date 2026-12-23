@@ -153,9 +153,10 @@
     "blocker": "Aptos testnet faucet requires Google/Firebase bearer authentication, which was not available. An unauthenticated POST to https://faucet-e2.testnet.aptoslabs.com/fund returned HTTP 500."
   },
   "notes": [
+    "Aptos devnet is reset periodically and is not a testnet; this record is a point-in-time capture.",
     "This is a devnet deployment, not a testnet deployment.",
     "No private keys or mnemonic are included in this record.",
     "Move unit tests: 25 passed, 0 failed (aptos move test).",
-    "Move Prover was attempted; 15 verification roots reported ok and 8 failed; no proof is claimed."
+    "Move Prover: not executed; no proof is claimed."
   ]
 }

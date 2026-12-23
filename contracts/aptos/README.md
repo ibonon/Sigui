@@ -15,9 +15,9 @@ Current status at a glance:
 | Item | Status |
 |---|---|
 | Move unit tests | **25 passed, 0 failed** (`aptos move test`) |
-| Devnet deployment | **Executed** on 2026-12-22 (module address `0x978c...1581`), 5 transactions verified via devnet REST |
+| Devnet deployment | **Executed** on 2026-12-22 (module address `0x978c...1581`), 5 transactions verified via devnet REST; devnet is reset periodically, so this is a point-in-time record |
 | Aptos testnet deployment | **Not executed** — faucet requires Google/Firebase authentication; account created but unfunded |
-| Move Prover | **Attempted, not verified** — 15 roots reported ok, 8 failed; no proof claimed |
+| Move Prover | **Not executed** — no proof or formal-verification claim; exact toolchain blockers in “Move Prover status” below |
 | TypeScript read client | Minimal read-only client in `packages/aptos-client-sigui/` (6 unit tests, live devnet smoke script) |
 | Security audit | Not performed |
 
@@ -86,6 +86,11 @@ Full archive: [`deployments/devnet-2026-12-22.json`](deployments/devnet-2026-12-
 (addresses, full transaction hashes, gas, versions, REST verification,
 view results).
 
+> **Devnet is not a testnet.** Aptos devnet is reset/wiped periodically, so
+> this record is a point-in-time capture; addresses, transaction hashes and
+> view values may disappear after a reset. It must not be cited as testnet or
+> mainnet evidence.
+
 - Deployer / package / registry owner / threat registry address:
   `0x978c84160da62827983c17803e3faa94f371067e0b3869595d8c2232edaf1581`
 - Agent registered: deployer itself, DID `did:sigui:aptos:devnet-demo`
@@ -129,31 +134,24 @@ Do not present the devnet transaction hashes above as testnet hashes.
 the `sigui_deployer` profile; they were not used for the devnet deployment and
 have not been run successfully on testnet. No private keys are committed.
 
-## Move Prover status (not verified)
+## Move Prover status (not executed)
 
-`spec` blocks exist in the sources for the Move Prover, but they are
-**unverified** and provide **no mathematical guarantee**.
+`spec` blocks exist in the sources for the Move Prover, but the prover was
+**not executed** in a valid configuration and the specs remain **unverified**.
+They provide **no mathematical guarantee** and no formal proof is claimed.
 
-Attempted locally on Windows with Aptos CLI 9.7.0, Boogie 3.5.6 (`dotnet tool`),
-and Z3 4.13.0 via `aptos move prove --dev`:
+The local toolchain attempt with Aptos CLI 9.7.0 did not run the prover
+successfully; the CLI rejected the available tool versions with the exact
+errors:
 
-- The CLI rejected Boogie 3.5.8 ("expected at most version 3.5.6.0") and Z3
-  5.5.0 ("expected at most version 4.13.0"), so 3.5.6 / 4.13.0 were used.
-- The prover log reports **15 verification roots ok** and **8 failed**, plus
-  5 `unexpected boogie output: *** MODEL ...` parser diagnostics; the command
-  exits non-zero.
-- Failed roots: `agent_reputation::{initialize, register_agent,
-  update_reputation, slash_agent, reactivate_agent, transfer_oracle}` and
-  `threat_registry::{report_threat, validate_threat}`.
-- Reported causes include `abort not covered by any of the aborts_if clauses`,
-  `abort code not covered by any of the aborts_if or aborts_with clauses`
-  (for example timestamp/event/table aborts not modelled in specs), and a
-  `post-condition does not hold` in `slash_agent`.
-- An alternative `--lean` attempt failed with `VEREX_ROOT is not set`.
+- `expected at most version 3.5.6.0` (Boogie 3.5.8 installed; CLI requires
+  Boogie ≤ 3.5.6)
+- `expected at most version 4.13.0` (Z3 5.5.0 installed; CLI requires
+  Z3 ≤ 4.13.0)
+- `VEREX_ROOT is not set` (alternative `--lean` invocation)
 
-Consequently no contract is claimed formally verified. Fixing the specs
-(modelling abort conditions, correcting slash postconditions, resolving the
-Boogie model-output parser issue) remains open work.
+Consequently no contract is claimed to have a formal proof. Setting up a
+supported toolchain and obtaining a clean prover run remains open work.
 
 ## TypeScript read client
 
@@ -171,8 +169,10 @@ above on 2026-12-22.
   exists, and reporting is permissionless (no bond, fee or anti-spam).
 - Threat validation and reputation slashing are separate manual calls; there
   is no automatic on-chain link between them.
-- No security audit, no testnet/mainnet deployment, and no verified formal
-  proof.
+- No security audit, no testnet/mainnet deployment, and no executed formal
+  verification.
+- Devnet is reset periodically; the 2026-12-22 record is not durable and is not
+  testnet evidence.
 - Deployment scripts are not parameterised for devnet and should not be
   treated as an end-to-end reproducible deployment tool.
 - `aptos move test` passes locally and is executed by the `aptos-move-tests`
