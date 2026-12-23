@@ -96,7 +96,8 @@ contract Vault is ERC8259Guard {
 | Network | Contract | Status | Address |
 |---|---|---|---|
 | **Ethereum Sepolia** | `AgentIdentityRegistry` | ⚠️ **DEPRECATED (Pre-PR #2137)** | [`0x3806aeb76eDD2E22D3cF66A163113c4b24243b29`](https://sepolia.etherscan.io/address/0x3806aeb76eDD2E22D3cF66A163113c4b24243b29) |
-| **Aptos Testnet** | `agent_reputation` | ⏳ **Not deployed — source only** | — (deployment planned; full tx hash will be published upon deployment) |
+| **Aptos Devnet** | `agent_reputation`, `threat_registry` | ✅ **Reference deployment (point-in-time; devnet resets periodically, not testnet)** | [`0x978c84160da62827983c17803e3faa94f371067e0b3869595d8c2232edaf1581`](../../contracts/aptos/deployments/devnet-2026-12-22.json) |
+| **Aptos Testnet** | `agent_reputation` | ⏳ **Not deployed** | — (faucet requires Google/Firebase auth; no testnet transaction hash exists) |
 
 ---
 

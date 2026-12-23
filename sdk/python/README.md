@@ -135,7 +135,7 @@ Sigui enforces reputation across execution environments:
 
 - **Ethereum (Solidity)**: Reference implementations for the ERC-8259 Draft (`packages/erc8259`, `assets/erc-8259`); Draft in `ethereum/ERCs`, not ratified. *Note: Legacy Vyper prototype in `contracts/ethereum` is deprecated (Sepolia address predates PR #2137; no compliant redeployment has been executed yet).*
 - **Starknet (Cairo 2.x)**: Native ZK-Rollup multi-oracle oracle validation (`contracts/starknet`). High-throughput proprietary architecture.
-- **Aptos (Move)**: Source-only contracts (`contracts/aptos`, not deployed); `spec` blocks for the Move Prover exist but the prover has not been run.
+- **Aptos (Move)**: `contracts/aptos` has a recorded **devnet** reference deployment (2026-12-22; devnet resets periodically and is not testnet; testnet not deployed). Move unit tests pass (25/25); the Move Prover was not executed in a valid configuration, so its `spec` blocks are unverified and no proof is claimed. A minimal read-only TypeScript client lives in `packages/aptos-client-sigui`.
 
 ---
 

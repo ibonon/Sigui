@@ -81,7 +81,7 @@ $$ \Phi_{ij} = \begin{cases}
 The ratio $\min(\frac{v_i}{v_j}, \frac{v_j}{v_i})$ acts as a continuity scalar. If $v_i \approx v_j$, the value flow is preserved (typical in laundering chains), resulting in a $\Phi$ value close to 1. 
 
 ### D. On-Chain Reputation Matrix $R$
-The On-Chain Reputation Matrix $R \in \mathbb{R}^{N \times N}$ dynamically extracts scores from ERC-8259 registry contracts where deployed (the Ethereum Sepolia prototype is deprecated; Cairo/Move registries are source-only and not deployed):
+The On-Chain Reputation Matrix $R \in \mathbb{R}^{N \times N}$ dynamically extracts scores from ERC-8259 registry contracts where deployed (the Ethereum Sepolia prototype is deprecated; Aptos has a point-in-time devnet reference deployment that resets periodically and is not testnet, while the Cairo registry remains source-only and not deployed):
 $$ R_{ij} = Score_{ERC-8259}(a_i^{src}, a_j^{src}) \in [0,1] $$
 If the addresses are newly created or flagged (low reputation), $R_{ij} \to 0$, forcing the attention mechanism to sharply isolate the transaction as highly anomalous.
 
