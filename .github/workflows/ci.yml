@@ -2,7 +2,8 @@ name: CI
 
 # Full verification gate for PRs and pushes to master.
 # Covers: root pytest, SDK pytest, Circom/Groth16 circuit tests, Foundry audit
-# tests, and production builds of both Next.js dashboards.
+# tests, Aptos Move tests, TypeScript Aptos client tests/build, and production
+# builds of both Next.js dashboards.
 on:
   push:
     branches: [master]
@@ -99,6 +100,52 @@ jobs:
 
       - name: Run forge tests
         run: forge test -vvv
+
+  aptos-move-tests:
+    name: Aptos Move tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: contracts/aptos
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Aptos CLI 9.7.0
+        run: |
+          curl -sSfL -o /tmp/aptos-cli.zip \
+            https://github.com/aptos-labs/aptos-core/releases/download/aptos-cli-v9.7.0/aptos-cli-9.7.0-Ubuntu-24.04-x86_64.zip
+          mkdir -p /tmp/aptos-cli
+          unzip -q /tmp/aptos-cli.zip -d /tmp/aptos-cli
+          BIN_DIR="$(dirname "$(find /tmp/aptos-cli -name aptos -type f | head -n 1)")"
+          chmod +x "$BIN_DIR/aptos"
+          echo "$BIN_DIR" >> "$GITHUB_PATH"
+
+      - name: Run Move unit tests
+        run: aptos move test
+
+  aptos-ts-client:
+    name: Aptos TypeScript client
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/aptos-client-sigui
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: packages/aptos-client-sigui/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run client tests
+        run: npm test
+
+      - name: Build client
+        run: npm run build
 
   ui-build:
     name: UI production build (${{ matrix.app }})
