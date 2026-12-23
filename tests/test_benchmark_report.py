@@ -56,11 +56,15 @@ def test_corpus_is_valid_labeled_set():
     description = payload["description"].lower()
     assert "not sampled from sigui-depin-1m" in description
     assert "authored for reproducibility" in description
+    assert "rule-engine regression scenarios" in description
+    assert "intended behavior" in description
+    assert "conformance" in description
 
 
 def test_benchmark_runs_and_is_deterministic():
     bench = _load_benchmark_module()
     scenarios_path = ROOT / "benchmarks" / "scenarios.json"
+    payload = json.loads(scenarios_path.read_text(encoding="utf-8"))
 
     report_a = asyncio.run(bench.run(scenarios_path, repeat=1, warmup=0))
     report_b = asyncio.run(bench.run(scenarios_path, repeat=1, warmup=0))
@@ -70,12 +74,29 @@ def test_benchmark_runs_and_is_deterministic():
     assert report_a["corpus"]["scenario_count"] == len(report_a["rows"])
     assert report_a["latency"]["actions_measured"] == len(report_a["rows"])
     assert report_a["latency"]["mean_ms"] > 0
+    assert report_a["kind"] == "sigui-rule-engine-regression-scenarios"
+    assert report_a["latency"]["timer"] == "time.perf_counter"
+    assert report_a["environment"]["git_commit"]
+    assert report_a["environment"]["python"]
+    assert report_a["environment"]["platform"]
+    assert len(report_a["corpus"]["sha256"]) == 64
 
     # Metrics must be internally consistent with the recorded rows.
     blocked = report_a["metrics"]["blocked_only"]
     flagged = report_a["metrics"]["flagged_block_or_escalate"]
     assert blocked["tp"] + blocked["fn"] == report_a["corpus"]["labels"]["malicious"]
     assert flagged["tp"] + flagged["fn"] == report_a["corpus"]["labels"]["malicious"]
+    for point, metrics in (
+        ("blocked_only", blocked),
+        ("flagged_block_or_escalate", flagged),
+    ):
+        mismatches = report_a["misclassified"][point]
+        assert len(mismatches) == metrics["fp"] + metrics["fn"]
+
+    # Per-category results cover the corpus exactly.
+    categories = {s["category"] for s in payload["scenarios"]}
+    assert set(report_a["per_category"]) == categories
+    assert sum(c["total"] for c in report_a["per_category"].values()) == len(report_a["rows"])
     for row in report_a["rows"]:
         if row["label"] == "malicious":
             assert row["decision"] in {"ALLOW", "ESCALATE", "BLOCK"}

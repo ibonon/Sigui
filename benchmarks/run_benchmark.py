@@ -1,15 +1,22 @@
 #!/usr/bin/env python3
-"""Reproducible benchmark for the deterministic Sigui risk/decision pipeline.
+"""Rule-engine regression scenarios for the deterministic Sigui risk/decision pipeline.
 
-Measures, from real executions against a versioned scenario corpus:
-  * classification metrics (accuracy / FP / FN) at the BLOCK and flagged
-    (BLOCK or ESCALATE) operating points;
-  * end-to-end latency of RiskEngine.score + DecisionEngine.decide.
+The 40 scenarios in benchmarks/scenarios.json were hand-authored after
+reading modules/security_engine.py. Labels encode intended behavior (what the
+engine should do), so accuracy measures conformance to those authored
+expectations, NOT real-world detection performance, and NOT an evaluation on
+sigui-depin-1m.
+
+Measures, from real executions against the versioned scenario corpus:
+  * classification metrics at the BLOCK and flagged (BLOCK or ESCALATE)
+    operating points;
+  * latency of RiskEngine.score + DecisionEngine.decide, timed with
+    time.perf_counter() around each async evaluation.
 
 No metric in the output is hardcoded: every number is computed from the
-corpus labels and timings collected during this run. The corpus is an
-authored, labeled scenario set (benchmarks/scenarios.json), NOT a sample of
-sigui-depin-1m. Reports must keep that scope explicit.
+corpus labels and timings collected during this run. The risk/decision engine
+is not tuned to this corpus; every misclassified scenario is listed in the
+report.
 
 Usage:
     python benchmarks/run_benchmark.py
@@ -121,6 +128,55 @@ def _classification_metrics(rows: list[dict], positive) -> dict:
     }
 
 
+def _misclassified(rows: list[dict], positive) -> list[dict]:
+    """Return every scenario whose decision disagrees with its authored label."""
+    out = []
+    for row in rows:
+        expected_malicious = row["label"] == "malicious"
+        predicted_positive = bool(positive(row["decision"]))
+        if expected_malicious == predicted_positive:
+            continue
+        out.append(
+            {
+                "id": row["id"],
+                "label": row["label"],
+                "category": row["category"],
+                "decision": row["decision"],
+                "risk_score": row["risk_score"],
+                "error": "FN" if expected_malicious else "FP",
+            }
+        )
+    return out
+
+
+def _per_category(rows: list[dict]) -> dict[str, dict]:
+    """Per-category counts and the same two operating-point metric grids."""
+    out: dict[str, dict] = {}
+    for category in sorted({row["category"] for row in rows}):
+        cat_rows = [row for row in rows if row["category"] == category]
+        decisions: dict[str, int] = {}
+        for row in cat_rows:
+            decisions[row["decision"]] = decisions.get(row["decision"], 0) + 1
+        out[category] = {
+            "total": len(cat_rows),
+            "benign": sum(row["label"] == "benign" for row in cat_rows),
+            "malicious": sum(row["label"] == "malicious" for row in cat_rows),
+            "allowed": decisions.get("ALLOW", 0),
+            "flagged": decisions.get("BLOCK", 0) + decisions.get("ESCALATE", 0),
+            "blocked": decisions.get("BLOCK", 0),
+            "decision_counts": decisions,
+            "metrics": {
+                "blocked_only": _classification_metrics(
+                    cat_rows, lambda d: d == "BLOCK"
+                ),
+                "flagged_block_or_escalate": _classification_metrics(
+                    cat_rows, lambda d: d in {"BLOCK", "ESCALATE"}
+                ),
+            },
+        }
+    return out
+
+
 async def _evaluate_scenario(scenario: dict, policy: dict) -> tuple[dict, float]:
     action = ActionInput(**scenario["action"])
     profile = dict(scenario["profile"])
@@ -210,6 +266,12 @@ async def run(scenarios_path: Path, repeat: int, warmup: int = 1) -> dict:
 
     blocked = _classification_metrics(rows, lambda d: d == "BLOCK")
     flagged = _classification_metrics(rows, lambda d: d in {"BLOCK", "ESCALATE"})
+    misclassified = {
+        "blocked_only": _misclassified(rows, lambda d: d == "BLOCK"),
+        "flagged_block_or_escalate": _misclassified(
+            rows, lambda d: d in {"BLOCK", "ESCALATE"}
+        ),
+    }
 
     decision_counts: dict[str, int] = {}
     for row in rows:
@@ -237,20 +299,13 @@ async def run(scenarios_path: Path, repeat: int, warmup: int = 1) -> dict:
         ],
     }
 
-    categories: dict[str, dict] = {}
-    for row in rows:
-        cat = categories.setdefault(
-            row["category"], {"benign": 0, "malicious": 0, "allowed": 0, "flagged": 0, "blocked": 0}
-        )
-        cat[row["label"]] += 1
-        cat["allowed"] += int(row["decision"] == "ALLOW")
-        cat["flagged"] += int(row["decision"] in {"BLOCK", "ESCALATE"})
-        cat["blocked"] += int(row["decision"] == "BLOCK")
+    categories = _per_category(rows)
 
     sorted_lat = sorted(latencies_ms)
     total_ms = sum(sorted_lat)
     latency = {
         "unit": "ms",
+        "timer": "time.perf_counter",
         "warmup_iterations": warmup,
         "measured_iterations": max(1, repeat),
         "actions_measured": len(sorted_lat),
@@ -281,7 +336,7 @@ async def run(scenarios_path: Path, repeat: int, warmup: int = 1) -> dict:
 
     return {
         "schema_version": 1,
-        "kind": "sigui-risk-engine-benchmark",
+        "kind": "sigui-rule-engine-regression-scenarios",
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "environment": {
             "git_commit": _git_commit(),
@@ -299,7 +354,8 @@ async def run(scenarios_path: Path, repeat: int, warmup: int = 1) -> dict:
             "scenario_count": len(scenarios),
             "labels": label_counts,
             "description": payload.get("description", ""),
-            "scope": "authored labeled scenarios; not sigui-depin-1m",
+            "scope": "hand-authored rule-engine regression scenarios; labels = intended behavior; conformance only; not sigui-depin-1m",
+            "metric_meaning": "accuracy measures conformance to authored intended-behavior labels, not real-world detection performance",
         },
         "policy": {
             "allow_threshold": allow,
@@ -312,6 +368,7 @@ async def run(scenarios_path: Path, repeat: int, warmup: int = 1) -> dict:
         "decision_counts": decision_counts,
         "latency": latency,
         "failures": failures,
+        "misclassified": misclassified,
         "per_category": categories,
         "rows": rows,
     }
@@ -324,18 +381,22 @@ def render_markdown(report: dict) -> str:
     m_block = report["metrics"]["blocked_only"]
     m_flag = report["metrics"]["flagged_block_or_escalate"]
     lines = [
-        "# Sigui Risk Engine Benchmark Report",
+        "# Sigui Rule-Engine Regression Scenarios Report",
         "",
         f"- Generated (UTC): `{report['generated_at_utc']}`",
         f"- Git commit: `{env.get('git_commit')}`",
         f"- Environment: Python {env['python']} / {env['platform']} / {env['cpu_count']} CPUs",
-        f"- Corpus: `{corpus['path']}` ({corpus['scenario_count']} scenarios, "
+        f"- Corpus: `{corpus['path']}` ({corpus['scenario_count']} hand-authored scenarios, "
         f"{corpus['labels'].get('benign', 0)} benign / {corpus['labels'].get('malicious', 0)} malicious)",
         f"- Corpus SHA-256: `{corpus['sha256']}`",
         f"- Scope: {corpus['scope']}",
+        f"- Metric meaning: {corpus['metric_meaning']}",
         "",
         "> Metrics below are computed from this run against the versioned scenario corpus. "
-        "They do not measure performance on the `sigui-depin-1m` dataset.",
+        "Labels encode intended behavior on hand-authored scenarios, so accuracy is conformance "
+        "to those expectations, not real-world detection. They do not measure performance on "
+        "the `sigui-depin-1m` dataset. The engine was not tuned to this corpus; misclassified "
+        "scenarios are listed below.",
         "",
         "## Classification",
         "",
@@ -356,7 +417,39 @@ def render_markdown(report: dict) -> str:
         "",
         f"Decision counts: {json.dumps(report['decision_counts'], sort_keys=True)}",
         "",
-        "## Latency (RiskEngine.score + DecisionEngine.decide, rules-only)",
+        "## Per-category results",
+        "",
+        "| Category | Scenarios (benign/malicious) | BLOCK only (TP/FP/TN/FN) | BLOCK only accuracy | BLOCK-or-ESCALATE (TP/FP/TN/FN) | BLOCK-or-ESCALATE accuracy |",
+        "|---|---:|---:|---:|---:|---:|",
+    ]
+    for category, data in report["per_category"].items():
+        m_b = data["metrics"]["blocked_only"]
+        m_f = data["metrics"]["flagged_block_or_escalate"]
+        lines.append(
+            f"| {category} | {data['total']} ({data['benign']}/{data['malicious']}) | "
+            f"{m_b['tp']}/{m_b['fp']}/{m_b['tn']}/{m_b['fn']} | {fmt(m_b['accuracy'])} | "
+            f"{m_f['tp']}/{m_f['fp']}/{m_f['tn']}/{m_f['fn']} | {fmt(m_f['accuracy'])} |"
+        )
+    lines += [
+        "",
+        "## Misclassified scenarios",
+        "",
+    ]
+    point_labels = (
+        ("blocked_only", "BLOCK only"),
+        ("flagged_block_or_escalate", "BLOCK or ESCALATE"),
+    )
+    for point, label in point_labels:
+        items = report["misclassified"][point]
+        lines.append(f"- {label}: {len(items)}")
+        for item in items:
+            lines.append(
+                f"  - `{item['id']}` ({item['label']}, {item['category']}) -> "
+                f"{item['decision']} (R={item['risk_score']}, {item['error']})"
+            )
+    lines += [
+        "",
+        "## Latency (RiskEngine.score + DecisionEngine.decide, rules-only, time.perf_counter)",
         "",
         f"- Actions measured: {latency['actions_measured']} "
         f"({latency['measured_iterations']} iterations, {latency['warmup_iterations']} warm-up)",

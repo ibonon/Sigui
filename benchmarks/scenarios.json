@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "description": "Deterministic labeled scenarios for the Sigui risk/decision pipeline. Authored for reproducibility (not sampled from sigui-depin-1m). Labels encode the intended security verdict: 'malicious' = should be blocked or escalated, 'benign' = should be allowed.",
+  "description": "Hand-authored rule-engine regression scenarios for the Sigui risk/decision pipeline, written after reading modules/security_engine.py. Authored for reproducibility and not sampled from sigui-depin-1m. Labels encode intended behavior: 'malicious' = should be blocked or escalated, 'benign' = should be allowed; accuracy measures conformance to these authored expectations, not real-world detection. The engine is not tuned to this corpus.",
   "policy": {
     "allow_threshold": 0.35,
     "block_threshold": 0.65,
