@@ -73,7 +73,7 @@ and the absence of an on-chain economic bond).
 | Aptos testnet deployment | **Not executed**; faucet requires Google/Firebase authentication, created account remains unfunded |
 | Move Prover (`aptos move prove --dev`) | **Not executed**; no proof claimed (exact toolchain errors below) |
 | TypeScript read client | Minimal read-only client in `packages/aptos-client-sigui/` (6 unit tests, live devnet smoke test) |
-| Benchmark | Reproducible rules-only benchmark on 40 authored labeled scenarios; **not** an evaluation on `sigui-depin-1m` |
+| Benchmark | Rule-engine regression scenarios on 40 hand-authored scenarios (conformance, not real-world detection); **not** an evaluation on `sigui-depin-1m` |
 | Independent security audit | Not performed |
 
 ## Specification
@@ -284,13 +284,19 @@ testnet transaction hash is claimed.
   transitions, slashing, reactivation, oracle transfer/access, threat ids,
   distinct-oracle quorum, double validation by the same oracle, and unknown
   threats.
-- Reproducible risk/decision benchmark: `benchmarks/run_benchmark.py` on 40
-  authored labeled scenarios (20 benign / 20 malicious). Archived run:
-  BLOCK-only accuracy `0.9750` (19 TP, 0 FP, 20 TN, 1 FN — one malicious
-  scenario escalated); BLOCK-or-ESCALATE accuracy `0.9750` (20 TP, 1 FP,
-  19 TN, 0 FN; F1 `0.97561`); rules-only latency mean ≈ `0.27 ms`, p95 ≈
-  `0.31 ms` on the recorded run. This corpus is **not** `sigui-depin-1m`; the HF dataset
-  (~10.8 GB) was not downloaded and no performance claim is made for it.
+- Rule-engine regression scenarios: `benchmarks/run_benchmark.py` runs 40
+  hand-authored scenarios (20 benign / 20 malicious) written after reading
+  the engine; labels encode intended behavior, so accuracy measures
+  conformance, not real-world detection, and this is **not** `sigui-depin-1m`.
+  Archived run (base commit `fbfb362`): BLOCK-only accuracy `0.9750` (19 TP,
+  0 FP, 20 TN, 1 FN — one malicious scenario escalated); BLOCK-or-ESCALATE
+  accuracy `0.9750` (20 TP, 1 FP, 19 TN, 0 FN; F1 `0.97561`); rules-only
+  `perf_counter` latency mean `0.2981 ms`, median `0.2560 ms`, p95 `0.4208 ms`
+  on the recorded Windows run. Per-category results, the two misclassified
+  scenarios, commit, Python, platform and corpus SHA-256 are in
+  `benchmarks/results/latest.json` and `latest.md`. The engine was not tuned to
+  reach 100%, and the HF dataset (~10.8 GB) was not downloaded; no performance
+  claim is made for it.
 - TypeScript read client: `packages/aptos-client-sigui/` wraps six views via
   `@aptos-labs/ts-sdk`, passes 6 mocked unit tests, builds with `tsc`, and its
   live devnet smoke test reproduced the view values above. Write payloads are
