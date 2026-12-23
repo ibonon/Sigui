@@ -26,16 +26,20 @@ npm test
 import { Aptos, AptosConfig, Network } from "@aptos-labs/ts-sdk";
 import { SiguiAptosClient } from "@sigui/aptos-client";
 
-const packageAddress =
-  "0x978c84160da62827983c17803e3faa94f371067e0b3869595d8c2232edaf1581"; // devnet deployment
+const packageAddress = process.env.SIGUI_PACKAGE_ADDRESS;
+if (!packageAddress) {
+  throw new Error("SIGUI_PACKAGE_ADDRESS is required");
+}
 
 const aptos = new Aptos(new AptosConfig({ network: Network.DEVNET }));
 const client = new SiguiAptosClient(aptos, {
   packageAddress,
-  registryOwner: packageAddress, // account holding ReputationRegistry
-  threatRegistryAddress: packageAddress, // optional, defaults to registryOwner
+  registryOwner: process.env.SIGUI_REGISTRY_OWNER ?? packageAddress, // account holding ReputationRegistry
+  threatRegistryAddress:
+    process.env.SIGUI_THREAT_REGISTRY ?? packageAddress, // optional
 });
 
+const agentAddress = process.env.SIGUI_AGENT_ADDRESS ?? packageAddress;
 const reputation = await client.getReputation(agentAddress); // u64 -> number
 const tier = await client.getTier(agentAddress); // 0..3
 const active = await client.isActive(agentAddress); // boolean
@@ -51,17 +55,19 @@ registry resource address (`threatRegistryAddress`).
 
 ## Live devnet smoke test
 
-After `npm run build`, run the read-only script against the recorded devnet
+After `npm run build`, run the read-only script against an Aptos devnet
 deployment:
 
 ```bash
-node examples/devnet-smoke.mjs
+SIGUI_PACKAGE_ADDRESS=<deployed-module-address> node examples/devnet-smoke.mjs
 ```
 
-It calls all six views for the deployer account
-(`0x978c84160da62827983c17803e3faa94f371067e0b3869595d8c2232edaf1581`) and
-prints the JSON result. Override addresses with `SIGUI_PACKAGE_ADDRESS`,
-`SIGUI_REGISTRY_OWNER`, `SIGUI_THREAT_REGISTRY` and `SIGUI_AGENT_ADDRESS`.
+`SIGUI_PACKAGE_ADDRESS` is required — the script has **no hardcoded default
+address**. Optional overrides: `SIGUI_REGISTRY_OWNER`, `SIGUI_THREAT_REGISTRY`
+and `SIGUI_AGENT_ADDRESS` (the latter two default to the package address, and
+the recorded 2026-12-22 devnet address lives in
+[`contracts/aptos/deployments/devnet-2026-12-22.json`](../../../contracts/aptos/deployments/devnet-2026-12-22.json)).
+It calls all six views and prints the JSON result.
 
 ## Scope
 
