@@ -1,0 +1,177 @@
+name: CI
+
+# Full verification gate for PRs and pushes to master.
+# Covers: root pytest, SDK pytest, Circom/Groth16 circuit tests, Foundry audit
+# tests, Aptos Move tests, TypeScript Aptos client tests/build, and production
+# builds of both Next.js dashboards.
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python-tests:
+    name: Root pytest (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: requirements-ci.txt
+
+      - name: Install test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-ci.txt
+          pip install -e ./packages/sigui-guard
+
+      - name: Run root test suite
+        run: pytest -v
+
+  sdk-python:
+    name: SDK Python tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: sdk/python
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: sdk/python/pyproject.toml
+
+      - name: Install SDK + test deps
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e .
+          pip install pytest pytest-asyncio respx
+
+      - name: Run SDK tests
+        run: pytest -v
+
+  circuit-tests:
+    name: Circom / Groth16 circuit tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: circuits
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: circuits/package-lock.json
+
+      - name: Install circuit dependencies
+        run: npm ci
+
+      - name: Generate and verify Groth16 proofs
+        run: node test_circuit.js
+
+  solidity-tests:
+    name: Foundry ERC-8259 audit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+
+      - name: Run forge tests
+        run: forge test -vvv
+
+  aptos-move-tests:
+    name: Aptos Move tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: contracts/aptos
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Aptos CLI 9.7.0
+        run: |
+          curl -sSfL -o /tmp/aptos-cli.zip \
+            https://github.com/aptos-labs/aptos-core/releases/download/aptos-cli-v9.7.0/aptos-cli-9.7.0-Ubuntu-24.04-x86_64.zip
+          mkdir -p /tmp/aptos-cli
+          unzip -q /tmp/aptos-cli.zip -d /tmp/aptos-cli
+          BIN_DIR="$(dirname "$(find /tmp/aptos-cli -name aptos -type f | head -n 1)")"
+          chmod +x "$BIN_DIR/aptos"
+          echo "$BIN_DIR" >> "$GITHUB_PATH"
+
+      - name: Run Move unit tests
+        run: aptos move test
+
+  aptos-ts-client:
+    name: Aptos TypeScript client
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/aptos-client-sigui
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: packages/aptos-client-sigui/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run client tests
+        run: npm test
+
+      - name: Build client
+        run: npm run build
+
+  ui-build:
+    name: UI production build (${{ matrix.app }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - app: demo-ui
+            install: npm ci --legacy-peer-deps
+          - app: landing
+            install: npm ci
+    defaults:
+      run:
+        working-directory: ${{ matrix.app }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: ${{ matrix.app }}/package-lock.json
+
+      - name: Install dependencies
+        run: ${{ matrix.install }}
+
+      - name: Build
+        run: npm run build

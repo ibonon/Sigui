@@ -149,7 +149,61 @@ async def test_simulate_attack_returns_real_zk_proof(zk_client):
 
 
 @pytest.mark.asyncio
-async def test_evaluate_v2_with_zk_true(zk_client, monkeypatch, tmp_path):
+async def test_v2_auth_missing_key_returns_401(zk_client):
+    async with zk_client as client:
+        eval_resp = await client.post(
+            "/v2/evaluate",
+            json={"action_type": "transfer", "destination": "0x2222222222222222222222222222222222222222", "amount_usdc": 1.0},
+        )
+        intel_resp = await client.get("/api/threat-intel")
+    assert eval_resp.status_code == 401
+    assert intel_resp.status_code == 401
+
+
+@pytest.mark.asyncio
+async def test_v2_auth_wrong_key_returns_401(zk_client):
+    headers = {"Authorization": "Bearer wrong-api-key"}
+    async with zk_client as client:
+        eval_resp = await client.post(
+            "/v2/evaluate",
+            headers=headers,
+            json={"action_type": "transfer", "destination": "0x2222222222222222222222222222222222222222", "amount_usdc": 1.0},
+        )
+        intel_resp = await client.get("/api/threat-intel", headers=headers)
+    assert eval_resp.status_code == 401
+    assert intel_resp.status_code == 401
+
+
+@pytest.mark.asyncio
+async def test_v2_auth_rejects_old_default_when_no_key_configured(zk_client, monkeypatch):
+    monkeypatch.delenv("SIGUI_API_KEY", raising=False)
+    monkeypatch.delenv("SIGUI_API_KEYS", raising=False)
+    monkeypatch.setattr(settings, "sigui_api_keys", "")
+    headers = {"Authorization": "Bearer sigui-dev-key-2026"}
+    async with zk_client as client:
+        eval_resp = await client.post(
+            "/v2/evaluate",
+            headers=headers,
+            json={"action_type": "transfer", "destination": "0x2222222222222222222222222222222222222222", "amount_usdc": 1.0},
+        )
+        intel_resp = await client.get("/api/threat-intel", headers=headers)
+    assert eval_resp.status_code == 401
+    assert intel_resp.status_code == 401
+
+
+@pytest.mark.asyncio
+async def test_threat_intel_accepts_valid_key(zk_client, sigui_api_key):
+    async with zk_client as client:
+        resp = await client.get(
+            "/api/threat-intel",
+            headers={"Authorization": f"Bearer {sigui_api_key}"},
+        )
+    assert resp.status_code == 200
+    assert "patterns" in resp.json()
+
+
+@pytest.mark.asyncio
+async def test_evaluate_v2_with_zk_true(zk_client, monkeypatch, tmp_path, sigui_api_key):
     temp_db = tmp_path / "test_sigui.db"
     orig_db_path = memory.db_path
     orig_db_conn = memory._db
@@ -166,7 +220,7 @@ async def test_evaluate_v2_with_zk_true(zk_client, monkeypatch, tmp_path):
         async with zk_client as client:
             resp = await client.post(
                 "/v2/evaluate?zk=true",
-                headers={"Authorization": "Bearer sigui-dev-key-2026"},
+                headers={"Authorization": f"Bearer {sigui_api_key}"},
                 json={
                     "agent_id": "0x1111111111111111111111111111111111111111",
                     "action_type": "transfer",

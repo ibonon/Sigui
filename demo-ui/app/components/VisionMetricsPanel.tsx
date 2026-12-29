@@ -88,7 +88,7 @@ export function VisionMetricsPanel({
 
   return (
     <div style={panelStyle}>
-      {/* Top section — GPU vs Heuristic Live Indicator */}
+      {/* Top section — GPU vs Heuristic indicator */}
       <div style={{ ...sectionStyle, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
@@ -103,7 +103,7 @@ export function VisionMetricsPanel({
                 fontWeight: 600,
                 border: '1px solid rgba(16, 185, 129, 0.2)',
                 boxShadow: '0 0 10px rgba(16, 185, 129, 0.2)'
-              }}>🔥 AMD MI300X LIVE</span>
+              }}>🔥 AMD MI300X (reported)</span>
             ) : (
               <span style={{ 
                 background: 'rgba(245, 158, 11, 0.1)', 
@@ -172,9 +172,9 @@ export function VisionMetricsPanel({
         </div>
       </div>
 
-      {/* Live Inference Feed */}
+      {/* Inference Feed */}
       <div style={{ ...sectionStyle, flex: 1, minHeight: '250px' }}>
-        <div style={{ marginBottom: '16px', fontSize: '14px', fontWeight: 600, color: '#e2e8f0' }}>Live Inference Feed</div>
+        <div style={{ marginBottom: '16px', fontSize: '14px', fontWeight: 600, color: '#e2e8f0' }}>Inference Feed (backend WebSocket events)</div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
           <AnimatePresence>
             {feedData.length === 0 ? (
@@ -225,12 +225,12 @@ export function VisionMetricsPanel({
       {/* Benchmark section */}
       <div style={{ ...sectionStyle, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <div>
-          <div style={{ fontSize: '13px', color: '#94a3b8', marginBottom: '4px' }}>Hardware Benchmark</div>
+          <div style={{ fontSize: '13px', color: '#94a3b8', marginBottom: '4px' }}>Hardware Latency Estimate (unmeasured)</div>
           <div style={{ fontSize: '15px', fontWeight: 600, color: 'var(--cyan)' }}>AMD MI300X</div>
         </div>
         <div style={{ textAlign: 'right' }}>
-          <div style={{ fontSize: '18px', fontWeight: 'bold', fontFamily: fontMono, color: '#fff' }}>35.3<span style={{ fontSize: '14px', color: '#94a3b8' }}>ms</span></div>
-          <div style={{ fontSize: '12px', color: 'var(--emerald)' }}>Avg Latency</div>
+          <div style={{ fontSize: '18px', fontWeight: 'bold', fontFamily: fontMono, color: '#fff' }}>35.3*<span style={{ fontSize: '14px', color: '#94a3b8' }}>ms</span></div>
+          <div style={{ fontSize: '12px', color: 'var(--emerald)' }}>Avg Latency (est., not measured)</div>
         </div>
       </div>
 
@@ -252,14 +252,14 @@ export function VisionMetricsPanel({
         </div>
         <div style={{ flex: 1 }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '4px' }}>
-            <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--violet)' }}>🔐 ZK-Sigui PoC Active — Circuit v1</div>
+            <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--violet)' }}>🔐 ZK-Sigui PoC — circuit source only (not deployed on-chain)</div>
             <span style={{ fontSize: '10px', background: 'rgba(139, 92, 246, 0.15)', color: 'var(--violet)', padding: '2px 6px', borderRadius: '4px' }}>
-              Circom/Noir Q4 2026
+              Roadmap — not deployed
             </span>
           </div>
           <div style={{ display: 'flex', gap: '16px', fontSize: '12px', color: '#94a3b8', fontFamily: fontMono }}>
             <span>Size: 64 bytes per proof</span>
-            <span>Status: Groth16-style simulation (BN128)</span>
+            <span>Status: local PoC circuit (snarkjs); UI simulation (BN128)</span>
           </div>
         </div>
       </div>

@@ -39,11 +39,11 @@ Argent X accounts natively support the multi-call functionality. The Sigui Pytho
 ### Braavos
 Braavos wallets can interact with the reputation contracts using the hardware signer (Signer inside Secure Enclave) for maximum security when updating the `AgentProfile` or reporting critical threats.
 
-## ERC-8259 Relationship & Non-Normative Status
+## ERC-8259 Relationship & Draft Status
 
 > [!NOTE]
-> **Proprietary Cairo Architecture**: These Cairo contracts implement Sigui's native multi-oracle reputation and threat pattern architecture on Starknet. They do **not** implement the normative EVM ERC-8259 standard interfaces (they use an unbounded `u64` reputation score, score-derived tiers, multi-oracle threshold validation, and omit `verificationExpiry` / incident lifecycle).
+> **Proprietary Cairo Architecture**: These Cairo contracts implement Sigui's native multi-oracle reputation and threat pattern architecture on Starknet. They do **not** implement the EVM ERC-8259 Draft interfaces (they use an unbounded `u64` reputation score, score-derived tiers, multi-oracle threshold validation, and omit `verificationExpiry` / incident lifecycle).
 >
-> The canonical, normative reference implementation for ERC-8259 is in Solidity:
+> The ERC-8259 Draft reference implementation is in Solidity:
 > - `assets/erc-8259/` (ethereum/ERCs upstream repository)
 > - `packages/erc8259/contracts/` (NPM package `erc-8259 >= 1.2.0`)

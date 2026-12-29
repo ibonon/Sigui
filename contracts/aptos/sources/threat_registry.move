@@ -8,6 +8,7 @@ module sigui::threat_registry {
     const ENOT_AUTHORIZED: u64 = 1;
     const ETHREAT_NOT_FOUND: u64 = 2;
     const EALREADY_VALIDATED: u64 = 3;
+    const EORACLE_ALREADY_VALIDATED: u64 = 4;
 
     struct ThreatPattern has store, drop, copy {
         id: u64,
@@ -16,7 +17,9 @@ module sigui::threat_registry {
         reporter: address,
         validated: bool,
         timestamp: u64,
-        validator_count: u64
+        validator_count: u64,
+        /// Oracles that already validated this threat (distinct-quorum check).
+        validators: vector<address>
     }
 
     struct ThreatRegistry has key {
@@ -80,7 +83,8 @@ module sigui::threat_registry {
             reporter: reporter_addr,
             validated: false,
             timestamp: timestamp::now_seconds(),
-            validator_count: 0
+            validator_count: 0,
+            validators: vector::empty<address>()
         };
         
         table::add(&mut registry.threats, id, threat);
@@ -118,7 +122,12 @@ module sigui::threat_registry {
         
         let threat = table::borrow_mut(&mut registry.threats, threat_id);
         assert!(!threat.validated, EALREADY_VALIDATED);
-        
+        assert!(
+            !vector::contains(&threat.validators, &oracle_addr),
+            EORACLE_ALREADY_VALIDATED
+        );
+
+        vector::push_back(&mut threat.validators, oracle_addr);
         threat.validator_count = threat.validator_count + 1;
         
         // Require 2 signatures

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Architecture | Sigui Protocol Technical Specification</title>
-  <meta name="description" content="Technical architecture of Sigui Protocol: Visual Graph Topology AI on AMD MI300X, Groth16 ZK-Proofs over BN128, and Wire-Speed Transparent RPC Firewall." />
+  <meta name="description" content="Technical architecture specification for Sigui Protocol: visual graph topology AI target on AMD MI300X, Groth16 ZK-proof PoC over BN128, and RPC firewall design. Metrics are unmeasured estimates." />
   <link rel="stylesheet" href="css/sigui-theme.css" />
 </head>
 <body>
@@ -35,7 +35,7 @@
     <div class="nav-right">
       <div class="status-pill">
         <div class="pulse-dot"></div>
-        AMD MI300X CLUSTER ONLINE
+        AMD MI300X TARGET (NOT VERIFIED)
       </div>
       <button class="nav-mobile-toggle" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
     </div>
@@ -53,12 +53,13 @@
       </h1>
 
       <p class="subline">
-        Sigui replaces reactive rule heuristics with a deterministic pre-execution pipeline: 
-        graph topology visual recognition, zero-knowledge proofs over BN128, and a transparent multichain RPC firewall.
+        Sigui is designed as a pre-execution pipeline: graph topology visual recognition, a zero-knowledge
+        proof layer over BN128 (Groth16 PoC, not deployed on-chain), and a multichain RPC firewall.
+        Performance figures remain preliminary, unmeasured estimates.
       </p>
 
       <div style="display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; margin-top: 10px;">
-        <a href="sentinel.html" class="btn-primary">⚡ Test Live Pipeline</a>
+        <a href="sentinel.html" class="btn-primary">⚡ Simulate Pipeline</a>
         <a href="protocol.html" class="btn-secondary">📜 View On-Chain Spec</a>
       </div>
     </section>
@@ -68,13 +69,13 @@
       <div class="status-cell">
         <span class="k">Layer 1: RPC Proxy</span>
         <span class="v" style="color: var(--safe);">&lt; 3.0 ms</span>
-        <span class="sub">Wire-Speed Interception</span>
+        <span class="sub">Target — not measured</span>
       </div>
 
       <div class="status-cell">
         <span class="k">Layer 2: Vision Model</span>
         <span class="v" style="color: var(--gold);">35.3 ms</span>
-        <span class="sub">AMD MI300X ROCm vLLM</span>
+        <span class="sub">Estimate — not measured</span>
       </div>
 
       <div class="status-cell">
@@ -86,7 +87,7 @@
       <div class="status-cell">
         <span class="k">Total Pipeline Latency</span>
         <span class="v" style="color: var(--safe);">&lt; 45.0 ms</span>
-        <span class="sub">Pre-Execution Budget</span>
+        <span class="sub">Target — not measured</span>
       </div>
 
       <div class="status-cell">
@@ -159,8 +160,8 @@
             ▼
 ┌────────────────────────────────────────────────────────────────────────────────┐
 │  <span class="cmd">LAYER 1: SIGUI GUARD WIRE-SPEED RPC FIREWALL</span>                                  │
-│  • Microsecond RLP, BCS, and Anchor wire decoding (&lt; 2.5ms)                   │
-│  • Memory-resident dynamic Bloom filter + Redis blacklist lookup (&lt; 0.5ms)     │
+│  • Microsecond RLP, BCS, and Anchor wire decoding (&lt;2.5ms target, not measured) │
+│  • Memory-resident dynamic Bloom filter + Redis lookup (&lt;0.5ms target, not measured) │
 │  • Zero agent modifications: plug-in drop-in replacement for RPC_URL           │
 └──────────────────────────────────────┬─────────────────────────────────────────┘
                                        │
@@ -170,16 +171,17 @@
 │  <span class="cmd">LAYER 2: IMINA-NA V2 MULTIMODAL TOPOLOGY VISION ENGINE</span>                       │
 │  • Converts transaction neighborhood into high-dimensional visual adjacency    │
 │  • Fine-tuned Qwen2-VL-7B running on AMD Instinct MI300X (ROCm 6.2 + vLLM)    │
-│  • Detects DRAIN_STAR, MIXING_CHAIN, and COORD_CLUSTER in 35.3ms (92.9% F1)   │
+│  • Target: detect DRAIN_STAR, MIXING_CHAIN, COORD_CLUSTER (35.3ms / 92.9% F1  │
+│    are preliminary, unmeasured estimates, not benchmark results)               │
 └──────────────────────────────────────┬─────────────────────────────────────────┘
                                        │
-                  Verified Benign      │ Risk Ground Truth
+                  Benign Verdict (demo) │ Risk Ground Truth
                                        ▼
 ┌────────────────────────────────────────────────────────────────────────────────┐
-│  <span class="cmd">LAYER 3: ZK-SIGUI ZERO-KNOWLEDGE PROOF INVARIANT (BN128 FIELD)</span>               │
-│  • Groth16 cryptographic proof that topology class != DRAIN_STAR (Class 2)     │
-│  • 64-byte succinct proof passed to on-chain reputation registry               │
-│  • Zero sensitive order routes, trade sizes, or agent strategies leaked        │
+│  <span class="cmd">LAYER 3: ZK-SIGUI PROOF LAYER (GROTH16 POC — NOT DEPLOYED ON-CHAIN)</span>          │
+│ • Circom circuit source models topology class != DRAIN_STAR (Class 2)          │
+│ • Designed to pass a succinct proof to the registry (not deployed)             │
+│ • Designed so routes, sizes, or agent strategies are not revealed              │
 └──────────────────────────────────────┬─────────────────────────────────────────┘
                                        │
                       ALLOW            │            BLOCK
@@ -203,15 +205,15 @@
       <div class="sigui-card">
         <div class="card-header">
           <span class="card-title">1. Visual Topology Engine</span>
-          <span class="verdict-badge verdict-ALLOW">35.3 MS</span>
+          <span class="verdict-badge verdict-ALLOW">35.3 MS EST. — NOT MEASURED</span>
         </div>
         <p class="card-desc">
           Traditional signature scanners fail against polymorphic and proxy-upgraded contracts. Sigui maps 2-hop transaction neighborhoods into structured adjacency matrices. Fine-tuned vision models recognize drain topologies regardless of bytecode obfuscation or source-code hiding.
         </p>
         <div style="margin-top: 14px; font-family: var(--mono); font-size: 11px; color: var(--gold);">
           • Invariant: Structural graph topology<br />
-          • Model: Qwen2-VL-7B LoRA fine-tuned<br />
-          • Hardware: AMD Instinct MI300X (192GB)
+          • Model: Imina-Na V2 LoRA adapter (Qwen2-VL-7B base)<br />
+          • Hardware target: AMD Instinct MI300X (192GB; deployment not verified)
         </div>
       </div>
 
@@ -221,7 +223,7 @@
           <span class="verdict-badge verdict-ESCALATE">64 BYTES</span>
         </div>
         <p class="card-desc">
-          Institutional trading and arbitrage agents cannot expose order routing or counterparty wallets to public verifiers. ZK-Sigui generates a simulated Groth16 proof over the BN128 scalar field proving mathematically that the destination is safe without revealing private parameters.
+          Institutional trading and arbitrage agents cannot expose order routing or counterparty wallets to public verifiers. ZK-Sigui is proposed to generate a Groth16 proof over the BN128 scalar field aimed at proving destination safety without revealing private parameters. This demo card reflects a simulation only; no on-chain verifier is deployed.
         </p>
         <div style="margin-top: 14px; font-family: var(--mono); font-size: 11px; color: var(--safe);">
           • Field: BN128 Prime Field<br />
@@ -232,11 +234,11 @@
 
       <div class="sigui-card">
         <div class="card-header">
-          <span class="card-title">3. Wire-Speed RPC Firewall</span>
-          <span class="verdict-badge verdict-BLOCK">&lt; 3.0 MS</span>
+          <span class="card-title">3. RPC Firewall (latency target)</span>
+          <span class="verdict-badge verdict-BLOCK">&lt; 3.0 MS EST.</span>
         </div>
         <p class="card-desc">
-          Zero integration friction. Sigui Guard operates as a standard JSON-RPC reverse proxy. Developers change only their RPC endpoint URL. Autonomous transactions are decoded, audited through the vision pipeline, and either forwarded or blocked with error code -32003.
+          Sigui Guard is designed as a standard JSON-RPC reverse proxy: developers change only their RPC endpoint URL. Transactions are intended to be decoded, audited through the vision pipeline, and either forwarded or blocked with error code -32003. Latency remains an unmeasured estimate.
         </p>
         <div style="margin-top: 14px; font-family: var(--mono); font-size: 11px; color: var(--danger);">
           • Compatibility: EVM, Aptos, SVM<br />
@@ -250,10 +252,10 @@
     <section class="sigui-card" style="margin-bottom: 50px;">
       <div class="card-header">
         <span class="card-title">🔬 Cryptographic Witness &amp; Verification Interface (Groth16 BN128)</span>
-        <span class="verdict-badge verdict-ALLOW">GROTH16 BN128 (CIRCOM 2.2)</span>
+        <span class="verdict-badge verdict-ALLOW">GROTH16 BN128 POC — NOT VERIFIED ON-CHAIN</span>
       </div>
       <p class="card-desc" style="margin-bottom: 16px;">
-        Excerpt from <code>modules/zk_sigui.py</code> and <code>circuits/TrustScoreProof.circom</code>. Groth16 proof generation and verification for ERC-8259 trust score bounds are executed via snarkjs and Node.js subprocess:
+        Illustrative excerpt from the PoC interface and <code>circuits/TrustScoreProof.circom</code>. Groth16 proof generation/verification for ERC-8259 Draft trust-score bounds is designed around snarkjs and a Node.js subprocess. Circuit source and local tests exist (<code>circuits/test_circuit.js</code>, <code>tests/test_zk_gateway.py</code>); no on-chain verifier is deployed:
       </p>
 
       <div class="terminal-window" style="margin-bottom: 0;">
@@ -264,7 +266,7 @@
             <div class="terminal-dot red"></div>
           </div>
           <div class="terminal-title">modules/zk_sigui.py (PoC Architecture)</div>
-          <div style="font-size: 10px; color: var(--muted);">GROTH16 BN128 (CIRCOM 2.2 VERIFIED)</div>
+          <div style="font-size: 10px; color: var(--muted);">GROTH16 BN128 POC — NOT VERIFIED ON-CHAIN</div>
         </div>
         <div class="terminal-body">
 <pre><span class="keyword">class</span> <span class="cmd">ZKSigui</span>:
@@ -277,7 +279,7 @@
         commitment = hashlib.sha256(f<span class="str">"{witness['class']}:{witness['peers']}"</span>.encode()).hexdigest()
         is_benign = witness[<span class="str">"class"</span>] <span class="keyword">in</span> self.BENIGN_CLASSES
         
-        <span class="comment"># Generate deterministic 64-byte proof coordinates (proof_a, proof_b)</span>
+        <span class="comment"># Illustrative mock: deterministic placeholder coordinates (not a Groth16 proof)</span>
         proof_a = hex(int(commitment[:<span class="gold">32</span>], <span class="gold">16</span>) % self.BN128_PRIME)[<span class="gold">2</span>:].zfill(<span class="gold">64</span>)
         proof_b = hex(int(commitment[<span class="gold">32</span>:], <span class="gold">16</span>) % self.BN128_PRIME)[<span class="gold">2</span>:].zfill(<span class="gold">64</span>)
         <span class="keyword">return</span> ZKProof(commitment=commitment, proof_a=proof_a, proof_b=proof_b, is_benign=is_benign)</pre>
@@ -308,7 +310,7 @@
             The autonomous AI security layer and ZK-shield for Web3 agent treasuries across EVM, Move, and SVM.
           </p>
           <div class="status-pill" style="display: inline-flex;">
-            <div class="pulse-dot"></div> ORACLE LIVE
+            <div class="pulse-dot"></div> ORACLE PREVIEW
           </div>
         </div>
 
@@ -350,7 +352,7 @@
 
       <div class="footer-bottom">
         <div>© 2026 SIGUI PROTOCOL • OPEN-SOURCE MIT LICENSE</div>
-        <div>ZENODO DOI: 10.5281/ZENODO.20550562 • APTOS TESTNET VERIFIED</div>
+        <div>ZENODO PREPRINT (NOT PEER-REVIEWED): 10.5281/ZENODO.20550562 • APTOS: SOURCE ONLY, NOT DEPLOYED • ERC-8259: DRAFT (NOT RATIFIED)</div>
       </div>
     </div>
   </footer>

@@ -86,7 +86,7 @@
       <div class="status-cell">
         <span class="k">Pre-Flight Latency</span>
         <span class="v" style="color: var(--safe);">&lt; 35 ms</span>
-        <span class="sub">Hook Execution Time</span>
+        <span class="sub">Target — not measured</span>
       </div>
 
       <div class="status-cell">
@@ -170,7 +170,7 @@ agent_executor = create_react_agent(
 
 <span class="comment"># Autonomous pre-flight audit call:</span>
 <span class="keyword">await</span> agent.use_skill(<span class="str">"sigui_audit"</span>, {
-    <span class="str">"target"</span>: <span class="str">"0x3806...drain"</span>,
+    <span class="str">"target"</span>: <span class="str">"0xSIM...drain"</span>,
     <span class="str">"network"</span>: <span class="str">"aptos"</span>
 })</pre>
           </div>
@@ -194,7 +194,7 @@ agent_executor = create_react_agent(
 <span class="keyword">from</span> sigui <span class="keyword">import</span> SiguiClient
 
 client = SiguiClient()
-verdict = <span class="keyword">await</span> client.audit_address(<span class="str">"0x3806..."</span>, chain=<span class="str">"aptos"</span>)
+verdict = <span class="keyword">await</span> client.audit_address(<span class="str">"0xSIMULATED_TARGET"</span>, chain=<span class="str">"aptos"</span>)
 <span class="keyword">if</span> verdict.decision == <span class="danger">"BLOCK"</span>:
     <span class="keyword">raise</span> SecurityThreat(verdict.reason)</pre>
           </div>
@@ -229,7 +229,7 @@ verdict = <span class="keyword">await</span> client.audit_address(<span class="s
           <div class="pipeline-arrow">→</div>
           <div class="pipeline-step">
             <div class="pipeline-num">STEP 3</div>
-            <div class="pipeline-title">Sub-50ms Audit</div>
+            <div class="pipeline-title">Pre-Flight Audit (target)</div>
             <div class="pipeline-desc">Queries Imina-Na V2 + ZK-Sigui for topological validation.</div>
           </div>
           <div class="pipeline-arrow">→</div>
@@ -265,7 +265,7 @@ verdict = <span class="keyword">await</span> client.audit_address(<span class="s
             The autonomous AI security layer and ZK-shield for Web3 agent treasuries across EVM, Move, and SVM.
           </p>
           <div class="status-pill" style="display: inline-flex;">
-            <div class="pulse-dot"></div> ORACLE LIVE
+            <div class="pulse-dot"></div> ORACLE PREVIEW
           </div>
         </div>
 
@@ -307,7 +307,7 @@ verdict = <span class="keyword">await</span> client.audit_address(<span class="s
 
       <div class="footer-bottom">
         <div>© 2026 SIGUI PROTOCOL • OPEN-SOURCE MIT LICENSE</div>
-        <div>ZENODO DOI: 10.5281/ZENODO.20550562 • APTOS TESTNET VERIFIED</div>
+        <div>ZENODO PREPRINT (NOT PEER-REVIEWED): 10.5281/ZENODO.20550562 • APTOS: SOURCE ONLY, NOT DEPLOYED • ERC-8259: DRAFT (NOT RATIFIED)</div>
       </div>
     </div>
   </footer>

@@ -95,9 +95,9 @@ export default function ArchitectureSection() {
           className="mt-16 text-center border border-[var(--border)] bg-[var(--surface)] rounded-sm p-6"
         >
           <p className="font-mono text-[12px] text-[var(--text-muted)] leading-relaxed">
-            Chaque couche s'exécute en <span className="text-[var(--text)]">parallèle</span> pour maintenir une latence globale &lt;50ms.
-            Le verdict final déclenche la génération d'une <span className="text-[var(--text)]">preuve ZK-STARK</span> ancrée on-chain,
-            indépendamment du résultat.
+            Chaque couche est conçue pour s'exécuter en <span className="text-[var(--text)]">parallèle</span> avec une latence globale cible &lt;50ms
+            (estimation préliminaire non mesurée). La génération d'une <span className="text-[var(--text)]">preuve ZK-STARK</span>
+            ancrée on-chain est une proposition d'architecture, non implémentée à ce jour.
           </p>
         </motion.div>
       </div>

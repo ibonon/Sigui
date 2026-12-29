@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "kind": "sigui-aptos-deployment-record",
+  "network": "devnet",
+  "recorded_at_utc": "2026-12-22T18:20:00Z",
+  "deployed_at_utc": "2026-12-22T16:05:02.907407+00:00",
+  "deployer": "0x978c84160da62827983c17803e3faa94f371067e0b3869595d8c2232edaf1581",
+  "package_address": "0x978c84160da62827983c17803e3faa94f371067e0b3869595d8c2232edaf1581",
+  "registry_owner": "0x978c84160da62827983c17803e3faa94f371067e0b3869595d8c2232edaf1581",
+  "threat_registry_address": "0x978c84160da62827983c17803e3faa94f371067e0b3869595d8c2232edaf1581",
+  "agent": {
+    "address": "0x978c84160da62827983c17803e3faa94f371067e0b3869595d8c2232edaf1581",
+    "did": "did:sigui:aptos:devnet-demo",
+    "did_bytes_hex": "0x6469643a73696775693a6170746f733a6465766e65742d64656d6f"
+  },
+  "threat": {
+    "id": 1,
+    "severity": 3,
+    "pattern_hash_hex": "0x7061747465726e2d64656d6f",
+    "pattern_utf8": "pattern-demo",
+    "validated": false,
+    "note": "Single oracle seeded (deployer). Validation requires a second distinct whitelisted oracle and was not executed."
+  },
+  "transactions": [
+    {
+      "step": "publish_package",
+      "function": "0x1::code::publish_package_txn",
+      "hash": "0x4cb7ed215d413705ee0de2a01ff74830df8dc8777427d1aaf0f8051b63309bc8",
+      "success": true,
+      "vm_status": "Executed successfully",
+      "gas_used": 68169,
+      "version": 46494193,
+      "timestamp_us": 1797955502907407,
+      "timestamp_utc": "2026-12-22T16:05:02.907407+00:00"
+    },
+    {
+      "step": "agent_reputation::initialize",
+      "function": "0x978c84160da62827983c17803e3faa94f371067e0b3869595d8c2232edaf1581::agent_reputation::initialize",
+      "hash": "0xd2463334f1852a22356560bbb2aca7a708fbd12d848b98745436a41392bcdad0",
+      "success": true,
+      "vm_status": "Executed successfully",
+      "gas_used": 5330,
+      "version": 46495965,
+      "timestamp_us": 1797955513705412,
+      "timestamp_utc": "2026-12-22T16:05:13.705412+00:00"
+    },
+    {
+      "step": "threat_registry::initialize",
+      "function": "0x978c84160da62827983c17803e3faa94f371067e0b3869595d8c2232edaf1581::threat_registry::initialize",
+      "hash": "0xcf7d41fbe2190c560ce5e68049e2c820c025a9d812323a9cb6563a42f7c97a5a",
+      "success": true,
+      "vm_status": "Executed successfully",
+      "gas_used": 4714,
+      "version": 46496319,
+      "timestamp_us": 1797955515763839,
+      "timestamp_utc": "2026-12-22T16:05:15.763839+00:00"
+    },
+    {
+      "step": "agent_reputation::register_agent",
+      "function": "0x978c84160da62827983c17803e3faa94f371067e0b3869595d8c2232edaf1581::agent_reputation::register_agent",
+      "hash": "0x82523fff628b4e65cfd7b770dc9a8dcaa3833e049be628eaac8708e6bf0ecc4b",
+      "success": true,
+      "vm_status": "Executed successfully",
+      "gas_used": 4561,
+      "version": 46497847,
+      "timestamp_us": 1797955525091221,
+      "timestamp_utc": "2026-12-22T16:05:25.091221+00:00"
+    },
+    {
+      "step": "threat_registry::report_threat_entry",
+      "function": "0x978c84160da62827983c17803e3faa94f371067e0b3869595d8c2232edaf1581::threat_registry::report_threat_entry",
+      "hash": "0x20c95269e0b70e2bb397a9edc5764d0c4c747ce8759cb03b8ce84fb15a2cdb41",
+      "success": true,
+      "vm_status": "Executed successfully",
+      "gas_used": 4503,
+      "version": 46498186,
+      "timestamp_us": 1797955527081512,
+      "timestamp_utc": "2026-12-22T16:05:27.081512+00:00"
+    }
+  ],
+  "views_checked_at_utc": "2026-12-22T18:18:00Z",
+  "views": [
+    {
+      "function": "0x978c84160da62827983c17803e3faa94f371067e0b3869595d8c2232edaf1581::agent_reputation::get_reputation",
+      "arguments": [
+        "0x978c84160da62827983c17803e3faa94f371067e0b3869595d8c2232edaf1581",
+        "0x978c84160da62827983c17803e3faa94f371067e0b3869595d8c2232edaf1581"
+      ],
+      "result": "100"
+    },
+    {
+      "function": "0x978c84160da62827983c17803e3faa94f371067e0b3869595d8c2232edaf1581::agent_reputation::get_tier",
+      "arguments": [
+        "0x978c84160da62827983c17803e3faa94f371067e0b3869595d8c2232edaf1581",
+        "0x978c84160da62827983c17803e3faa94f371067e0b3869595d8c2232edaf1581"
+      ],
+      "result": 0,
+      "meaning": "Bronze"
+    },
+    {
+      "function": "0x978c84160da62827983c17803e3faa94f371067e0b3869595d8c2232edaf1581::agent_reputation::is_active",
+      "arguments": [
+        "0x978c84160da62827983c17803e3faa94f371067e0b3869595d8c2232edaf1581",
+        "0x978c84160da62827983c17803e3faa94f371067e0b3869595d8c2232edaf1581"
+      ],
+      "result": true
+    },
+    {
+      "function": "0x978c84160da62827983c17803e3faa94f371067e0b3869595d8c2232edaf1581::agent_reputation::get_threat_count",
+      "arguments": [
+        "0x978c84160da62827983c17803e3faa94f371067e0b3869595d8c2232edaf1581",
+        "0x978c84160da62827983c17803e3faa94f371067e0b3869595d8c2232edaf1581"
+      ],
+      "result": "0"
+    },
+    {
+      "function": "0x978c84160da62827983c17803e3faa94f371067e0b3869595d8c2232edaf1581::threat_registry::get_threat_count",
+      "arguments": [
+        "0x978c84160da62827983c17803e3faa94f371067e0b3869595d8c2232edaf1581"
+      ],
+      "result": "1"
+    },
+    {
+      "function": "0x978c84160da62827983c17803e3faa94f371067e0b3869595d8c2232edaf1581::threat_registry::is_threat_validated",
+      "arguments": [
+        "0x978c84160da62827983c17803e3faa94f371067e0b3869595d8c2232edaf1581",
+        "1"
+      ],
+      "result": false
+    }
+  ],
+  "independent_verification": {
+    "transaction_rest_endpoint": "https://api.devnet.aptoslabs.com/v1/transactions/by_hash/<hash>",
+    "all_transactions_success": true,
+    "view_rest_endpoint": "https://api.devnet.aptoslabs.com/v1/view",
+    "explorer_url_template": "https://explorer.aptoslabs.com/txn/<hash>?network=devnet",
+    "typescript_client_smoke": {
+      "command": "cd packages/aptos-client-sigui && npm run build && node examples/devnet-smoke.mjs",
+      "network": "devnet",
+      "result": {
+        "reputation": 100,
+        "tier": 0,
+        "active": true,
+        "agentThreatCount": 0,
+        "threatCount": 1,
+        "threat1Validated": false
+      }
+    }
+  },
+  "testnet": {
+    "status": "not_deployed",
+    "unfunded_account_address": "0x68b4c2d422df6576d9c1af0bd6639d03099d0db99cc2f62d6592e9886f6786a4",
+    "blocker": "Aptos testnet faucet requires Google/Firebase bearer authentication, which was not available. An unauthenticated POST to https://faucet-e2.testnet.aptoslabs.com/fund returned HTTP 500."
+  },
+  "notes": [
+    "Aptos devnet is reset periodically and is not a testnet; this record is a point-in-time capture.",
+    "This is a devnet deployment, not a testnet deployment.",
+    "No private keys or mnemonic are included in this record.",
+    "Move unit tests: 25 passed, 0 failed (aptos move test).",
+    "Move Prover: not executed; no proof is claimed."
+  ]
+}

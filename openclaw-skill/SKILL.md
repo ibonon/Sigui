@@ -120,6 +120,7 @@ bash ~/.openclaw/workspace/skills/sigui-security/install.sh
 ### 2. Configure Your Sigui Endpoint (required for production)
 ```bash
 export SIGUI_API_URL="https://your-sigui-node.com"
+export SIGUI_API_KEY="your_sigui_api_key"  # Required for API v2 (no default key)
 export SIGUI_CHAIN="arc"           # Optional, default: arc
 export OPENCLAW_AGENT_ID="my_agent"  # Optional
 ```

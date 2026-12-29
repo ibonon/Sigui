@@ -4,16 +4,18 @@
 @notice [DEPRECATED] DEPRECATION NOTICE:
         This Vyper contract is DEPRECATED and is preserved for historical reference only.
         The deployment at Sepolia 0x3806aeb76eDD2E22D3cF66A163113c4b24243b29 predates
-        ERC-8259 community PR #2137. It lacks verification_expiry, get_effective_tier,
-        and allows direct verification_tier setting at registration (privilege escalation).
+        ERC-8259 community PR #2137. It lacks the ERC-8259 Draft's verificationExpiry
+        and getEffectiveTier, allows direct verification_tier setting at registration
+        (privilege escalation), and its companion ThreatRegistry only exposes
+        recordAttack (no retractAttack/resolveAttack).
         
-        The canonical, normative reference implementation for ERC-8259 is written in
+        The reference implementation for the ERC-8259 Draft is written in
         Solidity and maintained under:
-          - assets/erc-8259/ (EIP/ERC repository)
+          - assets/erc-8259/ (ERC repository)
           - packages/erc8259/contracts/ (NPM package erc-8259 >= 1.2.0)
         
         DO NOT deploy or interact with this contract in production.
-        Redeployment tracking: https://github.com/ibonon/Sigui/issues/2
+        No compliant redeployment has been executed yet.
 """
 
 # Agent identity structure

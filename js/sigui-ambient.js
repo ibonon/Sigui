@@ -159,7 +159,7 @@
 
         const rawText = el.textContent.trim();
 
-        // Match patterns like "92.9%", "35.3 ms", "< 3.0 ms", "1,000,000", "98.7%", "64 Bytes"
+        // Match numeric counter values (percentages, milliseconds, counts, byte sizes)
         const numMatch = rawText.match(/([<>]?\s*)([\d,]+(?:\.\d+)?)(.*)/);
         if (!numMatch) return;
 

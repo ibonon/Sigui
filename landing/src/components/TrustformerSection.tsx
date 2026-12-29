@@ -29,10 +29,10 @@ export default function TrustformerSection() {
               transition={{ duration: 0.72, delay: 0.18 }}
               className="font-mono text-[13px] text-[var(--text-muted)] leading-relaxed mb-6"
             >
-              Une architecture native qui élimine entièrement le rendu PNG intermédiaire.
+              Une architecture proposée qui vise à éliminer le rendu PNG intermédiaire.
               Attention pondérée par la réputation on-chain, latence cible{" "}
-              <span className="text-[var(--text)]">&lt;5ms</span>. Trustformer repense
-              l'inspection visuelle comme un problème de langage structuré.
+              <span className="text-[var(--text)]">&lt;5ms</span> (estimation préliminaire non mesurée).
+              Trustformer repense l'inspection visuelle comme un problème de langage structuré.
             </motion.p>
 
             {/* Feature bullets */}
@@ -44,10 +44,10 @@ export default function TrustformerSection() {
               className="space-y-3 mb-8"
             >
               {[
-                { icon: "⚡", text: "Latence cible <5ms (vs 50ms actuel)" },
+                { icon: "⚡", text: "Latence cible <5ms (estimation préliminaire, non mesurée)" },
                 { icon: "🔗", text: "Attention pondérée par réputation on-chain (ERC-8259)" },
                 { icon: "🖼️", text: "Élimination du rendu PNG — traitement natif du DOM" },
-                { icon: "🧠", text: "Architecture Transformer fine-tunée sur menaces IA" },
+                { icon: "🧠", text: "Architecture Transformer proposée (non entraînée ni évaluée)" },
               ].map((item) => (
                 <li key={item.text} className="flex items-start gap-3">
                   <span className="mt-0.5">{item.icon}</span>
@@ -57,7 +57,7 @@ export default function TrustformerSection() {
             </motion.ul>
 
             <motion.a
-              href="#"
+              href="https://doi.org/10.5281/zenodo.20550562"
               target="_blank"
               rel="noopener noreferrer"
               initial={{ opacity: 0, y: 12 }}
@@ -67,7 +67,7 @@ export default function TrustformerSection() {
               whileHover={{ x: 4 }}
               className="inline-flex items-center gap-2 font-mono text-[13px] text-[var(--accent)] hover:underline underline-offset-4"
             >
-              Lire le preprint arXiv →
+              Lire le preprint Zenodo (non évalué par les pairs) →
             </motion.a>
           </div>
 
@@ -98,8 +98,8 @@ export default function TrustformerSection() {
                     <div className="font-mono text-[10px] text-[var(--accent)] uppercase tracking-widest mb-2">Trustformer</div>
                   </div>
                   {[
-                    ["Latence", "38ms", "<5ms"],
-                    ["F1-Score", "92.9%", "~97%*"],
+                    ["Latence", "~38ms*", "<5ms*"],
+                    ["F1-Score", "92.9%*", "~97%*"],
                     ["Rendu PNG", "Requis", "Natif"],
                     ["On-Chain", "Post-verdict", "Pondération"],
                   ].map(([metric, v1, v2]) => (
@@ -116,7 +116,7 @@ export default function TrustformerSection() {
                     </React.Fragment>
                   ))}
                 </div>
-                <p className="font-mono text-[10px] text-[var(--text-muted)]">* Estimations préliminaires. Preprint en cours de soumission.</p>
+                <p className="font-mono text-[10px] text-[var(--text-muted)]">* Estimations préliminaires, non mesurées. Aucun benchmark reproductible publié. Preprint Zenodo (non évalué par les pairs).</p>
               </div>
             </motion.div>
           </div>

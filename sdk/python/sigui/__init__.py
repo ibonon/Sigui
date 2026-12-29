@@ -19,7 +19,7 @@ Quickstart:
 Links:
     Documentation: https://docs.sigui.io
     GitHub:        https://github.com/Ibonon/Sigui
-    HuggingFace:   https://huggingface.co/Ibonon/Imina-Na-V2
+    HuggingFace:   https://huggingface.co/Ibonon/imina_na_v2_lora  (LoRA adapter)
     Dataset:       https://huggingface.co/datasets/Ibonon/sigui-depin-1m
 """
 

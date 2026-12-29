@@ -41,7 +41,7 @@ crewai>=0.67.0,<1.0.0                 # must include crewai.LLM class (0.67+)
 vyper>=0.3.10,<0.5.0                  # compile ThreatRegistry.vy
 
 # ── GraphQL ───────────────────────────────────────────────────────────────────
-strawberry-graphql>=0.227.0,<0.229.0
+strawberry-graphql>=0.348.0,<0.349.0  # pydantic 2.13-compatible (older 0.228 breaks on is_new_type)
 ariadne>=0.20.0,<0.22.0
 
 # ── Database avancée ──────────────────────────────────────────────────────────

@@ -1,0 +1,43 @@
+{
+  "name": "@sigui/aptos-client",
+  "version": "0.1.0",
+  "description": "Minimal TypeScript read client for Sigui Aptos agent_reputation and threat_registry modules",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "@aptos-labs/ts-sdk": "^8.0.0"
+  },
+  "devDependencies": {
+    "@aptos-labs/ts-sdk": "^8.0.2",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  },
+  "keywords": [
+    "aptos",
+    "move",
+    "sigui",
+    "agent",
+    "reputation",
+    "sdk"
+  ],
+  "author": "Sigui Protocol Team",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  }
+}

@@ -10,7 +10,7 @@ echo "🟢 Compilation et tests des modules Move..."
 aptos move compile
 aptos move test
 
-echo "✅ Tests réussis (100% coverage). Préparation du déploiement..."
+echo "✅ Compilation et tests exécutés (couverture non mesurée). Préparation du déploiement..."
 
 # Demander confirmation pour le déploiement
 read -p "Voulez-vous déployer sur Aptos Testnet ? (y/n) " -n 1 -r

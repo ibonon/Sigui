@@ -4,6 +4,33 @@ All notable changes to the `erc-8259` NPM package are documented here.
 
 ---
 
+## [1.4.0] - 2026-12-29 (Source — not yet published to npm; npm latest remains 1.3.1)
+
+### Added
+- **`AgentIdentityRegistry.sol`**: Concrete, dependency-free Solidity reference implementation of `IAgentIdentityRegistry`, enforcing:
+  - Strict Tier 0 / `reputationScore = 500` / `verificationExpiry = 0` initialization on registration.
+  - Canonical DID binding (`did:agent:<chainId>:<lowercase 0x-prefixed address>`) to prevent DID front-running.
+  - EIP-712 `registerAgentFor` with relayer binding, per-agent nonce (anti-replay), and EIP-2 signature malleability checks.
+  - Role separation (`governance` with 2-step transfer, `isVerifier`, `isReputationOracle`), `AgentDeactivated` / `AgentReactivated` audit events, and T1-T8 invariants.
+- **`ThreatRegistry.sol`**: Concrete, dependency-free Solidity reference implementation of `IThreatRegistry`, enforcing:
+  - Role separation (`governance` with 2-step transfer, `isSecurityOracle`, `isResolver`).
+  - Input bounds (`riskMilli <= 1000`, `layer` in `1..4`).
+  - `ACTIVE -> RETRACTED / RESOLVED` lifecycle, `subject != msg.sender` on `resolveAttack` (even if subject holds a role), and O(1) attacker/summary reads.
+- **`tests/audit_erc8259/ReferenceContracts.t.sol`**: 14 Foundry tests verifying the concrete contracts and end-to-end `ERC8259Guard` integration (31/31 tests passing across 5 suites).
+
+### Changed
+- **Aligned `IAgentIdentityRegistry.sol` with ERC-8259 PR #2415**:
+  - Updated event signatures (`AgentRegistered`, `AgentUpdated`, `ReputationScoreUpdated`, `VerificationTierUpdated`) and removed non-standard `AgentDeactivated` / `AgentReactivated` events from the interface (kept on concrete `AgentIdentityRegistry.sol`).
+  - Renamed `reason` parameter to `updateReason` in `updateReputationScore`.
+  - Added `registerAgentFor`, `deactivateAgent`, and `reactivateAgent`.
+- Updated `package.json` exports and `index.js` to expose `AgentIdentityRegistry.sol` and `ThreatRegistry.sol`.
+
+### Not Yet Done
+- Not published to npm (`1.3.1` remains the latest published version).
+- No compliant Sepolia testnet deployment has been executed yet.
+
+---
+
 ## [1.3.1] - 2026-11-08
 
 ### Corrected - Documentation Integrity
@@ -58,13 +85,13 @@ All notable changes to the `erc-8259` NPM package are documented here.
 > 2. **Missing `getEffectiveTier`**: The interface lacked the `getEffectiveTier(address)` function, making it impossible to evaluate expiration dynamically.
 > 3. **Critical Privilege Escalation Vector**: `registerAgent()` still accepted `uint8 verificationTier`, allowing newly registered agents to self-assign their verification tier upon registration.
 >
-> In v1.2.0+, `registerAgent(string did, bytes32 publicKey, string metadataURI)` strictly enforces the Tier 0 (UNVERIFIED) initialization invariant as ratified by the Ethereum community in PR #2137. Verification tier upgrades require an explicit authorized call to `updateVerificationTier(agent, newTier, validityPeriod)`.
+> In v1.2.0+, `registerAgent(string did, bytes32 publicKey, string metadataURI)` strictly enforces the Tier 0 (UNVERIFIED) initialization invariant specified by the ERC-8259 Draft merged in PR #2137. Verification tier upgrades require an explicit authorized call to `updateVerificationTier(agent, newTier, validityPeriod)`.
 >
 > Any project using `erc-8259` v1.1.0 or lower MUST upgrade to v1.2.1 immediately.
 
 ### Fixed
 - **NatSpec Parsing Error**: Resolved docstring tag parsing errors in `ERC8259Guard.sol` under strict `solc` compilers.
-- **Spec Parity**: Verified complete parity between `packages/erc8259/contracts/` and `ERCS/erc-8259.md` (upstream ERC-8259).
+- **Spec alignment**: Aligned `packages/erc8259/contracts/` with the upstream ERC-8259 Draft (`ERCS/erc-8259.md`, PRs #2137, #2139).
 
 ---
 
@@ -74,7 +101,7 @@ All notable changes to the `erc-8259` NPM package are documented here.
 - Reconciled `IAgentIdentityRegistry.sol` with upstream ERC-8259 (PR #2137, PR #2139).
 - Removed `verificationTier` parameter from `registerAgent()`.
 - Added `verificationExpiry` and `getEffectiveTier()`.
-- Added explicit normative requirement for `calculateTrustScore()` to use `getEffectiveTier()`.
+- Added explicit requirement in the ERC-8259 Draft for `calculateTrustScore()` to use `getEffectiveTier()`.
 - Fixed NatSpec comment syntax in `ERC8259Guard.sol`.
 
 ---
@@ -82,7 +109,7 @@ All notable changes to the `erc-8259` NPM package are documented here.
 ## [1.1.0] - 2026-11-02
 
 ### Added
-- Added incident lifecycle support in `IThreatRegistry.sol` (`IncidentStatus` enum, `retractAttack`, `resolveAttack`, `getIncidentSummary`) as ratified in PR #2138.
+- Added incident lifecycle support in `IThreatRegistry.sol` (`IncidentStatus` enum, `retractAttack`, `resolveAttack`, `getIncidentSummary`) as specified in the ERC-8259 Draft (PR #2138).
 
 ---
 

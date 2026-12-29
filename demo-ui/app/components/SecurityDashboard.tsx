@@ -45,7 +45,7 @@ export function SecurityDashboard() {
 
       <div className="panel p-0 overflow-hidden">
         <div className="panel-header">
-          <div className="panel-title">Imina-Na Vision Model Status</div>
+          <div className="panel-title">Imina-Na LoRA Adapter Status</div>
           <div className="panel-caption">Topology-based evaluation parameters</div>
         </div>
         <div className="p-6 grid grid-cols-2 md:grid-cols-4 gap-4 bg-[#0a0c21]/50">

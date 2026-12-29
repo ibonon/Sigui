@@ -13,6 +13,10 @@ pip install openclaw-skill-sigui
 
 ## Usage
 
+```bash
+export SIGUI_API_KEY="your_sigui_api_key"
+```
+
 ```python
 from openclaw_skill_sigui import SiguiSecuritySkill
 

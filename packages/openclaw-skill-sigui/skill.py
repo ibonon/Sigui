@@ -11,7 +11,7 @@ class SiguiSecuritySkill:
     """Pre-execution security audit skill for OpenClaw framework."""
 
     def __init__(self, api_key: str = None, endpoint: str = None):
-        self.api_key = api_key or os.getenv("SIGUI_API_KEY", "sigui_live_key_alpha")
+        self.api_key = api_key or os.getenv("SIGUI_API_KEY")
         self.endpoint = (endpoint or os.getenv("SIGUI_ENDPOINT", "http://127.0.0.1:8000")).rstrip("/")
 
     def audit_transaction(self, destination: str, amount_usdc: float = 0.0, chain: str = "ethereum") -> Dict[str, Any]:

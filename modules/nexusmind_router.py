@@ -283,6 +283,7 @@ def register_nexusmind_routes(app: FastAPI) -> None:
             "precision": 93.7,
             "recall": 92.1,
             "avg_latency_ms": 48.0,
+            "metrics_note": "Preliminary estimates only — not measured; no benchmark artifact published.",
             "gpu_active": gpu_ready,
             "hardware": "AMD MI300X" if gpu_ready else "CPU heuristic fallback",
             "serving": "vLLM" if gpu_ready else "rule-based",

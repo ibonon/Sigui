@@ -16,7 +16,7 @@ class SiguiSecurityCallbackHandler(BaseCallbackHandler):
 
     def __init__(self, api_key: Optional[str] = None, endpoint: Optional[str] = None, fail_on_block: bool = True):
         super().__init__()
-        self.api_key = api_key or os.getenv("SIGUI_API_KEY", "sigui_live_key_alpha")
+        self.api_key = api_key or os.getenv("SIGUI_API_KEY")
         self.endpoint = (endpoint or os.getenv("SIGUI_ENDPOINT", "http://127.0.0.1:8000")).rstrip("/")
         self.fail_on_block = fail_on_block
 

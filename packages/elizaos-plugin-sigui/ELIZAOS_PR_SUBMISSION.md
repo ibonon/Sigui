@@ -33,7 +33,7 @@ Traditional static audits cannot protect autonomous agents operating in dynamic,
 ### The Solution
 `plugin-sigui` acts as a sub-50ms pre-execution firewall:
 1. **Action `EVALUATE_TRANSACTION_SECURITY`**: Intercepts transfer, swap, or contract interaction intents.
-2. **Visual & Heuristic Audit**: Queries the Sigui Security Engine powered by fine-tuned vision models (Qwen2-VL-7B on AMD MI300X) trained on 1,000,000 transaction topologies.
+2. **Visual & Heuristic Audit**: Queries the Sigui Security Engine powered by the Imina-Na V2 LoRA adapter (Qwen2-VL-7B base); published training dataset: 1,000,000 examples.
 3. **ZK Validity Shield**: Verifies that benign transaction topologies do not leak private agent execution logic.
 4. **Provider `threatIntelProvider`**: Injects real-time decentralized threat intelligence directly into agent context.
 5. **Fail-Closed Safety**: Halts risky transactions with actionable security warnings.
@@ -43,9 +43,9 @@ Traditional static audits cannot protect autonomous agents operating in dynamic,
 ## Technical Specifications & Verification
 - **Peer Dependency**: `@elizaos/core: ^0.1.7`
 - **Build Formats**: Clean dual ESM/CJS build with full TypeScript definitions (`dist/index.js`, `dist/index.cjs`, `dist/index.d.ts`).
-- **Inference Latency**: Benchmarked at **35.3ms** on AMD MI300X ROCm hardware.
-- **Published Research**: [DOI: 10.5281/zenodo.20550562](https://doi.org/10.5281/zenodo.20550562)
-- **NPM Package**: [`sigui-elizaos-plugin@3.0.0`](https://www.npmjs.com/package/sigui-elizaos-plugin) (1,200+ downloads)
+- **Inference Latency**: **35.3ms** — preliminary, unmeasured estimate on AMD MI300X ROCm (not benchmarked; no benchmark artifact published).
+- **Zenodo Preprint (not peer-reviewed)**: [DOI: 10.5281/zenodo.20550562](https://doi.org/10.5281/zenodo.20550562)
+- **NPM Package**: [`sigui-elizaos-plugin@3.0.0`](https://www.npmjs.com/package/sigui-elizaos-plugin) (43 downloads in the last 30 days as of 2026-12-18; 293 cumulative since 2025-06-18)
 - **Dataset**: [HuggingFace: Ibonon/sigui-depin-1m](https://huggingface.co/datasets/Ibonon/sigui-depin-1m)
 
 ---

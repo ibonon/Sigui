@@ -21,11 +21,11 @@
 
 ## Solution Sigui
 
-### Protection en Temps Réel
-- **<50ms Response Time** - Détection et blocage instantanés
-- **96% Accuracy** - Précision éprouvée sur 10,000+ transactions
-- **Cross-Chain Protection** - Protection multi-blockchain
-- **Zero False Positives** - Algorithmes avancés de ML
+### Protection en Temps Réel (proposition)
+- **<50ms Response Time (cible)** - estimation préliminaire non mesurée ; aucun benchmark publié
+- **Précision** - objectif à mesurer ; aucune précision chiffrée n'est revendiquée
+- **Cross-Chain Protection** - protection multi-blockchain (conception)
+- **Faux positifs** - objectif de conception, non mesuré
 
 ### Intelligence Collective
 - **Threat Sharing** - Chaque attaque détectée protège tous les partenaires
@@ -137,9 +137,11 @@ contract CompoundSiguiAdapter {
 - [ ] Community education
 - [ ] Performance monitoring
 
-## KPIs de Succès
+## KPIs de Succès (objectifs de proposition, non mesurés)
 
-### Métriques de Sécurité
+Les valeurs ci-dessous sont des objectifs de proposition, et non des résultats mesurés ou garantis.
+
+### Métriques de Sécurité (objectifs, non mesurés)
 - **Zero successful attacks** sur les transactions protégées
 - **<0.1% false positive rate** pour éviter de bloquer les utilisateurs légitimes
 - **<50ms latency** ajoutée aux transactions

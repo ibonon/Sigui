@@ -326,8 +326,8 @@ class ThreatRegistryClient:
                 "total_usdc_protected_usdc": round(usdc6 / 1_000_000, 6),
                 "guaranty_fund6": fund6,
                 "note": (
-                    "Immutable onchain threat intelligence — "
-                    "every BLOCK decision permanently recorded by Sigui."
+                    "Onchain threat registry stats from the configured contract — "
+                    "BLOCK decisions are recorded on-chain only when registry persistence is enabled."
                 ),
             }
         except Exception as exc:

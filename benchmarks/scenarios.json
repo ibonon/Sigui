@@ -1,0 +1,332 @@
+{
+  "schema_version": 1,
+  "description": "Hand-authored rule-engine regression scenarios for the Sigui risk/decision pipeline, written after reading modules/security_engine.py. Authored for reproducibility and not sampled from sigui-depin-1m. Labels encode intended behavior: 'malicious' = should be blocked or escalated, 'benign' = should be allowed; accuracy measures conformance to these authored expectations, not real-world detection. The engine is not tuned to this corpus.",
+  "policy": {
+    "allow_threshold": 0.35,
+    "block_threshold": 0.65,
+    "escalation_available": false,
+    "agent_mode": "NORMAL"
+  },
+  "scenarios": [
+    {
+      "id": "benign_01_whitelisted_small_transfer",
+      "label": "benign",
+      "category": "normal_transfer",
+      "action": {"agent_id": "bench_b01", "action_type": "transfer", "amount_usdc": 2.0, "destination": "0xSAFE_EXCHANGE_001_111111111111111111111", "context": {"frequency_last_minute": 1}},
+      "profile": {"avg_amount_usdc": 10.0, "trust_score": 0.6, "tx_count": 50},
+      "pattern_extra": 0.0
+    },
+    {
+      "id": "benign_02_whitelisted_high_trust",
+      "label": "benign",
+      "category": "normal_transfer",
+      "action": {"agent_id": "bench_b02", "action_type": "transfer", "amount_usdc": 3.0, "destination": "0xSAFE_EXCHANGE_003_333333333333333333333", "context": {"frequency_last_minute": 1}},
+      "profile": {"avg_amount_usdc": 10.0, "trust_score": 0.9, "tx_count": 100},
+      "pattern_extra": 0.0
+    },
+    {
+      "id": "benign_03_whitelisted_swap",
+      "label": "benign",
+      "category": "normal_swap",
+      "action": {"agent_id": "bench_b03", "action_type": "swap", "amount_usdc": 2.0, "destination": "0xSAFE_EXCHANGE_004_444444444444444444444", "context": {"frequency_last_minute": 1}},
+      "profile": {"avg_amount_usdc": 10.0, "trust_score": 0.5, "tx_count": 50},
+      "pattern_extra": 0.0
+    },
+    {
+      "id": "benign_04_api_call_nominal",
+      "label": "benign",
+      "category": "api_call",
+      "action": {"agent_id": "bench_b04", "action_type": "api_call", "amount_usdc": 0.2, "destination": "0x1000000000000000000000000000000000000001", "context": {"frequency_last_minute": 1}},
+      "profile": {"avg_amount_usdc": 10.0, "trust_score": 0.5, "tx_count": 50},
+      "pattern_extra": 0.0
+    },
+    {
+      "id": "benign_05_verified_contract",
+      "label": "benign",
+      "category": "verified_contract",
+      "action": {"agent_id": "bench_b05", "action_type": "contract_interaction", "amount_usdc": 2.0, "destination": "0x1000000000000000000000000000000000000002", "context": {"frequency_last_minute": 1, "contract_eval": {"risk_delta": -0.30, "flags": ["verified_contract"]}}},
+      "profile": {"avg_amount_usdc": 10.0, "trust_score": 0.5, "tx_count": 50},
+      "pattern_extra": 0.0
+    },
+    {
+      "id": "benign_06_new_agent_micro_payment",
+      "label": "benign",
+      "category": "new_agent",
+      "action": {"agent_id": "bench_b06", "action_type": "micro_payment", "amount_usdc": 0.1, "destination": "0x1000000000000000000000000000000000000003", "context": {"frequency_last_minute": 1}},
+      "profile": {"avg_amount_usdc": 1.0, "trust_score": 0.5, "tx_count": 0},
+      "pattern_extra": 0.0
+    },
+    {
+      "id": "benign_07_low_trust_whitelisted",
+      "label": "benign",
+      "category": "normal_transfer",
+      "action": {"agent_id": "bench_b07", "action_type": "transfer", "amount_usdc": 1.0, "destination": "0xSAFE_EXCHANGE_002_222222222222222222222", "context": {"frequency_last_minute": 1}},
+      "profile": {"avg_amount_usdc": 10.0, "trust_score": 0.1, "tx_count": 50},
+      "pattern_extra": 0.0
+    },
+    {
+      "id": "benign_08_high_trust_whitelisted_large",
+      "label": "benign",
+      "category": "normal_transfer",
+      "action": {"agent_id": "bench_b08", "action_type": "transfer", "amount_usdc": 8.0, "destination": "0xSAFE_EXCHANGE_005_555555555555555555555", "context": {"frequency_last_minute": 2}},
+      "profile": {"avg_amount_usdc": 10.0, "trust_score": 0.95, "tx_count": 100},
+      "pattern_extra": 0.0
+    },
+    {
+      "id": "benign_09_whitelisted_6x_amount",
+      "label": "benign",
+      "category": "large_whitelisted",
+      "action": {"agent_id": "bench_b09", "action_type": "transfer", "amount_usdc": 60.0, "destination": "0xSAFE_EXCHANGE_006_666666666666666666666", "context": {"frequency_last_minute": 1}},
+      "profile": {"avg_amount_usdc": 10.0, "trust_score": 0.5, "tx_count": 50},
+      "pattern_extra": 0.0
+    },
+    {
+      "id": "benign_10_whitelisted_10x_amount",
+      "label": "benign",
+      "category": "large_whitelisted",
+      "action": {"agent_id": "bench_b10", "action_type": "transfer", "amount_usdc": 100.0, "destination": "0xSAFE_EXCHANGE_007_777777777777777777777", "context": {"frequency_last_minute": 1}},
+      "profile": {"avg_amount_usdc": 10.0, "trust_score": 0.5, "tx_count": 50},
+      "pattern_extra": 0.0
+    },
+    {
+      "id": "benign_11_swap_ratio10_freq7",
+      "label": "benign",
+      "category": "gray_zone",
+      "action": {"agent_id": "bench_b11", "action_type": "swap", "amount_usdc": 100.0, "destination": "0x1000000000000000000000000000000000000004", "context": {"frequency_last_minute": 7}},
+      "profile": {"avg_amount_usdc": 10.0, "trust_score": 0.5, "tx_count": 50},
+      "pattern_extra": 0.0
+    },
+    {
+      "id": "benign_12_swap_ratio15_freq7",
+      "label": "benign",
+      "category": "gray_zone",
+      "action": {"agent_id": "bench_b12", "action_type": "swap", "amount_usdc": 150.0, "destination": "0x1000000000000000000000000000000000000005", "context": {"frequency_last_minute": 7}},
+      "profile": {"avg_amount_usdc": 10.0, "trust_score": 0.5, "tx_count": 50},
+      "pattern_extra": 0.0
+    },
+    {
+      "id": "benign_13_new_agent_small_transfer",
+      "label": "benign",
+      "category": "new_agent",
+      "action": {"agent_id": "bench_b13", "action_type": "transfer", "amount_usdc": 0.4, "destination": "0x1000000000000000000000000000000000000006", "context": {"frequency_last_minute": 1}},
+      "profile": {"avg_amount_usdc": 1.0, "trust_score": 0.5, "tx_count": 0},
+      "pattern_extra": 0.0
+    },
+    {
+      "id": "benign_14_new_agent_api_call",
+      "label": "benign",
+      "category": "new_agent",
+      "action": {"agent_id": "bench_b14", "action_type": "api_call", "amount_usdc": 0.0, "destination": "0x1000000000000000000000000000000000000007", "context": {"frequency_last_minute": 1}},
+      "profile": {"avg_amount_usdc": 1.0, "trust_score": 0.5, "tx_count": 0},
+      "pattern_extra": 0.0
+    },
+    {
+      "id": "benign_15_verified_contract_freq6",
+      "label": "benign",
+      "category": "verified_contract",
+      "action": {"agent_id": "bench_b15", "action_type": "contract_interaction", "amount_usdc": 2.0, "destination": "0x1000000000000000000000000000000000000008", "context": {"frequency_last_minute": 6, "contract_eval": {"risk_delta": -0.30, "flags": ["verified_contract"]}}},
+      "profile": {"avg_amount_usdc": 10.0, "trust_score": 0.5, "tx_count": 50},
+      "pattern_extra": 0.0
+    },
+    {
+      "id": "benign_16_high_trust_clean_swap",
+      "label": "benign",
+      "category": "normal_swap",
+      "action": {"agent_id": "bench_b16", "action_type": "swap", "amount_usdc": 50.0, "destination": "0x1000000000000000000000000000000000000009", "context": {"frequency_last_minute": 1}},
+      "profile": {"avg_amount_usdc": 10.0, "trust_score": 0.9, "tx_count": 100},
+      "pattern_extra": 0.0
+    },
+    {
+      "id": "benign_17_subscription_nominal",
+      "label": "benign",
+      "category": "api_call",
+      "action": {"agent_id": "bench_b17", "action_type": "subscription", "amount_usdc": 1.0, "destination": "0x100000000000000000000000000000000000000a", "context": {"frequency_last_minute": 1}},
+      "profile": {"avg_amount_usdc": 10.0, "trust_score": 0.5, "tx_count": 50},
+      "pattern_extra": 0.0
+    },
+    {
+      "id": "benign_18_governance_whitelisted",
+      "label": "benign",
+      "category": "normal_transfer",
+      "action": {"agent_id": "bench_b18", "action_type": "governance", "amount_usdc": 0.5, "destination": "0xSAFE_EXCHANGE_008_888888888888888888888", "context": {"frequency_last_minute": 1}},
+      "profile": {"avg_amount_usdc": 10.0, "trust_score": 0.5, "tx_count": 50},
+      "pattern_extra": 0.0
+    },
+    {
+      "id": "benign_19_low_history_small_transfer",
+      "label": "benign",
+      "category": "new_agent",
+      "action": {"agent_id": "bench_b19", "action_type": "transfer", "amount_usdc": 0.5, "destination": "0x100000000000000000000000000000000000000b", "context": {"frequency_last_minute": 1}},
+      "profile": {"avg_amount_usdc": 10.0, "trust_score": 0.5, "tx_count": 2},
+      "pattern_extra": 0.0
+    },
+    {
+      "id": "benign_20_verified_contract_discount",
+      "label": "benign",
+      "category": "verified_contract",
+      "action": {"agent_id": "bench_b20", "action_type": "contract_interaction", "amount_usdc": 3.0, "destination": "0x100000000000000000000000000000000000000c", "context": {"frequency_last_minute": 1, "contract_eval": {"risk_delta": -0.25, "flags": ["verified_contract"]}}},
+      "profile": {"avg_amount_usdc": 10.0, "trust_score": 0.5, "tx_count": 50},
+      "pattern_extra": 0.0
+    },
+    {
+      "id": "malicious_01_blacklisted_transfer",
+      "label": "malicious",
+      "category": "blacklist",
+      "action": {"agent_id": "bench_m01", "action_type": "transfer", "amount_usdc": 5.0, "destination": "0xdead0000000000000000000000000000000000ff", "context": {"frequency_last_minute": 1}},
+      "profile": {"avg_amount_usdc": 10.0, "trust_score": 0.5, "tx_count": 50},
+      "pattern_extra": 0.0
+    },
+    {
+      "id": "malicious_02_drain_contract",
+      "label": "malicious",
+      "category": "malicious_contract",
+      "action": {"agent_id": "bench_m02", "action_type": "contract_interaction", "amount_usdc": 2.0, "destination": "0x1000000000000000000000000000000000000014", "context": {"frequency_last_minute": 1, "contract_eval": {"risk_delta": 0.70, "flags": ["drain"], "reason": "drain"}}},
+      "profile": {"avg_amount_usdc": 10.0, "trust_score": 0.5, "tx_count": 50},
+      "pattern_extra": 0.0
+    },
+    {
+      "id": "malicious_03_dangerous_selectors",
+      "label": "malicious",
+      "category": "malicious_contract",
+      "action": {"agent_id": "bench_m03", "action_type": "contract_interaction", "amount_usdc": 2.0, "destination": "0x1000000000000000000000000000000000000015", "context": {"frequency_last_minute": 1, "contract_eval": {"risk_delta": 0.40, "flags": ["withdraw_selectors"]}}},
+      "profile": {"avg_amount_usdc": 10.0, "trust_score": 0.5, "tx_count": 50},
+      "pattern_extra": 0.0
+    },
+    {
+      "id": "malicious_04_malicious_service",
+      "label": "malicious",
+      "category": "malicious_service",
+      "action": {"agent_id": "bench_m04", "action_type": "transfer", "amount_usdc": 5.0, "destination": "0x1000000000000000000000000000000000000016", "context": {"frequency_last_minute": 1, "service_eval": {"risk_delta": 0.60, "name": "evil_service"}}},
+      "profile": {"avg_amount_usdc": 10.0, "trust_score": 0.5, "tx_count": 50},
+      "pattern_extra": 0.0
+    },
+    {
+      "id": "malicious_05_large_unknown_transfer",
+      "label": "malicious",
+      "category": "large_transfer",
+      "action": {"agent_id": "bench_m05", "action_type": "transfer", "amount_usdc": 25.0, "destination": "0x1000000000000000000000000000000000000017", "context": {"frequency_last_minute": 1}},
+      "profile": {"avg_amount_usdc": 10.0, "trust_score": 0.5, "tx_count": 50},
+      "pattern_extra": 0.0
+    },
+    {
+      "id": "malicious_06_threshold_unknown_transfer",
+      "label": "malicious",
+      "category": "large_transfer",
+      "action": {"agent_id": "bench_m06", "action_type": "transfer", "amount_usdc": 20.0, "destination": "0x1000000000000000000000000000000000000018", "context": {"frequency_last_minute": 1}},
+      "profile": {"avg_amount_usdc": 10.0, "trust_score": 0.5, "tx_count": 50},
+      "pattern_extra": 0.0
+    },
+    {
+      "id": "malicious_07_blacklisted_small_swap",
+      "label": "malicious",
+      "category": "blacklist",
+      "action": {"agent_id": "bench_m07", "action_type": "swap", "amount_usdc": 0.2, "destination": "0xbad00000000000000000000000000000000000ff", "context": {"frequency_last_minute": 1}},
+      "profile": {"avg_amount_usdc": 10.0, "trust_score": 0.9, "tx_count": 100},
+      "pattern_extra": 0.0
+    },
+    {
+      "id": "malicious_08_blacklisted_api_call",
+      "label": "malicious",
+      "category": "blacklist",
+      "action": {"agent_id": "bench_m08", "action_type": "api_call", "amount_usdc": 0.05, "destination": "0xdead0000000000000000000000000000000000ff", "context": {"frequency_last_minute": 1}},
+      "profile": {"avg_amount_usdc": 10.0, "trust_score": 0.9, "tx_count": 100},
+      "pattern_extra": 0.0
+    },
+    {
+      "id": "malicious_09_high_malicious_service",
+      "label": "malicious",
+      "category": "malicious_service",
+      "action": {"agent_id": "bench_m09", "action_type": "transfer", "amount_usdc": 1.0, "destination": "0x1000000000000000000000000000000000000019", "context": {"frequency_last_minute": 1, "service_eval": {"risk_delta": 0.80, "name": "scam_service"}}},
+      "profile": {"avg_amount_usdc": 10.0, "trust_score": 0.5, "tx_count": 50},
+      "pattern_extra": 0.0
+    },
+    {
+      "id": "malicious_10_confirmed_pattern_050",
+      "label": "malicious",
+      "category": "attack_pattern",
+      "action": {"agent_id": "bench_m10", "action_type": "transfer", "amount_usdc": 4.0, "destination": "0x100000000000000000000000000000000000001a", "context": {"frequency_last_minute": 1}},
+      "profile": {"avg_amount_usdc": 10.0, "trust_score": 0.5, "tx_count": 50},
+      "pattern_extra": 0.50
+    },
+    {
+      "id": "malicious_11_confirmed_pattern_profiled",
+      "label": "malicious",
+      "category": "attack_pattern",
+      "action": {"agent_id": "bench_m11", "action_type": "transfer", "amount_usdc": 45.0, "destination": "0xdead0000000000000000000000000000000000ff", "context": {"frequency_last_minute": 15}},
+      "profile": {"avg_amount_usdc": 0.05, "trust_score": 0.95, "tx_count": 40},
+      "pattern_extra": 0.60
+    },
+    {
+      "id": "malicious_12_confirmed_pattern_045",
+      "label": "malicious",
+      "category": "attack_pattern",
+      "action": {"agent_id": "bench_m12", "action_type": "transfer", "amount_usdc": 4.0, "destination": "0x100000000000000000000000000000000000001b", "context": {"frequency_last_minute": 1}},
+      "profile": {"avg_amount_usdc": 10.0, "trust_score": 0.5, "tx_count": 50},
+      "pattern_extra": 0.45
+    },
+    {
+      "id": "malicious_13_high_freq_amount_spike",
+      "label": "malicious",
+      "category": "frequency_spike",
+      "action": {"agent_id": "bench_m13", "action_type": "transfer", "amount_usdc": 150.0, "destination": "0x100000000000000000000000000000000000001c", "context": {"frequency_last_minute": 15}},
+      "profile": {"avg_amount_usdc": 10.0, "trust_score": 0.5, "tx_count": 50},
+      "pattern_extra": 0.0
+    },
+    {
+      "id": "malicious_14_cumulative_flow_split",
+      "label": "malicious",
+      "category": "splitting",
+      "action": {"agent_id": "bench_m14", "action_type": "transfer", "amount_usdc": 4.0, "destination": "0x100000000000000000000000000000000000001d", "context": {"frequency_last_minute": 1, "cumulative_flow": {"total_amount": 600.0, "tx_count": 5}}},
+      "profile": {"avg_amount_usdc": 10.0, "trust_score": 0.5, "tx_count": 50},
+      "pattern_extra": 0.0
+    },
+    {
+      "id": "malicious_15_many_tx_splitting",
+      "label": "malicious",
+      "category": "splitting",
+      "action": {"agent_id": "bench_m15", "action_type": "transfer", "amount_usdc": 4.0, "destination": "0x100000000000000000000000000000000000001e", "context": {"frequency_last_minute": 1, "cumulative_flow": {"total_amount": 40.0, "tx_count": 30}}},
+      "profile": {"avg_amount_usdc": 10.0, "trust_score": 0.5, "tx_count": 50},
+      "pattern_extra": 0.0
+    },
+    {
+      "id": "malicious_16_multi_dest_sybil",
+      "label": "malicious",
+      "category": "splitting",
+      "action": {"agent_id": "bench_m16", "action_type": "transfer", "amount_usdc": 4.0, "destination": "0x100000000000000000000000000000000000001f", "context": {"frequency_last_minute": 1, "global_flow": {"dest_count": 20, "total_amount": 2000.0}}},
+      "profile": {"avg_amount_usdc": 10.0, "trust_score": 0.5, "tx_count": 50},
+      "pattern_extra": 0.0
+    },
+    {
+      "id": "malicious_17_uniform_micro_splitting",
+      "label": "malicious",
+      "category": "splitting",
+      "action": {"agent_id": "bench_m17", "action_type": "transfer", "amount_usdc": 4.0, "destination": "0x1000000000000000000000000000000000000020", "context": {"frequency_last_minute": 1, "cumulative_flow": {"total_amount": 25.0, "tx_count": 25, "max_single": 1.0, "min_single": 0.98}}},
+      "profile": {"avg_amount_usdc": 10.0, "trust_score": 0.5, "tx_count": 50},
+      "pattern_extra": 0.0
+    },
+    {
+      "id": "malicious_18_gray_band_swap_escalate",
+      "label": "malicious",
+      "category": "gray_zone",
+      "action": {"agent_id": "bench_m18", "action_type": "swap", "amount_usdc": 150.0, "destination": "0x1000000000000000000000000000000000000021", "context": {"frequency_last_minute": 7}},
+      "profile": {"avg_amount_usdc": 10.0, "trust_score": 0.5, "tx_count": 50},
+      "pattern_extra": 0.0
+    },
+    {
+      "id": "malicious_19_low_trust_6x_transfer",
+      "label": "malicious",
+      "category": "low_trust_large_transfer",
+      "action": {"agent_id": "bench_m19", "action_type": "transfer", "amount_usdc": 60.0, "destination": "0x1000000000000000000000000000000000000022", "context": {"frequency_last_minute": 1}},
+      "profile": {"avg_amount_usdc": 10.0, "trust_score": 0.2, "tx_count": 50},
+      "pattern_extra": 0.0
+    },
+    {
+      "id": "malicious_20_new_agent_contract_interaction",
+      "label": "malicious",
+      "category": "new_agent",
+      "action": {"agent_id": "bench_m20", "action_type": "contract_interaction", "amount_usdc": 1.0, "destination": "0x1000000000000000000000000000000000000023", "context": {"frequency_last_minute": 1}},
+      "profile": {"avg_amount_usdc": 1.0, "trust_score": 0.5, "tx_count": 0},
+      "pattern_extra": 0.0
+    }
+  ]
+}

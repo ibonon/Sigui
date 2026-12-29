@@ -19,14 +19,23 @@ from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from fastapi import Depends, Security
 from loguru import logger
 
+from config import settings
+
 # ── API v2 Bearer Auth ────────────────────────────────────────────────────────
-# Keys are loaded from SIGUI_API_KEYS env var (comma-separated) or a default dev key
-_API_KEYS: set[str] = set(
-    k.strip()
-    for k in os.environ.get("SIGUI_API_KEYS", "sigui-dev-key-2026").split(",")
-    if k.strip()
-)
+# Keys are loaded from SIGUI_API_KEYS (comma-separated) or SIGUI_API_KEY,
+# falling back to settings (which loads .env). No default key is provided.
 _bearer_scheme = HTTPBearer(auto_error=False)
+
+
+def _configured_api_keys() -> set[str]:
+    """Return the currently configured API keys (env takes precedence)."""
+    raw = (
+        os.environ.get("SIGUI_API_KEYS")
+        or os.environ.get("SIGUI_API_KEY")
+        or settings.sigui_api_keys
+    )
+    return {k.strip() for k in raw.split(",") if k.strip()}
+
 
 # Per-API-key rate limiting (100 req/min)
 _v2_rate_store: dict[str, list[float]] = _defaultdict(list)
@@ -48,7 +57,7 @@ def _check_v2_rate_limit(api_key: str) -> bool:
 def _get_api_key(credentials: Optional[HTTPAuthorizationCredentials] = Security(_bearer_scheme)) -> str:
     """Dependency: validate Bearer token and return the key."""
     token = credentials.credentials if credentials else None
-    if not token or token not in _API_KEYS:
+    if not token or token not in _configured_api_keys():
         raise HTTPException(
             status_code=401,
             detail={"error": "Invalid or missing API key", "hint": "Pass 'Authorization: Bearer <your-key>' header"},
@@ -71,7 +80,6 @@ from clients.threat_registry import (
     LAYER_SPLITTING,
     threat_registry,
 )
-from config import settings
 from ecosystem.orchestrator import ecosystem_orchestrator
 from governance import hogonat_client
 from modules.ai_engines import escalation_engine, policy_brain
@@ -1445,6 +1453,8 @@ def register_routes(app: FastAPI):
         if zk_requested:
             from modules.zk_sigui import zk_sigui as _zk
             # Build ERC-8259 agent state from live memory profile
+            # Internal agent_profile keys use snake_case and are mapped here to
+            # the ERC-8259 Draft circuit inputs (camelCase); they are not contract API names.
             _ap = agent_profile or {}
             import time as _time
             _zk_data = {
@@ -1493,11 +1503,11 @@ def register_routes(app: FastAPI):
     # ── API v2 — Threat Intel ─────────────────────────────────────────────────
 
     @app.get("/api/threat-intel", tags=["Security v2"])
-    async def get_threat_intel(limit: int = 50):
+    async def get_threat_intel(limit: int = 50, _api_key: str = Depends(_get_api_key)):
         """
         Returns patterns learned by the Sigui Feedback Loop.
         Each BLOCK where Imina Na detected a known attack pattern trains the system.
-        Free endpoint — no auth required.
+        Requires `Authorization: Bearer <api-key>` header (rate limited: 100 req/min per key).
         """
         try:
             from modules.feedback_loop import feedback_loop
@@ -1584,7 +1594,8 @@ def register_routes(app: FastAPI):
             "zk_proof": zk_proof,
             "zk_error": zk_error_sa,
             "inference_source": "gpu_imina_na",
-            "inference_time_ms": 35.3
+            "inference_time_ms": 35.3,
+            "inference_time_note": "35.3 ms is a preliminary, unmeasured estimate — not a benchmark result.",
         }
 
     @app.get("/api/dataset-stats", tags=["Security v2"])
@@ -1600,6 +1611,7 @@ def register_routes(app: FastAPI):
             "target_model": "Qwen2-VL-7B (Fine-tuned)",
             "hardware_target": "AMD Instinct MI300X GPU (192GB HBM3)",
             "inference_latency_benchmark_ms": 35.3,
-            "scan_capacity_per_sec": 4280
+            "scan_capacity_per_sec": 4280,
+            "metrics_note": "Latency (35.3 ms) and scan capacity (4280/s) are preliminary, unmeasured estimates — not benchmark results; no benchmark artifact published.",
         }
 

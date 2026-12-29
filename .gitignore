@@ -33,6 +33,8 @@ node_modules/
 EIPs/
 contracts/starknet/target/
 contracts/starknet/Scarb.lock
+contracts/aptos/build/
+contracts/aptos/.aptos/
 circuits/node_modules/
 circuits/pot10_0000.ptau
 circuits/pot10_0001.ptau

@@ -58,10 +58,26 @@ contract SpecCompliantRegistryFixture is IAgentIdentityRegistry {
         return didToAddress[did];
     }
 
+    function registerAgentFor(
+        address,
+        string calldata,
+        bytes32,
+        string calldata,
+        bytes calldata
+    ) external payable override returns (uint256) {
+        revert("not implemented in fixture");
+    }
+
     /// @dev Admin deactivation function (simulating deactivation of rogue/compromised agent)
-    function deactivateAgent(address agent) external onlyAuthority {
+    function deactivateAgent(address agent) external override onlyAuthority {
         require(identities[agent].registrationTime > 0, "agent not found");
         identities[agent].isActive = false;
+        identities[agent].lastUpdate = block.timestamp;
+    }
+
+    function reactivateAgent(address agent) external override onlyAuthority {
+        require(identities[agent].registrationTime > 0, "agent not found");
+        identities[agent].isActive = true;
         identities[agent].lastUpdate = block.timestamp;
     }
 

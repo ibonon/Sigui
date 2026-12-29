@@ -21,13 +21,13 @@ vllm_image = (
     # .env({"HF_TOKEN": "your_hf_token_here"}) 
 )
 
-# 1. Define the deployment model and configuration
-MODEL_NAME = "Ibonon/Imina-Na-V2" # Assuming you've uploaded it here!
-
-# For Qwen2-VL-7B-Instruct with LoRA, it's generally best to load the base model 
-# and the LoRA adapter if using standard transformers, but vLLM has specific LoRA support.
-# If you uploaded a MERGED model to Ibonon/Imina-Na-V2, it's much easier for vLLM.
-# Assuming Ibonon/Imina-Na-V2 is a merged model or a base model that vLLM can load directly.
+# 1. Define the deployment configuration
+# NOTE: Ibonon/imina_na_v2_lora is a LoRA adapter, not a merged/full model.
+# Its adapter_config.json declares the base model:
+BASE_MODEL_NAME = "unsloth/qwen2-vl-7b-instruct-unsloth-bnb-4bit"
+# WARNING: this script was written assuming a merged model and is not verified
+# to serve the LoRA adapter as-is with vLLM.
+MODEL_NAME = "Ibonon/imina_na_v2_lora"
 
 class VisionRequest(BaseModel):
     action: Dict[str, Any]
@@ -91,7 +91,7 @@ def evaluate(request: Dict):
     
     Expected input format matches the OpenAI Chat Completions API roughly:
     {
-        "model": "Ibonon/Imina-Na-V2",
+        "model": "Ibonon/imina_na_v2_lora",
         "temperature": 0.0,
         "response_format": {"type": "json_object"},
         "messages": [
@@ -146,8 +146,9 @@ def test_local():
 
 """
 HOW TO DEPLOY:
-1. Ensure your model is uploaded to HuggingFace at 'Ibonon/Imina-Na-V2'.
-   (Ideally, a merged weights version for easiest vLLM loading).
+1. Ibonon/imina_na_v2_lora is a LoRA adapter (not a merged model); base model
+   per adapter_config.json: unsloth/qwen2-vl-7b-instruct-unsloth-bnb-4bit.
+   This script is not verified for adapter serving with vLLM.
 2. Run: `modal setup` (if you haven't authenticated)
 3. Run: `modal deploy serve_imina_na.py`
 

@@ -6,11 +6,11 @@
 #         getIncidentSummary, activeIncidentCount, IncidentStatus enum) and uses
 #         non-standard method signatures.
 #
-#         The canonical reference implementation for ERC-8259 is Solidity:
+#         The reference implementation for the ERC-8259 Draft is Solidity:
 #           - packages/erc8259/contracts/IThreatRegistry.sol
 #           - assets/erc-8259/
 #
-#         Redeployment tracking: https://github.com/ibonon/Sigui/issues/2
+#         No compliant redeployment has been executed yet.
 # @license MIT
 
 # ── Constants ──────────────────────────────────────────────────────────────────

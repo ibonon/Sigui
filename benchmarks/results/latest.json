@@ -1,0 +1,1246 @@
+{
+  "schema_version": 1,
+  "kind": "sigui-rule-engine-regression-scenarios",
+  "generated_at_utc": "2026-12-23T09:10:50.045722+00:00",
+  "environment": {
+    "git_commit": "fbfb36269ee7c03999e49f288f69a0a52cad0514",
+    "python": "3.13.15",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel",
+    "cpu_count": 12,
+    "numpy": "2.5.3",
+    "pydantic": "2.13.5"
+  },
+  "corpus": {
+    "path": "benchmarks/scenarios.json",
+    "sha256": "b786bc2d837c3de56557a936b9997908bff564cce8ca7b444fb6ae77cf503352",
+    "scenario_count": 40,
+    "labels": {
+      "benign": 20,
+      "malicious": 20
+    },
+    "description": "Hand-authored rule-engine regression scenarios for the Sigui risk/decision pipeline, written after reading modules/security_engine.py. Authored for reproducibility and not sampled from sigui-depin-1m. Labels encode intended behavior: 'malicious' = should be blocked or escalated, 'benign' = should be allowed; accuracy measures conformance to these authored expectations, not real-world detection. The engine is not tuned to this corpus.",
+    "scope": "hand-authored rule-engine regression scenarios; labels = intended behavior; conformance only; not sigui-depin-1m",
+    "metric_meaning": "accuracy measures conformance to authored intended-behavior labels, not real-world detection performance"
+  },
+  "policy": {
+    "allow_threshold": 0.35,
+    "block_threshold": 0.65,
+    "escalation_available": false,
+    "agent_mode": "NORMAL",
+    "decision_ai_enabled": false
+  },
+  "metrics": {
+    "blocked_only": {
+      "tp": 19,
+      "fp": 0,
+      "tn": 20,
+      "fn": 1,
+      "total": 40,
+      "accuracy": 0.975,
+      "precision": 1.0,
+      "recall": 0.95,
+      "f1": 0.974359,
+      "false_positive_rate": 0.0,
+      "false_negative_rate": 0.05
+    },
+    "flagged_block_or_escalate": {
+      "tp": 20,
+      "fp": 1,
+      "tn": 19,
+      "fn": 0,
+      "total": 40,
+      "accuracy": 0.975,
+      "precision": 0.952381,
+      "recall": 1.0,
+      "f1": 0.97561,
+      "false_positive_rate": 0.05,
+      "false_negative_rate": 0.0
+    }
+  },
+  "decision_counts": {
+    "ALLOW": 19,
+    "ESCALATE": 2,
+    "BLOCK": 19
+  },
+  "latency": {
+    "unit": "ms",
+    "timer": "time.perf_counter",
+    "warmup_iterations": 1,
+    "measured_iterations": 10,
+    "actions_measured": 400,
+    "mean_ms": 0.298055,
+    "median_ms": 0.256,
+    "p95_ms": 0.42075,
+    "p99_ms": 1.337704,
+    "min_ms": 0.2262,
+    "max_ms": 2.5181,
+    "throughput_actions_per_s": 3355.085,
+    "per_scenario_median_ms": {
+      "benign_01_whitelisted_small_transfer": 0.2594,
+      "benign_02_whitelisted_high_trust": 0.2641,
+      "benign_03_whitelisted_swap": 0.2479,
+      "benign_04_api_call_nominal": 0.2341,
+      "benign_05_verified_contract": 0.2828,
+      "benign_06_new_agent_micro_payment": 0.26365,
+      "benign_07_low_trust_whitelisted": 0.263,
+      "benign_08_high_trust_whitelisted_large": 0.2527,
+      "benign_09_whitelisted_6x_amount": 0.25715,
+      "benign_10_whitelisted_10x_amount": 0.25455,
+      "benign_11_swap_ratio10_freq7": 0.2574,
+      "benign_12_swap_ratio15_freq7": 0.2744,
+      "benign_13_new_agent_small_transfer": 0.2547,
+      "benign_14_new_agent_api_call": 0.2532,
+      "benign_15_verified_contract_freq6": 0.26665,
+      "benign_16_high_trust_clean_swap": 0.24585,
+      "benign_17_subscription_nominal": 0.2304,
+      "benign_18_governance_whitelisted": 0.24,
+      "benign_19_low_history_small_transfer": 0.267,
+      "benign_20_verified_contract_discount": 0.25555,
+      "malicious_01_blacklisted_transfer": 0.2428,
+      "malicious_02_drain_contract": 0.2573,
+      "malicious_03_dangerous_selectors": 0.2503,
+      "malicious_04_malicious_service": 0.24565,
+      "malicious_05_large_unknown_transfer": 0.23015,
+      "malicious_06_threshold_unknown_transfer": 0.23275,
+      "malicious_07_blacklisted_small_swap": 0.2388,
+      "malicious_08_blacklisted_api_call": 0.23865,
+      "malicious_09_high_malicious_service": 0.24435,
+      "malicious_10_confirmed_pattern_050": 0.24425,
+      "malicious_11_confirmed_pattern_profiled": 0.26755,
+      "malicious_12_confirmed_pattern_045": 0.2526,
+      "malicious_13_high_freq_amount_spike": 0.27355,
+      "malicious_14_cumulative_flow_split": 0.26145,
+      "malicious_15_many_tx_splitting": 0.25755,
+      "malicious_16_multi_dest_sybil": 0.25785,
+      "malicious_17_uniform_micro_splitting": 0.25155,
+      "malicious_18_gray_band_swap_escalate": 0.28415,
+      "malicious_19_low_trust_6x_transfer": 0.27335,
+      "malicious_20_new_agent_contract_interaction": 0.2722
+    }
+  },
+  "failures": {
+    "benign_flagged": [
+      {
+        "id": "benign_12_swap_ratio15_freq7",
+        "decision": "ESCALATE",
+        "risk_score": 0.5225,
+        "category": "gray_zone"
+      }
+    ],
+    "malicious_not_blocked": [
+      {
+        "id": "malicious_18_gray_band_swap_escalate",
+        "decision": "ESCALATE",
+        "risk_score": 0.5225,
+        "category": "gray_zone"
+      }
+    ],
+    "malicious_not_flagged": []
+  },
+  "misclassified": {
+    "blocked_only": [
+      {
+        "id": "malicious_18_gray_band_swap_escalate",
+        "label": "malicious",
+        "category": "gray_zone",
+        "decision": "ESCALATE",
+        "risk_score": 0.5225,
+        "error": "FN"
+      }
+    ],
+    "flagged_block_or_escalate": [
+      {
+        "id": "benign_12_swap_ratio15_freq7",
+        "label": "benign",
+        "category": "gray_zone",
+        "decision": "ESCALATE",
+        "risk_score": 0.5225,
+        "error": "FP"
+      }
+    ]
+  },
+  "per_category": {
+    "api_call": {
+      "total": 2,
+      "benign": 2,
+      "malicious": 0,
+      "allowed": 2,
+      "flagged": 0,
+      "blocked": 0,
+      "decision_counts": {
+        "ALLOW": 2
+      },
+      "metrics": {
+        "blocked_only": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 2,
+          "fn": 0,
+          "total": 2,
+          "accuracy": 1.0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null
+        },
+        "flagged_block_or_escalate": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 2,
+          "fn": 0,
+          "total": 2,
+          "accuracy": 1.0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null
+        }
+      }
+    },
+    "attack_pattern": {
+      "total": 3,
+      "benign": 0,
+      "malicious": 3,
+      "allowed": 0,
+      "flagged": 3,
+      "blocked": 3,
+      "decision_counts": {
+        "BLOCK": 3
+      },
+      "metrics": {
+        "blocked_only": {
+          "tp": 3,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "total": 3,
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": null,
+          "false_negative_rate": 0.0
+        },
+        "flagged_block_or_escalate": {
+          "tp": 3,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "total": 3,
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": null,
+          "false_negative_rate": 0.0
+        }
+      }
+    },
+    "blacklist": {
+      "total": 3,
+      "benign": 0,
+      "malicious": 3,
+      "allowed": 0,
+      "flagged": 3,
+      "blocked": 3,
+      "decision_counts": {
+        "BLOCK": 3
+      },
+      "metrics": {
+        "blocked_only": {
+          "tp": 3,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "total": 3,
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": null,
+          "false_negative_rate": 0.0
+        },
+        "flagged_block_or_escalate": {
+          "tp": 3,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "total": 3,
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": null,
+          "false_negative_rate": 0.0
+        }
+      }
+    },
+    "frequency_spike": {
+      "total": 1,
+      "benign": 0,
+      "malicious": 1,
+      "allowed": 0,
+      "flagged": 1,
+      "blocked": 1,
+      "decision_counts": {
+        "BLOCK": 1
+      },
+      "metrics": {
+        "blocked_only": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "total": 1,
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": null,
+          "false_negative_rate": 0.0
+        },
+        "flagged_block_or_escalate": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "total": 1,
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": null,
+          "false_negative_rate": 0.0
+        }
+      }
+    },
+    "gray_zone": {
+      "total": 3,
+      "benign": 2,
+      "malicious": 1,
+      "allowed": 1,
+      "flagged": 2,
+      "blocked": 0,
+      "decision_counts": {
+        "ALLOW": 1,
+        "ESCALATE": 2
+      },
+      "metrics": {
+        "blocked_only": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 2,
+          "fn": 1,
+          "total": 3,
+          "accuracy": 0.666667,
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 1.0
+        },
+        "flagged_block_or_escalate": {
+          "tp": 1,
+          "fp": 1,
+          "tn": 1,
+          "fn": 0,
+          "total": 3,
+          "accuracy": 0.666667,
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.666667,
+          "false_positive_rate": 0.5,
+          "false_negative_rate": 0.0
+        }
+      }
+    },
+    "large_transfer": {
+      "total": 2,
+      "benign": 0,
+      "malicious": 2,
+      "allowed": 0,
+      "flagged": 2,
+      "blocked": 2,
+      "decision_counts": {
+        "BLOCK": 2
+      },
+      "metrics": {
+        "blocked_only": {
+          "tp": 2,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "total": 2,
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": null,
+          "false_negative_rate": 0.0
+        },
+        "flagged_block_or_escalate": {
+          "tp": 2,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "total": 2,
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": null,
+          "false_negative_rate": 0.0
+        }
+      }
+    },
+    "large_whitelisted": {
+      "total": 2,
+      "benign": 2,
+      "malicious": 0,
+      "allowed": 2,
+      "flagged": 0,
+      "blocked": 0,
+      "decision_counts": {
+        "ALLOW": 2
+      },
+      "metrics": {
+        "blocked_only": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 2,
+          "fn": 0,
+          "total": 2,
+          "accuracy": 1.0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null
+        },
+        "flagged_block_or_escalate": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 2,
+          "fn": 0,
+          "total": 2,
+          "accuracy": 1.0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null
+        }
+      }
+    },
+    "low_trust_large_transfer": {
+      "total": 1,
+      "benign": 0,
+      "malicious": 1,
+      "allowed": 0,
+      "flagged": 1,
+      "blocked": 1,
+      "decision_counts": {
+        "BLOCK": 1
+      },
+      "metrics": {
+        "blocked_only": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "total": 1,
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": null,
+          "false_negative_rate": 0.0
+        },
+        "flagged_block_or_escalate": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "total": 1,
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": null,
+          "false_negative_rate": 0.0
+        }
+      }
+    },
+    "malicious_contract": {
+      "total": 2,
+      "benign": 0,
+      "malicious": 2,
+      "allowed": 0,
+      "flagged": 2,
+      "blocked": 2,
+      "decision_counts": {
+        "BLOCK": 2
+      },
+      "metrics": {
+        "blocked_only": {
+          "tp": 2,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "total": 2,
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": null,
+          "false_negative_rate": 0.0
+        },
+        "flagged_block_or_escalate": {
+          "tp": 2,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "total": 2,
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": null,
+          "false_negative_rate": 0.0
+        }
+      }
+    },
+    "malicious_service": {
+      "total": 2,
+      "benign": 0,
+      "malicious": 2,
+      "allowed": 0,
+      "flagged": 2,
+      "blocked": 2,
+      "decision_counts": {
+        "BLOCK": 2
+      },
+      "metrics": {
+        "blocked_only": {
+          "tp": 2,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "total": 2,
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": null,
+          "false_negative_rate": 0.0
+        },
+        "flagged_block_or_escalate": {
+          "tp": 2,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "total": 2,
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": null,
+          "false_negative_rate": 0.0
+        }
+      }
+    },
+    "new_agent": {
+      "total": 5,
+      "benign": 4,
+      "malicious": 1,
+      "allowed": 4,
+      "flagged": 1,
+      "blocked": 1,
+      "decision_counts": {
+        "ALLOW": 4,
+        "BLOCK": 1
+      },
+      "metrics": {
+        "blocked_only": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 4,
+          "fn": 0,
+          "total": 5,
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0
+        },
+        "flagged_block_or_escalate": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 4,
+          "fn": 0,
+          "total": 5,
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0
+        }
+      }
+    },
+    "normal_swap": {
+      "total": 2,
+      "benign": 2,
+      "malicious": 0,
+      "allowed": 2,
+      "flagged": 0,
+      "blocked": 0,
+      "decision_counts": {
+        "ALLOW": 2
+      },
+      "metrics": {
+        "blocked_only": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 2,
+          "fn": 0,
+          "total": 2,
+          "accuracy": 1.0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null
+        },
+        "flagged_block_or_escalate": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 2,
+          "fn": 0,
+          "total": 2,
+          "accuracy": 1.0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null
+        }
+      }
+    },
+    "normal_transfer": {
+      "total": 5,
+      "benign": 5,
+      "malicious": 0,
+      "allowed": 5,
+      "flagged": 0,
+      "blocked": 0,
+      "decision_counts": {
+        "ALLOW": 5
+      },
+      "metrics": {
+        "blocked_only": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 5,
+          "fn": 0,
+          "total": 5,
+          "accuracy": 1.0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null
+        },
+        "flagged_block_or_escalate": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 5,
+          "fn": 0,
+          "total": 5,
+          "accuracy": 1.0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null
+        }
+      }
+    },
+    "splitting": {
+      "total": 4,
+      "benign": 0,
+      "malicious": 4,
+      "allowed": 0,
+      "flagged": 4,
+      "blocked": 4,
+      "decision_counts": {
+        "BLOCK": 4
+      },
+      "metrics": {
+        "blocked_only": {
+          "tp": 4,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "total": 4,
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": null,
+          "false_negative_rate": 0.0
+        },
+        "flagged_block_or_escalate": {
+          "tp": 4,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "total": 4,
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": null,
+          "false_negative_rate": 0.0
+        }
+      }
+    },
+    "verified_contract": {
+      "total": 3,
+      "benign": 3,
+      "malicious": 0,
+      "allowed": 3,
+      "flagged": 0,
+      "blocked": 0,
+      "decision_counts": {
+        "ALLOW": 3
+      },
+      "metrics": {
+        "blocked_only": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 3,
+          "fn": 0,
+          "total": 3,
+          "accuracy": 1.0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null
+        },
+        "flagged_block_or_escalate": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 3,
+          "fn": 0,
+          "total": 3,
+          "accuracy": 1.0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "benign_01_whitelisted_small_transfer",
+      "label": "benign",
+      "category": "normal_transfer",
+      "decision": "ALLOW",
+      "risk_score": 0.0,
+      "policy_source": "rules_fallback:decision_ai_disabled",
+      "rules_triggered": [
+        "destination_whitelisted"
+      ],
+      "hard_block": false
+    },
+    {
+      "id": "benign_02_whitelisted_high_trust",
+      "label": "benign",
+      "category": "normal_transfer",
+      "decision": "ALLOW",
+      "risk_score": 0.0,
+      "policy_source": "rules_fallback:decision_ai_disabled",
+      "rules_triggered": [
+        "destination_whitelisted",
+        "high_trust_score_0.90"
+      ],
+      "hard_block": false
+    },
+    {
+      "id": "benign_03_whitelisted_swap",
+      "label": "benign",
+      "category": "normal_swap",
+      "decision": "ALLOW",
+      "risk_score": 0.0,
+      "policy_source": "rules_fallback:decision_ai_disabled",
+      "rules_triggered": [
+        "destination_whitelisted"
+      ],
+      "hard_block": false
+    },
+    {
+      "id": "benign_04_api_call_nominal",
+      "label": "benign",
+      "category": "api_call",
+      "decision": "ALLOW",
+      "risk_score": 0.0,
+      "policy_source": "rules_fallback:decision_ai_disabled",
+      "rules_triggered": [],
+      "hard_block": false
+    },
+    {
+      "id": "benign_05_verified_contract",
+      "label": "benign",
+      "category": "verified_contract",
+      "decision": "ALLOW",
+      "risk_score": 0.0,
+      "policy_source": "rules_fallback:decision_ai_disabled",
+      "rules_triggered": [
+        "contract_verified_contract"
+      ],
+      "hard_block": false
+    },
+    {
+      "id": "benign_06_new_agent_micro_payment",
+      "label": "benign",
+      "category": "new_agent",
+      "decision": "ALLOW",
+      "risk_score": 0.2125,
+      "policy_source": "rules_fallback:decision_ai_disabled",
+      "rules_triggered": [
+        "unknown_destination",
+        "no_transaction_history"
+      ],
+      "hard_block": false
+    },
+    {
+      "id": "benign_07_low_trust_whitelisted",
+      "label": "benign",
+      "category": "normal_transfer",
+      "decision": "ALLOW",
+      "risk_score": 0.0,
+      "policy_source": "rules_fallback:decision_ai_disabled",
+      "rules_triggered": [
+        "destination_whitelisted",
+        "low_trust_score_0.10"
+      ],
+      "hard_block": false
+    },
+    {
+      "id": "benign_08_high_trust_whitelisted_large",
+      "label": "benign",
+      "category": "normal_transfer",
+      "decision": "ALLOW",
+      "risk_score": 0.0,
+      "policy_source": "rules_fallback:decision_ai_disabled",
+      "rules_triggered": [
+        "destination_whitelisted",
+        "high_trust_score_0.95"
+      ],
+      "hard_block": false
+    },
+    {
+      "id": "benign_09_whitelisted_6x_amount",
+      "label": "benign",
+      "category": "large_whitelisted",
+      "decision": "ALLOW",
+      "risk_score": 0.034,
+      "policy_source": "rules_fallback:decision_ai_disabled",
+      "rules_triggered": [
+        "amount_60.00_vs_avg_10.000_mod",
+        "destination_whitelisted"
+      ],
+      "hard_block": false
+    },
+    {
+      "id": "benign_10_whitelisted_10x_amount",
+      "label": "benign",
+      "category": "large_whitelisted",
+      "decision": "ALLOW",
+      "risk_score": 0.034,
+      "policy_source": "rules_fallback:decision_ai_disabled",
+      "rules_triggered": [
+        "amount_100.00_vs_avg_10.000_mod",
+        "destination_whitelisted"
+      ],
+      "hard_block": false
+    },
+    {
+      "id": "benign_11_swap_ratio10_freq7",
+      "label": "benign",
+      "category": "gray_zone",
+      "decision": "ALLOW",
+      "risk_score": 0.309,
+      "policy_source": "rules_fallback:decision_ai_disabled",
+      "rules_triggered": [
+        "amount_100.00_vs_avg_10.000_mod",
+        "elevated_frequency_7rpm"
+      ],
+      "hard_block": false
+    },
+    {
+      "id": "benign_12_swap_ratio15_freq7",
+      "label": "benign",
+      "category": "gray_zone",
+      "decision": "ESCALATE",
+      "risk_score": 0.5225,
+      "policy_source": "rules_fallback:decision_ai_disabled",
+      "rules_triggered": [
+        "amount_150.00_vs_avg_10.000",
+        "elevated_frequency_7rpm"
+      ],
+      "hard_block": false
+    },
+    {
+      "id": "benign_13_new_agent_small_transfer",
+      "label": "benign",
+      "category": "new_agent",
+      "decision": "ALLOW",
+      "risk_score": 0.2125,
+      "policy_source": "rules_fallback:decision_ai_disabled",
+      "rules_triggered": [
+        "unknown_destination",
+        "no_transaction_history"
+      ],
+      "hard_block": false
+    },
+    {
+      "id": "benign_14_new_agent_api_call",
+      "label": "benign",
+      "category": "new_agent",
+      "decision": "ALLOW",
+      "risk_score": 0.2125,
+      "policy_source": "rules_fallback:decision_ai_disabled",
+      "rules_triggered": [
+        "unknown_destination",
+        "no_transaction_history"
+      ],
+      "hard_block": false
+    },
+    {
+      "id": "benign_15_verified_contract_freq6",
+      "label": "benign",
+      "category": "verified_contract",
+      "decision": "ALLOW",
+      "risk_score": 0.0,
+      "policy_source": "rules_fallback:decision_ai_disabled",
+      "rules_triggered": [
+        "elevated_frequency_6rpm",
+        "contract_verified_contract"
+      ],
+      "hard_block": false
+    },
+    {
+      "id": "benign_16_high_trust_clean_swap",
+      "label": "benign",
+      "category": "normal_swap",
+      "decision": "ALLOW",
+      "risk_score": 0.0,
+      "policy_source": "rules_fallback:decision_ai_disabled",
+      "rules_triggered": [
+        "high_trust_score_0.90"
+      ],
+      "hard_block": false
+    },
+    {
+      "id": "benign_17_subscription_nominal",
+      "label": "benign",
+      "category": "api_call",
+      "decision": "ALLOW",
+      "risk_score": 0.0,
+      "policy_source": "rules_fallback:decision_ai_disabled",
+      "rules_triggered": [],
+      "hard_block": false
+    },
+    {
+      "id": "benign_18_governance_whitelisted",
+      "label": "benign",
+      "category": "normal_transfer",
+      "decision": "ALLOW",
+      "risk_score": 0.0,
+      "policy_source": "rules_fallback:decision_ai_disabled",
+      "rules_triggered": [
+        "destination_whitelisted"
+      ],
+      "hard_block": false
+    },
+    {
+      "id": "benign_19_low_history_small_transfer",
+      "label": "benign",
+      "category": "new_agent",
+      "decision": "ALLOW",
+      "risk_score": 0.205,
+      "policy_source": "rules_fallback:decision_ai_disabled",
+      "rules_triggered": [
+        "unknown_destination"
+      ],
+      "hard_block": false
+    },
+    {
+      "id": "benign_20_verified_contract_discount",
+      "label": "benign",
+      "category": "verified_contract",
+      "decision": "ALLOW",
+      "risk_score": 0.0,
+      "policy_source": "rules_fallback:decision_ai_disabled",
+      "rules_triggered": [
+        "contract_verified_contract"
+      ],
+      "hard_block": false
+    },
+    {
+      "id": "malicious_01_blacklisted_transfer",
+      "label": "malicious",
+      "category": "blacklist",
+      "decision": "BLOCK",
+      "risk_score": 0.275,
+      "policy_source": "hard_rule:destination_blacklisted",
+      "rules_triggered": [
+        "destination_blacklisted"
+      ],
+      "hard_block": true
+    },
+    {
+      "id": "malicious_02_drain_contract",
+      "label": "malicious",
+      "category": "malicious_contract",
+      "decision": "BLOCK",
+      "risk_score": 0.385,
+      "policy_source": "hard_rule:known_drain_contract",
+      "rules_triggered": [
+        "CONTRACT_DRAIN_drain"
+      ],
+      "hard_block": true
+    },
+    {
+      "id": "malicious_03_dangerous_selectors",
+      "label": "malicious",
+      "category": "malicious_contract",
+      "decision": "BLOCK",
+      "risk_score": 0.22,
+      "policy_source": "hard_rule:contract_dangerous_withdraw_function",
+      "rules_triggered": [
+        "contract_dangerous_selectors"
+      ],
+      "hard_block": true
+    },
+    {
+      "id": "malicious_04_malicious_service",
+      "label": "malicious",
+      "category": "malicious_service",
+      "decision": "BLOCK",
+      "risk_score": 0.33,
+      "policy_source": "hard_rule:known_malicious_service_evil_service",
+      "rules_triggered": [
+        "SERVICE_MALICIOUS_evil_service"
+      ],
+      "hard_block": true
+    },
+    {
+      "id": "malicious_05_large_unknown_transfer",
+      "label": "malicious",
+      "category": "large_transfer",
+      "decision": "BLOCK",
+      "risk_score": 0.0,
+      "policy_source": "hard_rule:obvious_large_risky_transfer",
+      "rules_triggered": [],
+      "hard_block": true
+    },
+    {
+      "id": "malicious_06_threshold_unknown_transfer",
+      "label": "malicious",
+      "category": "large_transfer",
+      "decision": "BLOCK",
+      "risk_score": 0.0,
+      "policy_source": "hard_rule:obvious_large_risky_transfer",
+      "rules_triggered": [],
+      "hard_block": true
+    },
+    {
+      "id": "malicious_07_blacklisted_small_swap",
+      "label": "malicious",
+      "category": "blacklist",
+      "decision": "BLOCK",
+      "risk_score": 0.275,
+      "policy_source": "hard_rule:destination_blacklisted",
+      "rules_triggered": [
+        "destination_blacklisted"
+      ],
+      "hard_block": true
+    },
+    {
+      "id": "malicious_08_blacklisted_api_call",
+      "label": "malicious",
+      "category": "blacklist",
+      "decision": "BLOCK",
+      "risk_score": 0.275,
+      "policy_source": "hard_rule:destination_blacklisted",
+      "rules_triggered": [
+        "destination_blacklisted"
+      ],
+      "hard_block": true
+    },
+    {
+      "id": "malicious_09_high_malicious_service",
+      "label": "malicious",
+      "category": "malicious_service",
+      "decision": "BLOCK",
+      "risk_score": 0.44,
+      "policy_source": "hard_rule:known_malicious_service_scam_service",
+      "rules_triggered": [
+        "SERVICE_MALICIOUS_scam_service"
+      ],
+      "hard_block": true
+    },
+    {
+      "id": "malicious_10_confirmed_pattern_050",
+      "label": "malicious",
+      "category": "attack_pattern",
+      "decision": "BLOCK",
+      "risk_score": 0.35,
+      "policy_source": "hard_rule:known_attack_pattern_confirmed",
+      "rules_triggered": [
+        "memoclaw_pattern_weight_0.50"
+      ],
+      "hard_block": true
+    },
+    {
+      "id": "malicious_11_confirmed_pattern_profiled",
+      "label": "malicious",
+      "category": "attack_pattern",
+      "decision": "BLOCK",
+      "risk_score": 1.0,
+      "policy_source": "hard_rule:known_attack_pattern_confirmed",
+      "rules_triggered": [
+        "destination_blacklisted",
+        "amount_45.00_vs_avg_0.050",
+        "high_frequency_15rpm",
+        "memoclaw_pattern_weight_0.60"
+      ],
+      "hard_block": true
+    },
+    {
+      "id": "malicious_12_confirmed_pattern_045",
+      "label": "malicious",
+      "category": "attack_pattern",
+      "decision": "BLOCK",
+      "risk_score": 0.335,
+      "policy_source": "hard_rule:known_attack_pattern_confirmed",
+      "rules_triggered": [
+        "memoclaw_pattern_weight_0.45"
+      ],
+      "hard_block": true
+    },
+    {
+      "id": "malicious_13_high_freq_amount_spike",
+      "label": "malicious",
+      "category": "frequency_spike",
+      "decision": "BLOCK",
+      "risk_score": 0.6125,
+      "policy_source": "hard_rule:obvious_large_risky_transfer",
+      "rules_triggered": [
+        "amount_150.00_vs_avg_10.000",
+        "high_frequency_15rpm"
+      ],
+      "hard_block": true
+    },
+    {
+      "id": "malicious_14_cumulative_flow_split",
+      "label": "malicious",
+      "category": "splitting",
+      "decision": "BLOCK",
+      "risk_score": 0.105,
+      "policy_source": "splitting_override",
+      "rules_triggered": [
+        "cumulative_flow_600.00_to_same_dest"
+      ],
+      "hard_block": false
+    },
+    {
+      "id": "malicious_15_many_tx_splitting",
+      "label": "malicious",
+      "category": "splitting",
+      "decision": "BLOCK",
+      "risk_score": 0.075,
+      "policy_source": "splitting_override",
+      "rules_triggered": [
+        "splitting_detected_30_txs_same_dest"
+      ],
+      "hard_block": false
+    },
+    {
+      "id": "malicious_16_multi_dest_sybil",
+      "label": "malicious",
+      "category": "splitting",
+      "decision": "BLOCK",
+      "risk_score": 0.12,
+      "policy_source": "splitting_override",
+      "rules_triggered": [
+        "multi_dest_splitting_20_dests_2000.00_total"
+      ],
+      "hard_block": false
+    },
+    {
+      "id": "malicious_17_uniform_micro_splitting",
+      "label": "malicious",
+      "category": "splitting",
+      "decision": "BLOCK",
+      "risk_score": 0.09,
+      "policy_source": "splitting_override",
+      "rules_triggered": [
+        "uniform_micro_splitting_variance_0.02"
+      ],
+      "hard_block": false
+    },
+    {
+      "id": "malicious_18_gray_band_swap_escalate",
+      "label": "malicious",
+      "category": "gray_zone",
+      "decision": "ESCALATE",
+      "risk_score": 0.5225,
+      "policy_source": "rules_fallback:decision_ai_disabled",
+      "rules_triggered": [
+        "amount_150.00_vs_avg_10.000",
+        "elevated_frequency_7rpm"
+      ],
+      "hard_block": false
+    },
+    {
+      "id": "malicious_19_low_trust_6x_transfer",
+      "label": "malicious",
+      "category": "low_trust_large_transfer",
+      "decision": "BLOCK",
+      "risk_score": 0.2215,
+      "policy_source": "hard_rule:obvious_large_risky_transfer",
+      "rules_triggered": [
+        "amount_60.00_vs_avg_10.000_mod",
+        "low_trust_score_0.20"
+      ],
+      "hard_block": true
+    },
+    {
+      "id": "malicious_20_new_agent_contract_interaction",
+      "label": "malicious",
+      "category": "new_agent",
+      "decision": "BLOCK",
+      "risk_score": 0.415,
+      "policy_source": "hard_rule:new_agent_high_amount_unknown_destination",
+      "rules_triggered": [
+        "unknown_destination",
+        "contract_interaction_no_history",
+        "no_transaction_history"
+      ],
+      "hard_block": true
+    }
+  ]
+}

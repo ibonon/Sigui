@@ -6,7 +6,7 @@ include "node_modules/circomlib/circuits/comparators.circom";
  * @title TrustScoreProof
  * @notice Zero-Knowledge Proof for ERC-8259 Agent Trust Score calculation.
  * 
- * Normative formula from ERC-8259:
+ * Formula from the ERC-8259 Draft:
  * 1. if (!registry.isActive(agent)) return 0;
  * 2. tier = (block.timestamp > verificationExpiry) ? 0 : storedTier;
  * 3. rawScore = reputationScore + (tier * 100);

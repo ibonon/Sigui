@@ -2,9 +2,9 @@
 
 > **Protect autonomous AI agents from wallet drains, honeypots, and rug pulls with 0 lines of code changed in your agent.**
 
-Sigui Guard acts as an ultra-fast local RPC firewall proxy (`http://127.0.0.1:8545`). Whenever an autonomous agent (ElizaOS, AutoGPT, CrewAI, LangChain, or custom trading bot) attempts to execute a blockchain transaction, Sigui Guard intercepts and pre-audits the call in `<30ms`.
+Sigui Guard acts as a local RPC firewall proxy (`http://127.0.0.1:8545`). Whenever an autonomous agent (ElizaOS, AutoGPT, CrewAI, LangChain, or custom trading bot) attempts to execute a blockchain transaction, Sigui Guard is designed to intercept and pre-audit the call with a target latency of `<30ms` (preliminary, unmeasured estimate).
 
-If the destination address or token beneficiary exhibits a `DRAIN_STAR` or malicious pattern, **Sigui Guard aborts the transaction immediately**, returning a standard JSON-RPC error `-32003` to the agent. The transaction **never reaches the blockchain**, keeping the treasury completely safe.
+If the destination address or token beneficiary exhibits a `DRAIN_STAR` or malicious pattern, **Sigui Guard is designed to abort the flagged transaction**, returning a standard JSON-RPC error `-32003` to the agent. The flagged transaction is not forwarded to the upstream node, so the proxy does not broadcast it.
 
 ---
 
@@ -21,8 +21,8 @@ If the destination address or token beneficiary exhibits a `DRAIN_STAR` or malic
        │
        └── Transaction Calls (eth_sendRawTransaction, Aptos /v1/transactions)
              │
-             ├── 1. RLP & Calldata Decoder (<2ms): extracts destination & ERC-20 recipient
-             ├── 2. Sigui Security Oracle (<30ms): queries Imina-Na V2 multimodal vision
+             ├── 1. RLP & Calldata Decoder (<2ms target): extracts destination & ERC-20 recipient
+             ├── 2. Sigui Security Oracle (<30ms target, not measured): queries Imina-Na V2 multimodal vision
              │
              ├── ✅ Verdict = ALLOW: Forward to blockchain mempool
              └── 🚨 Verdict = BLOCK: Halt with JSON-RPC error -32003 (Agent treasury protected!)
@@ -95,7 +95,7 @@ When an agent is tricked into sending funds to a Drain Star contract, Sigui Guar
 }
 ```
 
-The transaction never leaves the agent's machine, saving 100% of the funds.
+The flagged transaction is aborted locally before broadcast; Sigui Guard does not forward it to the upstream RPC.
 
 ---
 

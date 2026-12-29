@@ -53,8 +53,8 @@
       </h1>
 
       <p class="subline">
-        The largest open-source multimodal blockchain dataset for AI security.
-        1 Million labeled transaction topology graphs curated across EVM and Move chains, open on Hugging Face under CC BY 4.0.
+        An open multimodal blockchain dataset for AI security research.
+        1 Million labeled transaction topology graphs curated across EVM and Move chains, open on Hugging Face under the MIT license.
       </p>
 
       <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 10px;">
@@ -85,7 +85,7 @@
 
       <div class="status-cell">
         <span class="k">Open License</span>
-        <span class="v" style="color: var(--gold);">CC BY 4.0</span>
+        <span class="v" style="color: var(--gold);">MIT</span>
         <span class="sub">Commercial &amp; Research</span>
       </div>
 
@@ -192,7 +192,7 @@
               <td style="padding: 12px 14px; color: var(--ivory); font-weight: 600;">graph_id</td>
               <td style="padding: 12px 14px; color: var(--gold);">string</td>
               <td style="padding: 12px 14px; color: var(--muted);">Unique deterministic hash of the audited neighborhood</td>
-              <td style="padding: 12px 14px; color: var(--muted);">"0x3806_drain_sample_42"</td>
+              <td style="padding: 12px 14px; color: var(--muted);">"demo_drain_sample_42"</td>
             </tr>
             <tr style="border-bottom: 1px solid var(--border-light);">
               <td style="padding: 12px 14px; color: var(--ivory); font-weight: 600;">nodes_count</td>
@@ -257,7 +257,7 @@ dataset = load_dataset(<span class="str">"Ibonon/sigui-depin-1m"</span>)
 sample = dataset[<span class="str">"train"</span>][<span class="gold">0</span>]
 
 <span class="keyword">print</span>(f<span class="str">"Graph: {sample['graph_id']} | Label: {sample['topology_label']} | Risk: {sample['risk_ground_truth']}"</span>)
-<span class="comment"># Output: Graph: 0x3806_drain_sample_42 | Label: DRAIN_STAR | Risk: 0.984</span></pre>
+<span class="comment"># Output: Graph: demo_drain_sample_42 | Label: DRAIN_STAR | Risk: 0.984</span></pre>
         </div>
       </div>
     </section>
@@ -285,7 +285,7 @@ sample = dataset[<span class="str">"train"</span>][<span class="gold">0</span>]
             The autonomous AI security layer and ZK-shield for Web3 agent treasuries across EVM, Move, and SVM.
           </p>
           <div class="status-pill" style="display: inline-flex;">
-            <div class="pulse-dot"></div> ORACLE LIVE
+            <div class="pulse-dot"></div> ORACLE PREVIEW
           </div>
         </div>
 
@@ -327,7 +327,7 @@ sample = dataset[<span class="str">"train"</span>][<span class="gold">0</span>]
 
       <div class="footer-bottom">
         <div>© 2026 SIGUI PROTOCOL • OPEN-SOURCE MIT LICENSE</div>
-        <div>ZENODO DOI: 10.5281/ZENODO.20550562 • APTOS TESTNET VERIFIED</div>
+        <div>ZENODO PREPRINT (NOT PEER-REVIEWED): 10.5281/ZENODO.20550562 • APTOS: SOURCE ONLY, NOT DEPLOYED • ERC-8259: DRAFT (NOT RATIFIED)</div>
       </div>
     </div>
   </footer>
