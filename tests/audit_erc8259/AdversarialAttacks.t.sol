@@ -199,8 +199,22 @@ contract AgentIdentityAdversarialFixture is IAgentIdentityRegistry {
         identities[agentAddress].lastUpdate = block.timestamp;
     }
 
-    function deactivateAgent(address agent) external authorized {
+    function registerAgentFor(
+        address,
+        string calldata,
+        bytes32,
+        string calldata,
+        bytes calldata
+    ) external payable override returns (uint256) {
+        revert("not implemented in fixture");
+    }
+
+    function deactivateAgent(address agent) external override authorized {
         identities[agent].isActive = false;
+    }
+
+    function reactivateAgent(address agent) external override authorized {
+        identities[agent].isActive = true;
     }
 
     function getEffectiveTier(address agent) public view override returns (uint8) {

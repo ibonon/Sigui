@@ -30,42 +30,33 @@ interface IAgentIdentityRegistry {
     }
 
     event AgentRegistered(
-        uint256 indexed agentId,
         string indexed did,
         address indexed agentAddress,
         uint8 verificationTier,
-        bytes32 publicKey
+        uint16 reputationScore,
+        uint256 registrationTime
     );
 
     event AgentUpdated(
-        uint256 indexed agentId,
         string indexed did,
-        address indexed agentAddress,
         uint16 reputationScore,
-        uint8 verificationTier
+        uint8 verificationTier,
+        uint256 lastUpdate
     );
 
     event ReputationScoreUpdated(
-        address indexed agentAddress,
+        string indexed did,
         uint16 oldScore,
         uint16 newScore,
-        string reason
+        string updateReason
     );
 
     event VerificationTierUpdated(
+        string indexed did,
         address indexed agentAddress,
         uint8 oldTier,
         uint8 newTier,
         uint256 verificationExpiry
-    );
-
-    event AgentDeactivated(
-        address indexed agentAddress,
-        string reason
-    );
-
-    event AgentReactivated(
-        address indexed agentAddress
     );
 
     /**
@@ -88,12 +79,12 @@ interface IAgentIdentityRegistry {
      * @dev MUST revert if called by an unauthorized address.
      * @param agentAddress Address of the agent.
      * @param newScore New score value (0-1000).
-     * @param reason Human-readable justification or audit reference.
+     * @param updateReason Human-readable justification or audit reference.
      */
     function updateReputationScore(
         address agentAddress,
         uint16 newScore,
-        string calldata reason
+        string calldata updateReason
     ) external;
 
     /**
@@ -164,4 +155,42 @@ interface IAgentIdentityRegistry {
         external
         view
         returns (uint16);
+
+    /**
+     * @notice Registers an agent identity on behalf of another address.
+     * @dev MUST verify that the caller holds a valid EIP-712 typed signature from
+     *      `agentAddress` authorizing this registration, binding `msg.sender` to the
+     *      address embedded in `did:agent:<chainId>:<agentAddress>`. Prevents identity
+     *      squatting by third parties.
+     * @param agentAddress Address of the agent being registered.
+     * @param did Decentralized identifier following did:agent:<chainId>:<address>.
+     * @param publicKey Public key associated with the agent.
+     * @param metadataURI Off-chain metadata URI (e.g. IPFS).
+     * @param signature EIP-712 typed signature from agentAddress authorizing registration.
+     * @return agentId Assigned unique identifier for the registered agent.
+     */
+    function registerAgentFor(
+        address agentAddress,
+        string calldata did,
+        bytes32 publicKey,
+        string calldata metadataURI,
+        bytes calldata signature
+    ) external payable returns (uint256 agentId);
+
+    /**
+     * @notice Deactivates an agent identity (e.g. rogue behavior, key compromise).
+     * @dev MUST only be callable by authorized governance or the agent controller.
+     *      After deactivation, getEffectiveTier() returns 0, isVerified() returns false,
+     *      and calculateTrustScore() returns 0, regardless of stored verificationTier
+     *      or verificationExpiry.
+     * @param agentAddress Address of the agent to deactivate.
+     */
+    function deactivateAgent(address agentAddress) external;
+
+    /**
+     * @notice Reactivates a previously deactivated agent identity.
+     * @dev MUST only be callable by authorized governance.
+     * @param agentAddress Address of the agent to reactivate.
+     */
+    function reactivateAgent(address agentAddress) external;
 }
