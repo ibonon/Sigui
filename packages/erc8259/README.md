@@ -90,12 +90,17 @@ contract Vault is ERC8259Guard {
 
 ## 📍 Deployment Status
 
+> [!NOTE]
+> **Verified Sepolia Reference Deployment (`erc-8259@1.4.0`, 2026-12-29)**: Compliant Solidity implementations of `AgentIdentityRegistry` and `ThreatRegistry` are deployed and verified on-chain on Ethereum Sepolia (block `12433341`). Full record: [`deployments/sepolia-2026-12-29.json`](./deployments/sepolia-2026-12-29.json).
+
 > [!WARNING]
-> ⚠️ **DEPRECATED CONTRACT NOTICE (Sepolia)**: The Vyper contract deployed at `0x3806aeb76eDD2E22D3cF66A163113c4b24243b29` predates ERC-8259 PR #2137 and does NOT implement the ERC-8259 Draft's `verificationExpiry` / `getEffectiveTier` semantics or incident lifecycle (`retractAttack`/`resolveAttack`; legacy `ThreatRegistry` only exposes `recordAttack`). It accepts `verification_tier` directly at registration (privilege escalation risk). **DO NOT use this address in production or as a reference implementation.** No compliant redeployment has been executed yet.
+> ⚠️ **DEPRECATED CONTRACT NOTICE (Sepolia)**: The legacy Vyper contract deployed at `0x3806aeb76eDD2E22D3cF66A163113c4b24243b29` predates ERC-8259 PR #2137 and does NOT implement the ERC-8259 Draft's `verificationExpiry` / `getEffectiveTier` semantics or incident lifecycle (`retractAttack`/`resolveAttack`; legacy `ThreatRegistry` only exposes `recordAttack`). It accepts `verification_tier` directly at registration (privilege escalation risk). **DO NOT use that legacy address in production or as a reference implementation.**
 
 | Network | Contract | Status | Address |
 |---|---|---|---|
-| **Ethereum Sepolia** | `AgentIdentityRegistry` | ⚠️ **DEPRECATED (Pre-PR #2137)** | [`0x3806aeb76eDD2E22D3cF66A163113c4b24243b29`](https://sepolia.etherscan.io/address/0x3806aeb76eDD2E22D3cF66A163113c4b24243b29) |
+| **Ethereum Sepolia** | `AgentIdentityRegistry` (Solidity `1.4.0`) | ✅ **Active reference deployment (block `12433341`)** | [`0x9Aa17a35e7d089e081767236D53a08d8b9b17D83`](https://sepolia.etherscan.io/address/0x9Aa17a35e7d089e081767236D53a08d8b9b17D83) |
+| **Ethereum Sepolia** | `ThreatRegistry` (Solidity `1.4.0`) | ✅ **Active reference deployment (block `12433341`)** | [`0x86eb57adE8Eb02C3fAfE9f859c6FAbCDc2513Ec1`](https://sepolia.etherscan.io/address/0x86eb57adE8Eb02C3fAfE9f859c6FAbCDc2513Ec1) |
+| **Ethereum Sepolia** | `AgentIdentityRegistry` (legacy Vyper) | ⚠️ **DEPRECATED (Pre-PR #2137)** | [`0x3806aeb76eDD2E22D3cF66A163113c4b24243b29`](https://sepolia.etherscan.io/address/0x3806aeb76eDD2E22D3cF66A163113c4b24243b29) |
 | **Aptos Devnet** | `agent_reputation`, `threat_registry` | ✅ **Reference deployment (point-in-time; devnet resets periodically, not testnet)** | [`0x978c84160da62827983c17803e3faa94f371067e0b3869595d8c2232edaf1581`](../../contracts/aptos/deployments/devnet-2026-12-22.json) |
 | **Aptos Testnet** | `agent_reputation` | ⏳ **Not deployed** | — (faucet requires Google/Firebase auth; no testnet transaction hash exists) |
 

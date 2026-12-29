@@ -4,7 +4,7 @@ All notable changes to the `erc-8259` NPM package are documented here.
 
 ---
 
-## [1.4.0] - 2026-12-29 (Source — not yet published to npm; npm latest remains 1.3.1)
+## [1.4.0] - 2026-12-29 (Published to npm; deployed on Sepolia)
 
 ### Added
 - **`AgentIdentityRegistry.sol`**: Concrete, dependency-free Solidity reference implementation of `IAgentIdentityRegistry`, enforcing:
@@ -25,9 +25,11 @@ All notable changes to the `erc-8259` NPM package are documented here.
   - Added `registerAgentFor`, `deactivateAgent`, and `reactivateAgent`.
 - Updated `package.json` exports and `index.js` to expose `AgentIdentityRegistry.sol` and `ThreatRegistry.sol`.
 
-### Not Yet Done
-- Not published to npm (`1.3.1` remains the latest published version).
-- No compliant Sepolia testnet deployment has been executed yet.
+### Published & Deployed
+- Published to npm as `erc-8259@1.4.0` (verified live on `registry.npmjs.org`).
+- Deployed and verified on Ethereum Sepolia (block `12433341`, see `deployments/sepolia-2026-12-29.json`):
+  - `AgentIdentityRegistry`: `0x9Aa17a35e7d089e081767236D53a08d8b9b17D83` (tx `0x4eaa711dd1924fc82f8b695565850be3d43fb37f3f986da5d609f328010a3bdc`)
+  - `ThreatRegistry`: `0x86eb57adE8Eb02C3fAfE9f859c6FAbCDc2513Ec1` (tx `0xf08b5e4a85e514df2138f19f51e5e901c0cadfb9837edb531475abd1a9aa5e5b`)
 
 ---
 

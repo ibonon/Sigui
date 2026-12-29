@@ -1,0 +1,44 @@
+{
+  "network": "ethereum-sepolia",
+  "chainId": 11155111,
+  "deployedAt": "2026-12-29T00:47:00Z",
+  "npmVersion": "erc-8259@1.4.0",
+  "compiler": "solc 0.8.24 (optimizer enabled, evm cancun)",
+  "deployer": "0x965eC58346608e7ADd54f92497468b609571cbAA",
+  "initialGovernance": "0x965eC58346608e7ADd54f92497468b609571cbAA",
+  "verificationRpc": "https://sepolia.gateway.tenderly.co",
+  "contracts": {
+    "AgentIdentityRegistry": {
+      "address": "0x9Aa17a35e7d089e081767236D53a08d8b9b17D83",
+      "transactionHash": "0x4eaa711dd1924fc82f8b695565850be3d43fb37f3f986da5d609f328010a3bdc",
+      "blockNumber": 12433341,
+      "status": "0x1",
+      "gasUsed": 14627920,
+      "runtimeCodeLengthHexChars": 18204,
+      "verifiedCalls": {
+        "governance": "0x965eC58346608e7ADd54f92497468b609571cbAA",
+        "INITIAL_REPUTATION": 500,
+        "MAX_REPUTATION": 1000,
+        "MAX_TIER": 4,
+        "isVerified_deployer": false,
+        "getEffectiveTier_deployer": 0
+      }
+    },
+    "ThreatRegistry": {
+      "address": "0x86eb57adE8Eb02C3fAfE9f859c6FAbCDc2513Ec1",
+      "transactionHash": "0xf08b5e4a85e514df2138f19f51e5e901c0cadfb9837edb531475abd1a9aa5e5b",
+      "blockNumber": 12433341,
+      "status": "0x1",
+      "gasUsed": 7322159,
+      "runtimeCodeLengthHexChars": 8914,
+      "verifiedCalls": {
+        "governance": "0x965eC58346608e7ADd54f92497468b609571cbAA",
+        "MAX_RISK_SCORE": 1000,
+        "MIN_LAYER": 1,
+        "MAX_LAYER": 4,
+        "isKnownAttacker_deployer": false,
+        "hasActiveThreat_deployer": false
+      }
+    }
+  }
+}
