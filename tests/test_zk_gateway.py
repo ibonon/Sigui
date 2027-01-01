@@ -54,7 +54,7 @@ async def test_zk_prove_nominal_cases(zk_client):
             "reputationScore": 450,
             "agentAddress": 123456789,
             "currentTimestamp": 1750000000,
-            "trustScore": 650,
+            "trustScore": 550,
         },
         {
             "isActive": 1,

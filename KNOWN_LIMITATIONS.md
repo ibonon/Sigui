@@ -1,6 +1,10 @@
 # KNOWN LIMITATIONS & PENDING TASKS
 
-## ✅ Z3 — Local snarkjs Groth16 circuit integration into gateway (verified locally)
+## ⚠️ Z3 — DEMO ONLY — NOT SOUND / NOT FOR PRODUCTION
+
+The proof is not bound to an on-chain state root; it proves only caller-supplied witness values. Existing `.r1cs`, `.wasm`, `.zkey`, verification key, generated verifier and proof fixtures are stale relative to circuit source until a new trusted setup and full artifact regeneration/review. Do not deploy or rely on these artifacts.
+
+## Z3 — Local snarkjs Groth16 circuit integration into gateway (historical status, not soundness verification)
 
 **Status:** Completed; verified by local end-to-end tests only (no deployed public endpoint, no deployed on-chain verifier, no registry-state binding — see issue #6, no benchmark).
 
@@ -29,11 +33,17 @@ Tests were run locally against the FastAPI app (ASGI transport) and a local Node
 
 ---
 
+## EIP-8037 gas impact estimate (not measured under EIP-8037)
+
+The registry has no storage rewrite; `expiresAt` adds one `uint256` per incident and active-ID maintenance adds storage writes and bounded loops (maximum 32 active IDs per agent). Local Solc 0.8.24 / Foundry measurements (standard gas schedule, **not** EIP-8037):
+- `AgentIdentityRegistry`: `9,497 B` runtime / `10,118 B` initcode; deploy `2,188,740` gas; `registerAgent` max `278,377` gas; `registerAgentFor` max `310,318` gas.
+- `ThreatRegistry`: `6,359 B` runtime / `6,550 B` initcode; deploy `1,497,766` gas; `recordAttack` max `326,768` gas; `retractAttack` max `88,011` gas; `resolveAttack` max `85,235` gas.
+EIP-8037 gas impact itself remains unmeasured in this audit; re-run benchmarks against the EIP parameters active at deployment.
+
 ## ⚠️ Sepolia Redeployment (pending)
 
 The ERC-8259 contract at `0x3806aeb76eDD2E22D3cF66A163113c4b24243b29` is deprecated
-(pre-PR #2137, privilege escalation risk). No compliant redeployment has been
-executed yet. Until redeployed, all documentation marks this address as DEPRECATED.
+(pre-PR #2137, privilege escalation risk). The legacy Vyper address remains deprecated. Solidity registries at `0x9Aa17a35e7d089e081767236D53a08d8b9b17D83` and `0x86eb57adE8Eb02C3fAfE9f859c6FAbCDc2513Ec1` were deployed at 1.4.0; this audited branch is not deployed there.
 
 ---
 

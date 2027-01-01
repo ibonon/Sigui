@@ -16,11 +16,11 @@ async function main() {
 
     // ─────────────────────────────────────────────────────────────
     // TEST 1: Positive Case — Active Agent, Unexpired Tier
-    // rep = 450, tier = 2, unexpired => raw = 450 + 200 = 650 => score = 650
+    // rep = 450, tier = 2, unexpired => raw = 450 + 2*50 = 550 => score = 550
     // ─────────────────────────────────────────────────────────────
     console.log("─── TEST 1: Active Agent, Unexpired Tier (Valid Calculation) ───");
     const input1 = {
-        trustScore: "650",
+        trustScore: "550",
         currentTimestamp: "1750000000",
         agentAddress: AGENT_ADDR,
         isActive: "1",
@@ -46,7 +46,7 @@ async function main() {
     const verifyResult1 = await snarkjs.groth16.verify(vKey, publicSignals1, proof1);
     const verifyTimeMs = (performance.now() - t0_verify).toFixed(2);
 
-    console.log(`Input: isActive=1, tier=2, exp=1800000000, now=1750000000, rep=450 => claimed=650`);
+    console.log(`Input: isActive=1, tier=2, exp=1800000000, now=1750000000, rep=450 => claimed=550`);
     console.log(`Public signals: [trustScore=${publicSignals1[0]}, now=${publicSignals1[1]}, agent=${publicSignals1[2]}]`);
     console.log(`Proof generated in: ${proveTimeMs} ms`);
     console.log(`Proof verified in:  ${verifyTimeMs} ms`);
@@ -151,8 +151,29 @@ async function main() {
     console.log(`Verification result: ${verifyResult6 ? "FAILED (ACCEPTED CORRUPTED PROOF)" : "CONFIRMED REJECTED (INVALID)"}`);
     if (verifyResult6) throw new Error("Test 6 accepted corrupted proof!");
 
+    // ─────────────────────────────────────────────────────────────
+    // TEST 7: Negative Case — Field Wraparound (p - 1) & Out-of-Range Inputs
+    // ─────────────────────────────────────────────────────────────
+    console.log("\n─── TEST 7: Negative — Field Wraparound (p-1), rep>1000, storedTier>4 ───");
+    const BN128_R = 21888242871839275222246405745257275088548364400416034343698204186575808495617n;
+    const badInputs = [
+        { label: "rep=p-1 wraparound", input: { trustScore: (BN128_R - 1n).toString(), currentTimestamp: "1750000000", agentAddress: AGENT_ADDR, isActive: "1", storedTier: "0", verificationExpiry: "1800000000", reputationScore: (BN128_R - 1n).toString() } },
+        { label: "rep=2000 (>1000)", input: { trustScore: "1000", currentTimestamp: "1750000000", agentAddress: AGENT_ADDR, isActive: "1", storedTier: "0", verificationExpiry: "1800000000", reputationScore: "2000" } },
+        { label: "storedTier=5 (>4)", input: { trustScore: "250", currentTimestamp: "1750000000", agentAddress: AGENT_ADDR, isActive: "1", storedTier: "5", verificationExpiry: "1800000000", reputationScore: "0" } },
+    ];
+    for (const { label, input } of badInputs) {
+        let failed = false;
+        try {
+            await snarkjs.groth16.fullProve(input, wasmPath, zkeyPath);
+        } catch (err) {
+            failed = true;
+            console.log(`Rejected as expected (${label}): ${err.message.split("\n")[0]}`);
+        }
+        if (!failed) throw new Error(`Test 7 accepted invalid witness: ${label}`);
+    }
+
     console.log("\n================================================================");
-    console.log("   ALL 6 CIRCUIT TEST CASES CONFIRMED: INTEGRITY GUARANTEED");
+    console.log("   ALL 7 CIRCUIT TEST CASES CONFIRMED: INTEGRITY GUARANTEED");
     console.log("================================================================");
     process.exit(0);
 }

@@ -13,7 +13,7 @@ Sigui is not a security tool. Sigui is **the native regulatory layer of the post
 
 What started as a DePIN security oracle ($0.001/evaluation) is evolving into a five-pillar
 protocol that will become as fundamental to the agentic economy as TCP/IP is to the internet.
-ERC-8259 (Draft in `ethereum/ERCs`; not ratified) is proposed as a foundation for a global agent reputation and credit infrastructure (note: initial Vyper deployment at `0x3806aeb76eDD2E22D3cF66A163113c4b24243b29` is ⚠️ **DEPRECATED** as it predates PR #2137 and lacks expiry/lifecycle invariants; no compliant redeployment has been executed yet).
+ERC-8259 (Draft in `ethereum/ERCs`; not ratified) is proposed as a foundation for a global agent reputation and credit infrastructure (note: initial Vyper deployment at `0x3806aeb76eDD2E22D3cF66A163113c4b24243b29` is ⚠️ **DEPRECATED** as it predates PR #2137 and lacks expiry/lifecycle invariants; Solidity `1.4.0` reference contracts were deployed on Sepolia at block `12433341` pending Etherscan/Sourcify verification and do not include the unreleased `2.0.0` audit fixes).
 
 ---
 
@@ -213,7 +213,7 @@ security evaluations. Proof-of-Work hashing is not enough.
 ## 🗺️ Personal Action Plan: Solo Dev → Protocol Founder
 
 ### Phase 0 — Now (June 2026)
-- [x] ERC-8259 prototype on Sepolia (legacy Vyper pre-PR #2137, deprecated; no compliant Solidity redeployment has been executed yet)
+- [x] ERC-8259 prototype on Sepolia (legacy Vyper pre-PR #2137 deprecated; Solidity `1.4.0` deployed at block `12433341`, pending Etherscan/Sourcify verification and pre-`2.0.0` audit fixes)
 - [ ] Imina Na V2 served on A10G GPU (Modal) — roadmap; no deployment evidence in repository
 - [x] 122 PyPI downloads excluding mirrors since June 2026 (25/30 days; pypistats, 2026-12-19), 1M dataset published
 - [x] NexusMind P2P mesh operational

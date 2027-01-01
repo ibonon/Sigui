@@ -1,3 +1,4 @@
+"""DEMO ONLY — NOT SOUND / NOT FOR PRODUCTION. No binding to an on-chain state root."""
 """
 modules/zk_sigui.py — ZK-Sigui: Groth16 Trust Score Prover (Z3 — Real Circuit)
 
@@ -188,7 +189,7 @@ class ZKSigui:
             "version":       "groth16_circom_v1",
             "proof_type":    "groth16_circom_v1",
             "real_circuit":  True,
-            "circuit":       "TrustScoreProof.circom (ERC-8259 §6 — 88 non-linear constraints)",
+            "circuit":       "TrustScoreProof.circom (DEMO ONLY — NOT BOUND TO STATE ROOT — 244 non-linear constraints)",
             "curve":         "BN128",
             "protocol":      "Groth16",
             "artifacts_ok":  artifacts_ok,

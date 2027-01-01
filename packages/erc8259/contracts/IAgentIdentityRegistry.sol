@@ -4,6 +4,7 @@ pragma solidity ^0.8.20;
 /**
  * @title IAgentIdentityRegistry
  * @notice Standard interface for AI agent decentralized identity and reputation management (ERC-8259).
+ * @dev Consumers should not infer transaction counters are maintained: reference implementation leaves them at zero.
  */
 interface IAgentIdentityRegistry {
 
@@ -21,16 +22,8 @@ interface IAgentIdentityRegistry {
         uint256 successfulTransactions;
     }
 
-    struct VerificationTier {
-        string name;
-        string requirements;
-        uint16 trustMultiplier;
-        uint256 verificationFee;
-        uint256 validityPeriod;
-    }
-
     event AgentRegistered(
-        string indexed did,
+        string did,
         address indexed agentAddress,
         uint8 verificationTier,
         uint16 reputationScore,
@@ -38,21 +31,21 @@ interface IAgentIdentityRegistry {
     );
 
     event AgentUpdated(
-        string indexed did,
+        string did,
         uint16 reputationScore,
         uint8 verificationTier,
         uint256 lastUpdate
     );
 
     event ReputationScoreUpdated(
-        string indexed did,
+        string did,
         uint16 oldScore,
         uint16 newScore,
         string updateReason
     );
 
     event VerificationTierUpdated(
-        string indexed did,
+        string did,
         address indexed agentAddress,
         uint8 oldTier,
         uint8 newTier,
@@ -72,7 +65,7 @@ interface IAgentIdentityRegistry {
         string calldata did,
         bytes32 publicKey,
         string calldata metadataURI
-    ) external payable returns (uint256 agentId);
+    ) external returns (uint256 agentId);
 
     /**
      * @notice Updates the reputation score of an agent.
@@ -98,7 +91,7 @@ interface IAgentIdentityRegistry {
         address agentAddress,
         uint8 newTier,
         uint256 validityPeriod
-    ) external payable;
+    ) external;
 
     /**
      * @notice Returns the effective verification tier of an agent, accounting for active status and expiry.
@@ -158,15 +151,15 @@ interface IAgentIdentityRegistry {
 
     /**
      * @notice Registers an agent identity on behalf of another address.
-     * @dev MUST verify that the caller holds a valid EIP-712 typed signature from
-     *      `agentAddress` authorizing this registration, binding `msg.sender` to the
-     *      address embedded in `did:agent:<chainId>:<agentAddress>`. Prevents identity
-     *      squatting by third parties.
+     * @dev MUST verify a valid EIP-712 authorization from `agentAddress`; the signed relayer
+     *      field MUST equal msg.sender. DID binds to agentAddress, not msg.sender. A deadline,
+     *      per-agent nonce, chain ID, and verifying contract prevent replay.
      * @param agentAddress Address of the agent being registered.
      * @param did Decentralized identifier following did:agent:<chainId>:<address>.
      * @param publicKey Public key associated with the agent.
      * @param metadataURI Off-chain metadata URI (e.g. IPFS).
-     * @param signature EIP-712 typed signature from agentAddress authorizing registration.
+     * @param deadline Last timestamp at which the signature is valid.
+     * @param signature EIP-712 signature (EOA ECDSA or ERC-1271 contract wallet).
      * @return agentId Assigned unique identifier for the registered agent.
      */
     function registerAgentFor(
@@ -174,8 +167,9 @@ interface IAgentIdentityRegistry {
         string calldata did,
         bytes32 publicKey,
         string calldata metadataURI,
+        uint256 deadline,
         bytes calldata signature
-    ) external payable returns (uint256 agentId);
+    ) external returns (uint256 agentId);
 
     /**
      * @notice Deactivates an agent identity (e.g. rogue behavior, key compromise).

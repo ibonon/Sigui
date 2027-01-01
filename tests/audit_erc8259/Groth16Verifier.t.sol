@@ -89,7 +89,7 @@ contract Groth16VerifierTest {
         (, , , uint256[3] memory otherInput) = Groth16ProofFixtures.VALID_INACTIVE();
 
         require(!verifier.verifyProof(a, b, c, otherInput), "cross-scenario replay accepted");
-        require(input[0] == 650 && otherInput[0] == 0, "fixture sanity");
+        require(input[0] == 550 && otherInput[0] == 0, "fixture sanity");
     }
 
     function test_RejectsTamperedProofCoordinates() public view {

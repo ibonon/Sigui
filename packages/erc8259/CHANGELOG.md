@@ -1,6 +1,13 @@
-﻿# Changelog - `erc-8259`
+# Changelog - `erc-8259`
 
 All notable changes to the `erc-8259` NPM package are documented here.
+
+---
+
+## [2.0.0] — unreleased (proposed, breaking ABI)
+- Audit hardening: guarded registry addresses, bounded incident TTL/amount, revoked-oracle retraction rules, bounded verification validity, cleared tier on reactivation, nonpayable registration calls, ERC-165, EIP-712 deadline and ERC-1271 support.
+- `registerAgentFor` gains `deadline`; `AttackRecord` gains `expiresAt`; `payable` removed; `string did` un-indexed; consumers must regenerate signatures and update selectors.
+- `1.4.0` remains the published npm version and deployed Sepolia source, not these changes.
 
 ---
 

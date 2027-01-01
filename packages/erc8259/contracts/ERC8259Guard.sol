@@ -7,7 +7,7 @@ import {IAgentIdentityRegistry} from "./IAgentIdentityRegistry.sol";
 /**
  * @title ERC8259Guard
  * @notice Plug-and-play security guard for DeFi protocols and smart contracts.
- * @dev Add 2 lines of code to protect your protocol from malicious AI agents network-wide.
+ * @dev This guard is defense-in-depth; registry governance and oracle trust remain consumer responsibilities.
  * 
  * Example usage:
  * 
@@ -33,12 +33,17 @@ abstract contract ERC8259Guard {
     error ERC8259BlockedMaliciousAgent(address agent);
     error ERC8259UnverifiedAgent(address agent);
     error ERC8259LowTrustScore(address agent, uint16 score, uint16 requiredScore);
+    error ERC8259ThreatRegistryNotSet();
+    error ERC8259IdentityRegistryNotSet();
+    error ERC8259InvalidRegistry(address registry);
 
     /**
-     * @param _threatRegistry Address of conformant ERC-8259 ThreatRegistry
-     * @param _identityRegistry Address of conformant ERC-8259 IdentityRegistry (can be address(0))
+     * @param _threatRegistry Address of conformant ERC-8259 ThreatRegistry (must be a deployed contract)
+     * @param _identityRegistry Address of conformant ERC-8259 IdentityRegistry (optional for onlySafeAgent; required for onlyVerifiedAgent/minTrustScore)
      */
     constructor(address _threatRegistry, address _identityRegistry) {
+        if (_threatRegistry == address(0) || _threatRegistry.code.length == 0) revert ERC8259InvalidRegistry(_threatRegistry);
+        if (_identityRegistry != address(0) && _identityRegistry.code.length == 0) revert ERC8259InvalidRegistry(_identityRegistry);
         threatRegistry = IThreatRegistry(_threatRegistry);
         identityRegistry = IAgentIdentityRegistry(_identityRegistry);
     }
@@ -47,7 +52,7 @@ abstract contract ERC8259Guard {
      * @notice Reverts if the caller is flagged as a malicious attacker in the global registry.
      */
     modifier onlySafeAgent() {
-        if (address(threatRegistry) != address(0) && threatRegistry.isKnownAttacker(msg.sender)) {
+        if (threatRegistry.isKnownAttacker(msg.sender)) {
             revert ERC8259BlockedMaliciousAgent(msg.sender);
         }
         _;
@@ -57,10 +62,11 @@ abstract contract ERC8259Guard {
      * @notice Reverts if the caller is not verified (Tier > 0) in the identity registry.
      */
     modifier onlyVerifiedAgent() {
-        if (address(threatRegistry) != address(0) && threatRegistry.isKnownAttacker(msg.sender)) {
+        if (threatRegistry.isKnownAttacker(msg.sender)) {
             revert ERC8259BlockedMaliciousAgent(msg.sender);
         }
-        if (address(identityRegistry) != address(0) && !identityRegistry.isVerified(msg.sender)) {
+        if (address(identityRegistry) == address(0)) revert ERC8259IdentityRegistryNotSet();
+        if (!identityRegistry.isVerified(msg.sender)) {
             revert ERC8259UnverifiedAgent(msg.sender);
         }
         _;
@@ -70,10 +76,11 @@ abstract contract ERC8259Guard {
      * @notice Enforces a minimum trust score threshold (0-1000 basis points).
      */
     modifier minTrustScore(uint16 threshold) {
-        if (address(threatRegistry) != address(0) && threatRegistry.isKnownAttacker(msg.sender)) {
+        if (threatRegistry.isKnownAttacker(msg.sender)) {
             revert ERC8259BlockedMaliciousAgent(msg.sender);
         }
-        if (address(identityRegistry) != address(0)) {
+        if (address(identityRegistry) == address(0)) revert ERC8259IdentityRegistryNotSet();
+        {
             uint16 score = identityRegistry.calculateTrustScore(msg.sender);
             if (score < threshold) {
                 revert ERC8259LowTrustScore(msg.sender, score, threshold);

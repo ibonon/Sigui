@@ -1,6 +1,9 @@
 # ERC-8259 Trust Score Groth16 Zero-Knowledge Circuit
 
-This directory contains a Zero-Knowledge circuit implementing the formula from the ERC-8259 Draft `calculateTrustScore()` reference implementation.
+> [!WARNING]
+> **DEMO ONLY — NOT SOUND / NOT FOR PRODUCTION.** Proofs are not bound to an on-chain state root (see issue #6). Existing zkey/verifier artifacts come from a local dev setup, not a multi-party trusted setup ceremony. Do not deploy or rely on these artifacts in production.
+
+This directory contains a demo Zero-Knowledge circuit implementing the default formula of `AgentIdentityRegistry.calculateTrustScore()` (`tierBoosts = [0, 50, 100, 150, 200]`).
 
 ## 1. Specification & Draft Formula
 
@@ -13,7 +16,7 @@ function calculateTrustScore(address agent) external view returns (uint256) {
     }
     uint8 tier = this.getEffectiveTier(agent);
     uint256 base = registry.getReputationScore(agent);
-    uint256 score = base + (uint256(tier) * 100);
+    uint256 score = base + (uint256(tier) * 50);
     return score > 1000 ? 1000 : score;
 }
 ```

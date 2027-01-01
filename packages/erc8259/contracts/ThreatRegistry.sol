@@ -10,13 +10,17 @@ import {IThreatRegistry} from "./IThreatRegistry.sol";
  *      - Strict role separation between governance, security oracles, and incident resolvers.
  *      - Bounded incident lifecycle (`ACTIVE -> RETRACTED` and `ACTIVE -> RESOLVED`).
  *      - Subject agents cannot self-resolve their own incidents, even if they hold a role.
- *      - O(1) attacker status and incident summary reads (bounded gas under spam, invariant T7).
- *      - Bounds checking on `riskMilli` (0-1000) and `layer` (1-4).
+ *      - Bounded-loop attacker status and incident summary reads (MAX_ACTIVE_INCIDENTS_PER_AGENT = 32, invariant T7).
+ *      - Bounds checking on `amountUSDC6`, `riskMilli` (0-1000), `layer` (1-4), and incident TTL (<= 90 days).
  */
 contract ThreatRegistry is IThreatRegistry {
     uint256 public constant MAX_RISK_SCORE = 1000;
     uint8 public constant MIN_LAYER = 1;
     uint8 public constant MAX_LAYER = 4;
+    uint256 public constant MAX_REPORTED_AMOUNT = 1_000_000_000_000;
+    uint256 public constant MAX_INCIDENT_TTL = 90 days;
+    uint256 public constant MAX_ACTIVE_INCIDENTS_PER_AGENT = 32;
+    uint256 public incidentTTL = 30 days;
 
     address public governance;
     address public pendingGovernance;
@@ -32,11 +36,13 @@ contract ThreatRegistry is IThreatRegistry {
     mapping(address => uint256) private _retractedCount;
     mapping(address => uint256) private _totalAttacks;
     mapping(address => uint256) private _totalBlocked;
+    mapping(address => uint256[]) private _activeIncidentIds;
 
     mapping(bytes32 => uint256) public patternRiskScore;
 
     event SecurityOracleUpdated(address indexed oracle, bool authorized);
     event ResolverUpdated(address indexed resolver, bool authorized);
+    event IncidentTTLUpdated(uint256 previousTTL, uint256 newTTL);
     event GovernanceTransferInitiated(address indexed currentGovernance, address indexed pendingGovernance);
     event GovernanceTransferred(address indexed previousGovernance, address indexed newGovernance);
 
@@ -47,6 +53,9 @@ contract ThreatRegistry is IThreatRegistry {
     error IncidentNotFound();
     error IncidentNotActive();
     error SubjectCannotSelfResolve();
+    error InvalidTTL();
+    error AmountTooLarge();
+    error TooManyActiveIncidents();
 
     modifier onlyGovernance() {
         if (msg.sender != governance) revert Unauthorized();
@@ -76,6 +85,17 @@ contract ThreatRegistry is IThreatRegistry {
         if (oracle == address(0)) revert InvalidAddress();
         isSecurityOracle[oracle] = authorized;
         emit SecurityOracleUpdated(oracle, authorized);
+    }
+
+    function setIncidentTTL(uint256 newTTL) external onlyGovernance {
+        if (newTTL == 0 || newTTL > MAX_INCIDENT_TTL) revert InvalidTTL();
+        uint256 previous = incidentTTL;
+        incidentTTL = newTTL;
+        emit IncidentTTLUpdated(previous, newTTL);
+    }
+
+    function supportsInterface(bytes4 interfaceId) external pure returns (bool) {
+        return interfaceId == 0x01ffc9a7 || interfaceId == type(IThreatRegistry).interfaceId;
     }
 
     function setResolver(address resolver, bool authorized) external onlyGovernance {
@@ -111,8 +131,11 @@ contract ThreatRegistry is IThreatRegistry {
     ) external override onlySecurityOracle returns (uint256 incidentId) {
         if (agent == address(0)) revert InvalidAddress();
         if (riskMilli > MAX_RISK_SCORE) revert InvalidRiskScore();
+        if (amountUSDC6 > MAX_REPORTED_AMOUNT) revert AmountTooLarge();
         if (layer < MIN_LAYER || layer > MAX_LAYER) revert InvalidLayer();
 
+        _pruneExpired(agent);
+        if (_activeIncidentIds[agent].length >= MAX_ACTIVE_INCIDENTS_PER_AGENT) revert TooManyActiveIncidents();
         incidentId = _nextIncidentId++;
         _records[incidentId] = AttackRecord({
             agentAddress: agent,
@@ -121,11 +144,13 @@ contract ThreatRegistry is IThreatRegistry {
             riskMilli: riskMilli,
             layer: layer,
             blockedAt: block.timestamp,
+            expiresAt: block.timestamp + incidentTTL,
             reporter: msg.sender,
             status: IncidentStatus.ACTIVE
         });
 
         _activeCount[agent]++;
+        _activeIncidentIds[agent].push(incidentId);
         _totalAttacks[agent]++;
         _totalBlocked[agent] += amountUSDC6;
 
@@ -135,12 +160,14 @@ contract ThreatRegistry is IThreatRegistry {
     function retractAttack(uint256 incidentId, string calldata reason) external override {
         AttackRecord storage rec = _records[incidentId];
         if (rec.blockedAt == 0) revert IncidentNotFound();
-        if (rec.status != IncidentStatus.ACTIVE) revert IncidentNotActive();
-        if (msg.sender != rec.reporter && msg.sender != governance) revert Unauthorized();
+        if (rec.status != IncidentStatus.ACTIVE || rec.expiresAt <= block.timestamp) revert IncidentNotActive();
+        if (msg.sender != governance && (msg.sender != rec.reporter || !isSecurityOracle[msg.sender])) revert Unauthorized();
 
         rec.status = IncidentStatus.RETRACTED;
         _activeCount[rec.agentAddress]--;
         _retractedCount[rec.agentAddress]++;
+        _totalBlocked[rec.agentAddress] -= rec.amountUSDC6;
+        _removeActive(rec.agentAddress, incidentId);
 
         emit AttackRetracted(incidentId, rec.agentAddress, rec.reporter, reason);
     }
@@ -148,12 +175,13 @@ contract ThreatRegistry is IThreatRegistry {
     function resolveAttack(uint256 incidentId, string calldata remediationURI) external override onlyResolver {
         AttackRecord storage rec = _records[incidentId];
         if (rec.blockedAt == 0) revert IncidentNotFound();
-        if (rec.status != IncidentStatus.ACTIVE) revert IncidentNotActive();
+        if (rec.status != IncidentStatus.ACTIVE || rec.expiresAt <= block.timestamp) revert IncidentNotActive();
         if (msg.sender == rec.agentAddress) revert SubjectCannotSelfResolve();
 
         rec.status = IncidentStatus.RESOLVED;
         _activeCount[rec.agentAddress]--;
         _resolvedCount[rec.agentAddress]++;
+        _removeActive(rec.agentAddress, incidentId);
 
         emit AttackResolved(incidentId, rec.agentAddress, msg.sender, remediationURI);
     }
@@ -169,8 +197,48 @@ contract ThreatRegistry is IThreatRegistry {
     }
 
     function isKnownAttacker(address agent) public view override returns (bool) {
-        return _activeCount[agent] > 0;
+        uint256[] storage ids = _activeIncidentIds[agent];
+        for (uint256 i; i < ids.length; ++i) {
+            if (_records[ids[i]].expiresAt > block.timestamp) return true;
+        }
+        return false;
     }
+
+    function isIncidentActive(uint256 incidentId) public view override returns (bool) {
+        AttackRecord storage rec = _records[incidentId];
+        return rec.blockedAt != 0 && rec.status == IncidentStatus.ACTIVE && rec.expiresAt > block.timestamp;
+    }
+
+    function pruneExpired(address agent) external {
+        _pruneExpired(agent);
+    }
+
+    function _pruneExpired(address agent) private {
+        uint256[] storage ids = _activeIncidentIds[agent];
+        uint256 i;
+        while (i < ids.length) {
+            uint256 id = ids[i];
+            AttackRecord storage rec = _records[id];
+            if (rec.expiresAt <= block.timestamp) {
+                _totalBlocked[agent] -= rec.amountUSDC6;
+                _activeCount[agent]--;
+                ids[i] = ids[ids.length - 1];
+                ids.pop();
+            } else { ++i; }
+        }
+    }
+
+    function _removeActive(address agent, uint256 incidentId) private {
+        uint256[] storage ids = _activeIncidentIds[agent];
+        for (uint256 i; i < ids.length; ++i) {
+            if (ids[i] == incidentId) {
+                ids[i] = ids[ids.length - 1];
+                ids.pop();
+                return;
+            }
+        }
+    }
+
 
     function hasActiveThreat(address agent) external view override returns (bool) {
         return isKnownAttacker(agent);
@@ -186,7 +254,7 @@ contract ThreatRegistry is IThreatRegistry {
         override
         returns (uint256 attackCount, uint256 totalBlocked)
     {
-        return (_totalAttacks[agent], _totalBlocked[agent]);
+        return (_totalAttacks[agent], _effectiveTotalBlocked(agent));
     }
 
     function getIncidentSummary(address agent)
@@ -195,7 +263,19 @@ contract ThreatRegistry is IThreatRegistry {
         override
         returns (uint256 active, uint256 resolved, uint256 retracted)
     {
-        return (_activeCount[agent], _resolvedCount[agent], _retractedCount[agent]);
+        uint256 live;
+        uint256[] storage ids = _activeIncidentIds[agent];
+        for (uint256 i; i < ids.length; ++i) if (_records[ids[i]].expiresAt > block.timestamp) live++;
+        return (live, _resolvedCount[agent], _retractedCount[agent]);
+    }
+
+    function _effectiveTotalBlocked(address agent) private view returns (uint256 total) {
+        total = _totalBlocked[agent];
+        uint256[] storage ids = _activeIncidentIds[agent];
+        for (uint256 i; i < ids.length; ++i) {
+            AttackRecord storage rec = _records[ids[i]];
+            if (rec.expiresAt <= block.timestamp) total -= rec.amountUSDC6;
+        }
     }
 
     function assessTransactionRisk(
@@ -203,7 +283,7 @@ contract ThreatRegistry is IThreatRegistry {
         uint256,
         bytes32 action
     ) external view override returns (uint256) {
-        if (_activeCount[agent] > 0) {
+        if (isKnownAttacker(agent)) {
             return MAX_RISK_SCORE;
         }
         return patternRiskScore[action];

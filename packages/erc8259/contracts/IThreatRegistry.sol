@@ -4,6 +4,9 @@ pragma solidity ^0.8.20;
 /**
  * @title IThreatRegistry
  * @notice Standard interface for sharing malicious agent patterns and incident reports (ERC-8259).
+ * @dev A single authorized oracle is a single trust domain. Consumers needing stronger assurances SHOULD
+ *      aggregate independent sources and require k-of-n confirmation off-chain before high-impact actions;
+ *      the reference registry itself does not implement oracle consensus.
  */
 interface IThreatRegistry {
 
@@ -20,6 +23,7 @@ interface IThreatRegistry {
         uint256 riskMilli;
         uint8 layer;
         uint256 blockedAt;
+        uint256 expiresAt;
         address reporter;
         IncidentStatus status;
     }
@@ -54,15 +58,20 @@ interface IThreatRegistry {
         string description
     );
 
+    function MAX_REPORTED_AMOUNT() external view returns (uint256);
+    function MAX_INCIDENT_TTL() external view returns (uint256);
+    function incidentTTL() external view returns (uint256);
+    function setIncidentTTL(uint256 newTTL) external;
+    function isIncidentActive(uint256 incidentId) external view returns (bool);
+
     /**
-     * @notice Records an intercepted attack or unauthorized exploit attempt.
-     * @dev MUST revert if called by an unauthorized address. Emits AttackBlocked.
-     * @param agent Malicious agent address.
-     * @param pattern Behavioral pattern hash.
-     * @param amountUSDC6 Associated transaction volume in 6-decimal units.
-     * @param riskMilli Calculated risk score scaled by 1000 (0-1000).
-     * @param layer Identified attack vector category (1-4).
-     * @return incidentId Unique identifier assigned to this incident.
+     * @notice Records a bounded-lifetime incident. Consumers should aggregate independent reports for high-impact actions.
+     * @param agent Subject address.
+     * @param pattern Pattern hash.
+     * @param amountUSDC6 Associated volume, capped by MAX_REPORTED_AMOUNT.
+     * @param riskMilli Severity (0-1000).
+     * @param layer Category (1-4).
+     * @return incidentId Assigned incident identifier.
      */
     function recordAttack(
         address agent,

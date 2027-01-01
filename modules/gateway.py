@@ -1466,9 +1466,9 @@ def register_routes(app: FastAPI):
                                       if action.agent_id.startswith("0x")
                                       else abs(hash(action.agent_id)) % (10**15),
                 "currentTimestamp":   int(_time.time()),
-                # Recompute trustScore from ERC-8259 formula for public input
+                # Recompute trustScore from AgentIdentityRegistry default formula (tierBoosts = [0, 50, 100, 150, 200])
                 "trustScore":         min(1000, int(_ap.get("reputation_score", 500))
-                                      + (int(_ap.get("tier", 0)) * 100))
+                                      + (int(_ap.get("tier", 0)) * 50))
                                       if _ap.get("is_active", True) else 0,
             }
             _zk_result = await _zk.prove_trust_score(_zk_data)
@@ -1538,7 +1538,7 @@ def register_routes(app: FastAPI):
         Body: {
           "isActive": 1, "storedTier": 2, "verificationExpiry": 9999999999,
           "reputationScore": 450, "agentAddress": 123456789,
-          "currentTimestamp": 1700000000, "trustScore": 650
+          "currentTimestamp": 1700000000, "trustScore": 550
         }
         Returns: { "zk_proof": {..., "real_circuit": true, "verified": bool},
                    "zk_error": null | "<typed_error>" }

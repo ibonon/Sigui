@@ -27,9 +27,9 @@ const AGENT_ADDR = "1351174987293847291847192847192847192847";
 const SCENARIOS = [
     {
         name: "VALID_UNEXPIRED",
-        comment: "isActive=1, tier=2, exp=1800000000, now=1750000000, rep=450 => trustScore=650",
+        comment: "isActive=1, tier=2, exp=1800000000, now=1750000000, rep=450 => trustScore=550",
         input: {
-            trustScore: "650",
+            trustScore: "550",
             currentTimestamp: "1750000000",
             agentAddress: AGENT_ADDR,
             isActive: "1",

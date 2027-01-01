@@ -19,6 +19,8 @@ contract AgentIdentityRegistry is IAgentIdentityRegistry {
     uint16 public constant INITIAL_REPUTATION = 500;
     uint16 public constant MAX_REPUTATION = 1000;
     uint8 public constant MAX_TIER = 4;
+    uint256 public constant MAX_VALIDITY_PERIOD = 365 days;
+    bytes4 private constant ERC1271_MAGICVALUE = 0x1626ba7e;
 
     bytes32 private constant EIP712_DOMAIN_TYPEHASH =
         keccak256("EIP712Domain(string name,string version,uint256 chainId,address verifyingContract)");
@@ -26,7 +28,7 @@ contract AgentIdentityRegistry is IAgentIdentityRegistry {
     bytes32 private constant DOMAIN_VERSION_HASH = keccak256("1");
 
     bytes32 public constant REGISTER_AGENT_TYPEHASH = keccak256(
-        "RegisterAgent(address agentAddress,address relayer,string did,bytes32 publicKey,string metadataURI,uint256 nonce)"
+        "RegisterAgent(address agentAddress,address relayer,string did,bytes32 publicKey,string metadataURI,uint256 nonce,uint256 deadline)"
     );
 
     // Half curve order for secp256k1 (EIP-2 signature malleability guard)
@@ -136,6 +138,10 @@ contract AgentIdentityRegistry is IAgentIdentityRegistry {
         emit GovernanceTransferred(previous, governance);
     }
 
+    function supportsInterface(bytes4 interfaceId) external pure returns (bool) {
+        return interfaceId == 0x01ffc9a7 || interfaceId == type(IAgentIdentityRegistry).interfaceId;
+    }
+
     // -------------------------------------------------------------------------
     // EIP-712 Helpers
     // -------------------------------------------------------------------------
@@ -153,7 +159,8 @@ contract AgentIdentityRegistry is IAgentIdentityRegistry {
         string calldata did,
         bytes32 publicKey,
         string calldata metadataURI,
-        uint256 nonce
+        uint256 nonce,
+        uint256 deadline
     ) public view returns (bytes32) {
         bytes32 structHash = keccak256(
             abi.encode(
@@ -163,7 +170,8 @@ contract AgentIdentityRegistry is IAgentIdentityRegistry {
                 keccak256(bytes(did)),
                 publicKey,
                 keccak256(bytes(metadataURI)),
-                nonce
+                nonce,
+                deadline
             )
         );
         return keccak256(abi.encodePacked("\x19\x01", DOMAIN_SEPARATOR(), structHash));
@@ -181,7 +189,7 @@ contract AgentIdentityRegistry is IAgentIdentityRegistry {
         string calldata did,
         bytes32 publicKey,
         string calldata metadataURI
-    ) external payable override returns (uint256 agentId) {
+    ) external override returns (uint256 agentId) {
         return _register(msg.sender, did, publicKey, metadataURI);
     }
 
@@ -190,15 +198,22 @@ contract AgentIdentityRegistry is IAgentIdentityRegistry {
         string calldata did,
         bytes32 publicKey,
         string calldata metadataURI,
+        uint256 deadline,
         bytes calldata signature
-    ) external payable override returns (uint256 agentId) {
+    ) external override returns (uint256 agentId) {
         if (agentAddress == address(0)) revert InvalidAddress();
+        if (block.timestamp > deadline) revert InvalidSignature();
         uint256 currentNonce = nonces[agentAddress];
-        bytes32 digest = hashRegisterAgent(agentAddress, msg.sender, did, publicKey, metadataURI, currentNonce);
+        bytes32 digest = hashRegisterAgent(agentAddress, msg.sender, did, publicKey, metadataURI, currentNonce, deadline);
 
-        if (_recoverSigner(digest, signature) != agentAddress) {
-            revert InvalidSignature();
+        bool valid;
+        if (agentAddress.code.length == 0) {
+            valid = _recoverSigner(digest, signature) == agentAddress;
+        } else {
+            (bool success, bytes memory result) = agentAddress.staticcall(abi.encodeWithSignature("isValidSignature(bytes32,bytes)", digest, signature));
+            valid = success && result.length >= 32 && abi.decode(result, (bytes4)) == ERC1271_MAGICVALUE;
         }
+        if (!valid) revert InvalidSignature();
 
         nonces[agentAddress] = currentNonce + 1;
         return _register(agentAddress, did, publicKey, metadataURI);
@@ -227,11 +242,12 @@ contract AgentIdentityRegistry is IAgentIdentityRegistry {
         address agentAddress,
         uint8 newTier,
         uint256 validityPeriod
-    ) external payable override onlyVerifier {
+    ) external override onlyVerifier {
         AgentIdentity storage id = _identities[agentAddress];
         if (id.registrationTime == 0) revert AgentNotRegistered();
         if (!id.isActive) revert AgentInactive();
         if (newTier > MAX_TIER) revert InvalidTier();
+        if (newTier > 0 && (validityPeriod == 0 || validityPeriod > MAX_VALIDITY_PERIOD)) revert InvalidTier();
 
         uint8 oldTier = id.verificationTier;
         uint256 expiry = newTier == 0 ? 0 : block.timestamp + validityPeriod;
@@ -262,9 +278,12 @@ contract AgentIdentityRegistry is IAgentIdentityRegistry {
         if (id.isActive) revert AgentAlreadyActive();
 
         id.isActive = true;
+        id.verificationTier = 0;
+        id.verificationExpiry = 0;
         id.lastUpdate = block.timestamp;
 
-        // Does not renew or restore expired verificationExpiry; caller must re-verify via updateVerificationTier.
+        // Reactivation does not rotate keys. Governance must verify controller/key integrity off-chain.
+        // Verification must be explicitly re-issued after reactivation.
         emit AgentReactivated(agentAddress, msg.sender);
     }
 

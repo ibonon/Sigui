@@ -12,7 +12,7 @@
 [![Cairo 2.8.4](https://img.shields.io/badge/Starknet%20Cairo%202.8.4-tests%20not%20run%20(scarb%20unavailable)-lightgrey.svg)](contracts/starknet)
 
 > [!WARNING]
-> **⚠️ DEPRECATED CONTRACT** — The Vyper contract deployed at `0x3806aeb76eDD2E22D3cF66A163113c4b24243b29` predates ERC-8259 PR #2137 and does NOT implement the ERC-8259 Draft's `verificationExpiry` / `getEffectiveTier` semantics or incident lifecycle (`retractAttack`/`resolveAttack`; legacy `ThreatRegistry` only exposes `recordAttack`). It accepts `verification_tier` directly at registration (privilege escalation risk). **DO NOT use this address in production or as a reference implementation.** No compliant redeployment has been executed yet.
+> **⚠️ DEPRECATED CONTRACT** — The Vyper contract deployed at `0x3806aeb76eDD2E22D3cF66A163113c4b24243b29` predates ERC-8259 PR #2137 and does NOT implement the ERC-8259 Draft's `verificationExpiry` / `getEffectiveTier` semantics or incident lifecycle (`retractAttack`/`resolveAttack`; legacy `ThreatRegistry` only exposes `recordAttack`). It accepts `verification_tier` directly at registration (privilege escalation risk). **DO NOT use this address in production or as a reference implementation.** The 1.4.0 Solidity deployments are reference-only and do not include the fixes in this branch.
 
 > **"NexusMind is the network. Sigui is the law."**
 
@@ -113,17 +113,19 @@ Sigui includes a revolutionary Agent DID (Decentralized Identity) system that so
 - **Portable Reputation**: Reputation follows identity across wallets/chains.
 - **Multi-Tier Verification**: Bronze → Silver → Gold → Platinum verification levels.
 - **6-Factor Scoring**: Identity (25%) + Transactions (30%) + Verification (20%) + Cross-chain (10%) + Threat Intel (10%) + Insurance (5%).
-- **Specification status — Draft**: ERC-8259 is a Draft in `ethereum/ERCs`. PRs #2137, #2138, #2139 and #2142 are merged into `master`; it is not Review, not Final, and has not been ratified or endorsed by the Ethereum Foundation. The [`isActive` gate fix (PR #2142)](https://github.com/ethereum/ERCs/pull/2142) makes `getEffectiveTier`, `isVerified` and `calculateTrustScore` return 0 / false for inactive agents. npm package `erc-8259@1.3.0` and later (current 1.3.1) include this fix.
+- **Specification status — Draft**: ERC-8259 is a Draft in `ethereum/ERCs`. PRs #2137, #2138, #2139 and #2142 are merged into `master`; it is not Review, not Final, and has not been ratified or endorsed by the Ethereum Foundation. The [`isActive` gate fix (PR #2142)](https://github.com/ethereum/ERCs/pull/2142) makes `getEffectiveTier`, `isVerified` and `calculateTrustScore` return 0 / false for inactive agents. Published npm package: `erc-8259@1.4.0` (hardened breaking changes on this branch target unreleased `2.0.0`).
 
 ### 📍 Contract Deployment Status (Sepolia — Deprecated)
 
 > [!CAUTION]
 > ⚠️ **DEPRECATED CONTRACT — DO NOT USE IN PRODUCTION**  
-> The Vyper contract deployed at `0x3806aeb76eDD2E22D3cF66A163113c4b24243b29` predates ERC-8259 PR #2137 and does NOT implement the ERC-8259 Draft's `verificationExpiry` / `getEffectiveTier` semantics or incident lifecycle (`retractAttack`/`resolveAttack`; legacy `ThreatRegistry` only exposes `recordAttack`). It accepts `verification_tier` directly at registration (privilege escalation risk). DO NOT use this address in production or as a reference implementation. No compliant redeployment has been executed yet.
+> The Vyper contract deployed at `0x3806aeb76eDD2E22D3cF66A163113c4b24243b29` predates ERC-8259 PR #2137 and does NOT implement the ERC-8259 Draft's `verificationExpiry` / `getEffectiveTier` semantics or incident lifecycle (`retractAttack`/`resolveAttack`; legacy `ThreatRegistry` only exposes `recordAttack`). It accepts `verification_tier` directly at registration (privilege escalation risk). DO NOT use this address in production or as a reference implementation. The 1.4.0 Solidity deployments are reference-only and do not include the fixes in this branch.
 
 | Network | Contract | Status | Address |
 |---|---|---|---|
-| Ethereum Sepolia | ERC-8259 AgentIdentityRegistry | ⚠️ **DEPRECATED (Pre-PR #2137)** | [`0x3806aeb76eDD2E22D3cF66A163113c4b24243b29`](https://sepolia.etherscan.io/address/0x3806aeb76eDD2E22D3cF66A163113c4b24243b29) |
+| Ethereum Sepolia | legacy Vyper registry | ⚠️ **DEPRECATED — do not use** | [`0x3806aeb76eDD2E22D3cF66A163113c4b24243b29`](https://sepolia.etherscan.io/address/0x3806aeb76eDD2E22D3cF66A163113c4b24243b29) |
+| Ethereum Sepolia | Solidity AgentIdentityRegistry (1.4.0; pre-fix) | Deployed at 1.4.0 — source to be verified on Etherscan/Sourcify | [0x9Aa17a35e7d089e081767236D53a08d8b9b17D83](https://sepolia.etherscan.io/address/0x9Aa17a35e7d089e081767236D53a08d8b9b17D83) |
+| Ethereum Sepolia | Solidity ThreatRegistry (1.4.0; pre-fix) | Deployed at 1.4.0 — source to be verified on Etherscan/Sourcify | [0x86eb57adE8Eb02C3fAfE9f859c6FAbCDc2513Ec1](https://sepolia.etherscan.io/address/0x86eb57adE8Eb02C3fAfE9f859c6FAbCDc2513Ec1) |
 
 ### 🛡️ Smart Contract Guard: `erc-8259` (2-Line Integration)
 Protect any DeFi vault, liquidity pool, or smart contract from rogue autonomous agents with **2 lines of Solidity**:
@@ -136,13 +138,15 @@ npm install erc-8259
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
-import {ERC8259Guard} from "erc-8259/ERC8259Guard.sol";
+import {ERC8259Guard} from "erc-8259/contracts/ERC8259Guard.sol";
 
 contract ProtectedVault is ERC8259Guard {
-    constructor(address threatRegistry) ERC8259Guard(threatRegistry, address(0)) {}
+    // Pass both registries when using onlyVerifiedAgent or minTrustScore (reverts if identityRegistry == address(0)).
+    constructor(address threatRegistry, address identityRegistry)
+        ERC8259Guard(threatRegistry, identityRegistry) {}
 
-    // 🔒 Attackers flagged in the decentralized registry are reverted instantly
-    function withdrawLiquidity(uint256 amount) external onlySafeAgent {
+    // 🔒 Attackers flagged in the decentralized registry are reverted instantly (avoid blocking user withdrawals)
+    function executeSwap(uint256 amount) external onlySafeAgent {
         // Safe execution
     }
 
@@ -290,7 +294,7 @@ Sigui/
 - **Phase 1 ✅ Agent Identity System** - Cryptographic identity for AI agents
 - **Phase 2 ✅ NexusMind Integration** - Real P2P compute and topological metrics
 - **Phase 3 🔄 Threat Intelligence Network** - Decentralized marketplace for attack patterns
-- **Phase 4 🔄 Open Protocol Draft** - ERC-8259 AgentIdentityRegistry: Initial Sepolia deployment (`0x3806aeb76eDD2E22D3cF66A163113c4b24243b29` — ⚠️ Deprecated pre-PR #2137) **DEPRECATED** (predates PR #2137). No compliant redeployment has been executed yet.
+- **Phase 4 🔄 Open Protocol Draft** - ERC-8259 AgentIdentityRegistry: Initial Sepolia deployment (`0x3806aeb76eDD2E22D3cF66A163113c4b24243b29` — ⚠️ Deprecated pre-PR #2137) **DEPRECATED** (predates PR #2137). The 1.4.0 Solidity deployments are reference-only and do not include the fixes in this branch.
 - **Phase 5 🔮 Edge Security & TinyML** - Pushing security to the absolute edge of the network.
   - **On-Chip Protection**: Ultra-quantized "Sigui Lite" models running directly inside Hardware Wallets (Ledger, Trezor) to proactively block malicious signatures (e.g., hidden `setApprovalForAll` drains) in an air-gapped environment.
   - **Autonomous DePIN & IoT**: Empowering constrained physical infrastructure and sensors to locally validate the security of their own on-chain micro-transactions without cloud latency.
